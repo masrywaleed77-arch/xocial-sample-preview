@@ -3209,7 +3209,8 @@ function renderPageDetail(){
   (p.desc?'<p class="pgx-desc">'+esc(p.desc)+'</p>':'');
  let acts='<div class="pgx-dacts">';
  if(role==='owner'||role==='admin')acts+='<button class="pgx-btn" id="pgEdit">تعديل الصفحة</button>';
- if(role==='owner')acts+='<button class="pgx-btn" id="pgAdmins">المشرفون</button><button class="pgx-btn2 pgx-danger" id="pgDelete">حذف الصفحة</button>';
+ acts+='<button class="pgx-btn" id="pgAdmins">المتابعون</button>';
+ if(role==='owner')acts+='<button class="pgx-btn2 pgx-danger" id="pgDelete">حذف الصفحة</button>';
  acts+=role?'<button class="pgx-btn2" data-pguf="'+cur.pg+'">إلغاء المتابعة</button>':'<button class="pgx-btn" data-pgf="'+cur.pg+'">متابعة</button>';
  acts+='</div>';
  let composer='';
@@ -3237,7 +3238,7 @@ function renderGroupDetail(){
  let acts='<div class="pgx-dacts">';
  if(canManageGroup(cur.gr))acts+='<button class="pgx-btn" id="grEdit">تعديل الجروب</button>';
  if(role==='owner')acts+='<button class="pgx-btn" id="grMembers">الأعضاء</button><button class="pgx-btn2 pgx-danger" id="grDelete">حذف الجروب</button>';
- else if(canManageGroup(cur.gr))acts+='<button class="pgx-btn" id="grMembers">الأعضاء</button>';
+ else if(st==='ok'||canManageGroup(cur.gr))acts+='<button class="pgx-btn" id="grMembers">الأعضاء</button>';
  if(canManageGroup(cur.gr)&&pend.length)acts+='<button class="pgx-btn" id="grReqs">طلبات الانضمام ('+pend.length+')</button>';
  if(st==='ok')acts+='<button class="pgx-btn2" data-grlv="'+cur.gr+'">خروج من الجروب</button>';
  else if(st==='pending')acts+='<button class="pgx-btn2" data-grlv="'+cur.gr+'">إلغاء الطلب</button>';
@@ -3363,12 +3364,13 @@ async function deleteGroup(){
 }
 function pageAdmins(){
  const pid=cur.pg;
+ const isOwner=D.pages[pid]&&D.pages[pid].uid===me.id;
  const rows=pgFollowers(pid).map(function(k){const m=D.pgm[k];
   return '<div class="pgx-mrow"><b class="pgx-ulink" data-uopen="'+esc(m.uid)+'">'+esc(pname(m.uid))+'</b><small>'+(m.role==='admin'?'مشرف':'متابع')+'</small>'+
-  (m.role==='admin'?'<button class="pgx-btn2" data-pgunadm="'+k+'">إلغاء الإشراف</button>':'<button class="pgx-btn" data-pgadm="'+k+'">تعيين مشرف</button>')+'</div>'}).join('');
+  (!isOwner?'':m.role==='admin'?'<button class="pgx-btn2" data-pgunadm="'+k+'">إلغاء الإشراف</button>':'<button class="pgx-btn" data-pgadm="'+k+'">تعيين مشرف</button>')+'</div>'}).join('');
  const own=D.pages[pid]?D.pages[pid].uid:null;
  const head=own?'<div class="pgx-mrow"><b class="pgx-ulink" data-uopen="'+esc(own)+'">'+esc(pname(own))+'</b><small>المالك</small></div>':'';
- openOv('<h3>مشرفو الصفحة</h3>'+head+(rows||'<div class="pgx-empty">مفيش متابعين لسه</div>')+
+ openOv('<h3>متابعو الصفحة</h3>'+head+(rows||'<div class="pgx-empty">مفيش متابعين لسه</div>')+
   '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
 }
 function groupMembers(){
