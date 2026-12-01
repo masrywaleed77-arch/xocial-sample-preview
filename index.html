@@ -207,7 +207,7 @@ nav button{min-width:0}
 .ch .cc{margin-right:auto;display:flex;gap:6px}.ch .cc button{font-size:20px;width:38px;height:38px;border-radius:50%;background:var(--card2)}
 .md audio{width:100%;min-width:200px}
 
-#chMsgs{min-height:0}#chLock{margin:8px 12px;padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--tx2);font-size:14px;text-align:center;line-height:1.7}#chMsgs>.mg{flex:none;overflow-wrap:anywhere}.mg audio{max-width:100%}
+#lg{position:fixed;inset:0;z-index:75;background:var(--bg);overflow:auto;padding:0 0 40px}#lg .lgh{position:sticky;top:0;display:flex;gap:10px;align-items:center;padding:14px;background:var(--card);border-bottom:1px solid var(--line);font-size:18px}#lg .lgh button{font-size:20px;padding:4px 10px}#lgB{padding:14px 18px;line-height:1.9;font-size:15px;max-width:520px;margin:auto}#lgB h3{margin:16px 0 4px;font-size:16px}.lgn{background:var(--card2);padding:10px 12px;border-radius:12px;color:var(--tx2);font-size:14px}.rpov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}.rpbx{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px;display:flex;flex-direction:column;gap:8px}.rpbx label{padding:6px 0;font-size:15px}.rpbx textarea{min-height:70px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:8px;font:inherit}.rpbt{display:flex;gap:8px}.rpt{font-size:16px;opacity:.6;padding:4px 8px}#chMsgs{min-height:0}#chLock{margin:8px 12px;padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--tx2);font-size:14px;text-align:center;line-height:1.7}#chMsgs>.mg{flex:none;overflow-wrap:anywhere}.mg audio{max-width:100%}
 .chin{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;flex:none}.chin input{min-width:0!important}#chThread{min-width:0;max-width:100%;overflow-x:hidden}#chMsgs{overflow-x:hidden}.chin{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}.chin input#chInp{width:100%;min-width:0;box-sizing:border-box}.chin button,.chin label{white-space:nowrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1096,7 +1096,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v46 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v47 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1125,7 +1125,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
   <div class="pf"><h2 id="pname"></h2><p id="pstat" hidden></p>
     <div class="pstats" id="pstats"></div>
     <div class="pact">
-      <div id="ofl" hidden><button class="btn primary" id="ofw" data-u="">متابعة</button><button class="btn ghost" id="omsg"><svg class="si s20"><use href="#i-send"/></svg> رسالة</button></div>
+      <div id="ofl" hidden><button class="btn primary" id="ofw" data-u="">متابعة</button><button class="btn ghost" id="omsg"><svg class="si s20"><use href="#i-send"/></svg> رسالة</button><button class="btn ghost" id="orp" aria-label="إبلاغ">⚑</button><button class="btn ghost" id="obk"></button></div>
       <button class="btn primary" id="editMe" hidden><svg class="si s20"><use href="#i-pencil"/></svg> تعديل الملف</button>
     </div>
     <div class="pact2">
@@ -1163,7 +1163,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <button class="gb" id="aGo">تسجيل الدخول</button><a href="#" id="aForgot">نسيت كلمة المرور؟</a><div class="or">أو</div>
 <button class="gb gg" id="gbtn"><svg class="gico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-2.8-.4-4H24v7.6h12c-.2 2-1.5 5-4.4 7l-.1.3 6.4 4.9.4.1c4.1-3.8 6.4-9.4 6.4-15.9z"/><path fill="#34A853" d="M24 46c5.9 0 10.8-1.9 14.4-5.3l-6.9-5.3c-1.9 1.3-4.4 2.2-7.5 2.2-5.7 0-10.6-3.8-12.3-9l-.3.1-6.6 5.1-.1.3C8.3 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.6c-.5-1.4-.7-2.9-.7-4.6s.3-3.2.7-4.6l-.1-.3-6.7-5.2-.2.1C3 17 2 20.4 2 24s1 7 2.7 10l7-5.4z"/><path fill="#EA4335" d="M24 9.5c4 0 6.7 1.7 8.2 3.2l6-5.9C34.8 3.4 29.9 1 24 1 15.5 1 8.3 5.9 4.7 14l7 5.4C13.4 13.3 18.3 9.5 24 9.5z"/></svg>المتابعة باستخدام Google</button>
 <p id="aMsg"></p>
-<p class="lfoot">بالمتابعة، أنت توافق على شروط الاستخدام وسياسة الخصوصية.</p>
+<p class="lfoot">بالمتابعة، أنت توافق على <a href="#" data-lg="terms">شروط الاستخدام</a> و<a href="#" data-lg="privacy">سياسة الخصوصية</a>.</p>
 </div></div>
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer">
@@ -1270,7 +1270,7 @@ function flList(k){const fo=Object.values(S.fw),ids=k==='in'?fo.filter(f=>f.b===
 function openPg(t,k){PG=k;$('#pgT').textContent=t;$('#pg').hidden=false;closeAll();const b=$('#pgB');
  if(k==='search'){b.innerHTML='<div style="padding:12px"><input id="srq" class="srq" placeholder="ابحث عن شخص أو منشور..." autocomplete="off"></div><div id="srr"></div>';$('#srq').oninput=srRes;srRes();setTimeout(()=>$('#srq').focus(),100)}
  else if(k==='in'||k==='out'){const fo=Object.values(S.fw);need(k==='in'?fo.filter(f=>f.b===me.id).map(f=>f.a):fo.filter(f=>f.a===me.id).map(f=>f.b));pgDraw()}
- else if(k==='set'){b.innerHTML=`<div class="card"><b>المظهر</b><div class="ntabs" style="padding:8px 0 0"><button data-th="auto">تلقائي</button><button data-th="light">نهاري</button><button data-th="dark">ليلي</button></div></div><div class="card"><b>الأصوات</b><button class="btn g" id="stSnd">${MUTE?'الأصوات متوقفة':'الأصوات مفعّلة'}</button></div><div class="card"><b>خصوصية المتابعة</b><button class="btn g" id="stPriv">${me.private?'🔒 حساب خاص: أوافق على المتابعين':'🌐 حساب عام: أي حد يتابعني'}</button><small style="color:var(--tx2)">لو خاص، أي حد عايز يتابعك بيبعتلك طلب وانت تقبله أو ترفضه.</small></div><div class="card"><b>شارك Xocial</b><button class="btn g" id="stInvite">📣 ادعُ أصدقاءك</button></div><div class="card"><b>الحساب</b><p>${esc(me.name)}</p><button class="btn g" id="stLogout">تسجيل الخروج</button><small style="color:var(--tx2)">الصورة الشخصية والغلاف والحظر والإبلاغ لسه مش متاحين، وهيتضافوا في مرحلة لاحقة.</small></div>`}}
+ else if(k==='set'){b.innerHTML=`<div class="card"><b>المظهر</b><div class="ntabs" style="padding:8px 0 0"><button data-th="auto">تلقائي</button><button data-th="light">نهاري</button><button data-th="dark">ليلي</button></div></div><div class="card"><b>الأصوات</b><button class="btn g" id="stSnd">${MUTE?'الأصوات متوقفة':'الأصوات مفعّلة'}</button></div><div class="card"><b>خصوصية المتابعة</b><button class="btn g" id="stPriv">${me.private?'🔒 حساب خاص: أوافق على المتابعين':'🌐 حساب عام: أي حد يتابعني'}</button><small style="color:var(--tx2)">لو خاص، أي حد عايز يتابعك بيبعتلك طلب وانت تقبله أو ترفضه.</small></div><div class="card"><b>الأمان والقانوني</b><button class="btn g" data-lg="blocked">🚫 المحظورين</button><button class="btn g" data-lg="terms">شروط الاستخدام</button><button class="btn g" data-lg="privacy">سياسة الخصوصية</button></div><div class="card"><b>شارك Xocial</b><button class="btn g" id="stInvite">📣 ادعُ أصدقاءك</button></div><div class="card"><b>الحساب</b><p>${esc(me.name)}</p><button class="btn g" id="stLogout">تسجيل الخروج</button></div>`}}
 function pgDraw(){if($('#pg').hidden)return;if(PG==='in'||PG==='out')$('#pgB').innerHTML=(PG==='in'?'':'')+flList(PG)+'<div class="card" style="color:var(--tx2);font-size:12px">بتظهر لك علاقاتك أنت بس، لأن قاعدة البيانات بتخفي علاقات الآخرين لخصوصيتهم.</div>';else if(PG==='search'&&$('#srq'))srRes()}
 document.addEventListener('click',e=>{const t=e.target,a=t.closest('article'),id=a&&a.dataset.id;
  if(t.closest('.ed')&&id){EDIT=id;draw();const ta=document.querySelector('.edta');ta&&ta.focus()}
@@ -1299,6 +1299,36 @@ $('#bellBtn').onclick=()=>go('notifs');$('#hdAv').onclick=()=>go('profile');$('#
 
 /* ===== المرحلة 2: متابعة بطلب، غلاف، تسجيل صوتي، مكالمات، دعوة أصدقاء ===== */
 const fwKey=u=>kk(me.id)+'_'+kk(u);
+
+window.BLK=new Set();try{Object.keys(JSON.parse(localStorage.getItem('chBlock')||'{}')).forEach(k=>BLK.add(k))}catch(e){}
+const blkSave=()=>{try{const o={};BLK.forEach(k=>o[k]=true);localStorage.setItem('chBlock',JSON.stringify(o))}catch(e){}};
+const noTbl=e=>e&&/42P01|PGRST205|PGRST204|does not exist|schema cache/i.test((e.code||'')+(e.message||''));
+async function loadBlocks(){if(typeof DEMO!=='undefined'&&DEMO)return;try{const r=await sb.from('blocks').select('blocked');if(!r.error&&r.data){r.data.forEach(x=>BLK.add(x.blocked));blkSave();draw()}}catch(e){}}
+async function blockUser(u){if(!u||u===me.id)return;BLK.add(u);blkSave();let note='';if(!(typeof DEMO!=='undefined'&&DEMO)){try{const r=await sb.from('blocks').upsert({blocked:u},{onConflict:'blocker,blocked'});if(r.error)note=noTbl(r.error)?' (على جهازك بس: الحظر من السيرفر لسه ما اتفعّلش)':' (تعذّر الحفظ على السيرفر)'}catch(e){note=' (تعذّر الحفظ على السيرفر)'}}toast('تم حظر '+nm(u)+note);draw()}
+async function unblockUser(u){BLK.delete(u);blkSave();if(!(typeof DEMO!=='undefined'&&DEMO)){try{await sb.from('blocks').delete().eq('blocked',u)}catch(e){}}toast('اتلغى حظر '+nm(u));draw();if(!$('#lg').hidden&&LGK==='blocked')openLegal('blocked')}
+const RSN={post:['spam|إزعاج أو إعلانات','abuse|إساءة أو تنمّر','hate|كراهية أو تحريض','nsfw|محتوى غير لائق','fake|حساب أو معلومات مزيفة','other|سبب آخر'],user:['spam|إزعاج أو إعلانات','abuse|إساءة أو تنمّر','fake|حساب مزيف أو انتحال','nsfw|محتوى غير لائق','other|سبب آخر']};
+function reportDlg(kind,tid,tuser){if(!tuser||tuser===me.id)return;const o=document.createElement('div');o.className='rpov';const rs=RSN[kind==='user'?'user':'post'];o.innerHTML='<div class="rpbx"><b>إبلاغ عن '+(kind==='user'?'حساب':'منشور')+'</b><small>اختار السبب. بلاغك سري ومش هيوصل للشخص.</small>'+rs.map((r,i)=>'<label><input type="radio" name="rpr" value="'+r.split('|')[0]+'"'+(i===0?' checked':'')+'> '+r.split('|')[1]+'</label>').join('')+'<textarea id="rpd" maxlength="500" placeholder="تفاصيل إضافية (اختياري)"></textarea><div class="rpbt"><button class="btn primary" id="rpgo">إرسال البلاغ</button><button class="btn g" id="rpno">إلغاء</button></div></div>';document.body.appendChild(o);const cl=()=>o.remove();o.onclick=e=>{if(e.target===o)cl()};$('#rpno').onclick=cl;$('#rpgo').onclick=async()=>{const rsn=(o.querySelector('input[name=rpr]:checked')||{}).value||'other',det=($('#rpd').value||'').slice(0,500);$('#rpgo').disabled=true;if(typeof DEMO!=='undefined'&&DEMO){cl();toast('وصلنا بلاغك وهنراجعه (تجريبي)');return}try{const r=await sb.from('reports').insert({kind:kind==='user'?'user':'post',target_id:String(tid).slice(0,120),target_user:tuser,reason:rsn,details:det});cl();if(!r.error)toast('وصلنا بلاغك وهنراجعه. شكرًا');else if(r.error.code==='23505')toast('إنت بلّغت عن ده قبل كده');else if(noTbl(r.error))toast('الإبلاغ لسه محتاج تفعيل من قاعدة البيانات (ملف 05)');else toast('تعذّر إرسال البلاغ')}catch(e){cl();toast('تعذّر إرسال البلاغ')}}}
+let LGK='';
+const LG={terms:['شروط الاستخدام',`<p class="lgn">⚠️ مسودة بلغة بسيطة لمنصة مجتمعية صغيرة. لازم تتراجع (يفضّل بواسطة مختص قانوني) قبل الإطلاق الحقيقي للمستخدمين.</p>
+<h3>١. القبول</h3><p>باستخدامك Xocial فأنت موافق على الشروط دي. لو مش موافق، من فضلك متستخدمش المنصة.</p>
+<h3>٢. العمر والحساب</h3><p>لازم يكون عمرك ١٣ سنة أو أكتر. إنت مسؤول عن حسابك وعن كلمة المرور، ومعلومات التسجيل لازم تكون صحيحة.</p>
+<h3>٣. سلوكك على المنصة</h3><p>ممنوع: الإساءة والتنمّر والتحرش، الكراهية والتحريض على العنف، المحتوى الجنسي أو العنيف، انتحال شخصية حد، السبام والإعلانات المزعجة، نشر بيانات حد من غير إذنه، ومحاولة اختراق المنصة أو إتلافها.</p>
+<h3>٤. محتواك</h3><p>اللي بتنشره يفضل ملكك، لكن بتسمح لنا نعرضه على المنصة حسب إعدادات الخصوصية اللي اخترتها. إنت المسؤول عن أي حاجة بتنشرها وإن عندك حق نشرها.</p>
+<h3>٥. الإبلاغ والحظر</h3><p>تقدر تبلّغ عن أي منشور أو حساب وتحظر أي شخص. بنراجع البلاغات وممكن نخفي محتوى أو نوقف حساب يخالف الشروط.</p>
+<h3>٦. الرسايل والمكالمات</h3><p>الرسايل والمكالمات متاحة بين الناس اللي بينهم متابعة مقبولة بس.</p>
+<h3>٧. إنهاء الحساب</h3><p>تقدر تقفل حسابك في أي وقت. وممكن نوقف أو نحذف حساب يخالف الشروط.</p>
+<h3>٨. إخلاء مسؤولية</h3><p>المنصة بتتقدم "كما هي" وممكن تحصل أعطال أو تغييرات. مش مسؤولين عن محتوى المستخدمين.</p>
+<h3>٩. التعديلات والتواصل</h3><p>ممكن نعدّل الشروط دي، وهنعرّفك بالتغييرات المهمة. للتواصل: [بريد الدعم: يُضاف قبل الإطلاق].</p>`],
+privacy:['سياسة الخصوصية',`<p class="lgn">⚠️ مسودة بلغة بسيطة لمنصة مجتمعية صغيرة. لازم تتراجع (يفضّل بواسطة مختص قانوني) قبل الإطلاق الحقيقي للمستخدمين.</p>
+<h3>١. إيه اللي بنجمعه</h3><p>بريدك الإلكتروني واسمك، وصورتك والغلاف ونبذتك لو أضفتهم، ومنشوراتك وتعليقاتك ورسايلك ووسائطك، وعلاقات المتابعة، والبلاغات والحظر.</p>
+<h3>٢. ليه بنستخدمها</h3><p>لتشغيل حسابك وعرض المحتوى للناس حسب إعدادات الخصوصية، وإرسال الرسايل، وحماية المنصة من الإساءة. مش بنبيع بياناتك.</p>
+<h3>٣. مين يشوف إيه</h3><p>المنشورات حسب خصوصيتها (عام/للمتابعين/خاص). الحساب الخاص بيحتاج موافقتك على المتابعة. الرسايل والمكالمات بين الأصدقاء بس. البلاغات سرّية ومش بتوصل للشخص المُبلَّغ عنه.</p>
+<h3>٤. الخدمات اللي بنستخدمها</h3><p>بنخزّن البيانات عند Supabase، ومواقع Google للدخول والخطوط، وGitHub لاستضافة الموقع. الخدمات دي ليها سياساتها.</p>
+<h3>٥. مدة الاحتفاظ وحذف بياناتك</h3><p>بنحتفظ ببياناتك طول ما حسابك موجود. تقدر تطلب حذف حسابك وبياناتك وقت ما تحب (الميزة دي هتتفعّل قريبًا؛ لحد وقتها كلمنا على بريد الدعم).</p>
+<h3>٦. الأطفال</h3><p>المنصة مش موجّهة لأقل من ١٣ سنة.</p>
+<h3>٧. الأمان</h3><p>بنحاول نحمي بياناتك بإعدادات أمان على قاعدة البيانات، لكن مفيش نظام آمن ١٠٠٪.</p>
+<h3>٨. التواصل</h3><p>[بريد الدعم: يُضاف قبل الإطلاق].</p>`]};
+function openLegal(k){LGK=k;const b=$('#lgB'),t=$('#lgT');$('#lg').hidden=false;if(k==='blocked'){t.textContent='المحظورين';const l=[...BLK];b.innerHTML=l.length?l.map(u=>'<div class="row"><span>'+av(u)+'</span><div><b>'+esc(nm(u))+'</b></div><button class="btn g" data-ub="'+esc(u)+'">إلغاء الحظر</button></div>').join(''):'<p class="lgn">محدش محظور.</p>';return}const d=LG[k];if(!d)return;t.textContent=d[0];b.innerHTML=d[1]}
 const fwState=u=>{const d=S.fw[fwKey(u)];return !d?'none':(d.st==='pending'?'pending':'ok')};
 const fwStateB=u=>{const d=S.fw[kk(u)+'_'+kk(me.id)];return !d?'none':(d.st==='pending'?'pending':'ok')},isFriend=u=>u===me.id||fwState(u)==='ok'||fwStateB(u)==='ok';
 const fbLabel=u=>({none:'متابعة',pending:'تم الطلب · إلغاء',ok:'إلغاء المتابعة'})[fwState(u)];
@@ -1432,11 +1462,11 @@ async function load(c){const x=await sb.from('docs').select('id,data').eq('col',
 function sub(c){load(c);sb.channel('r-'+c).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'col=eq.'+c},()=>{clearTimeout(RF[c]);RF[c]=setTimeout(()=>load(c),300)}).subscribe()}
 async function loadPeople(){const x=await profs(q=>q.neq('id',me.id).limit(200));PEOPLE=x.data||[];PEOPLE.forEach(p=>N[p.id]=p);draw()}
 const media=m=>{if(!m)return '';const u=MU(m.id);if(!u)return '<div class="md" style="padding:24px;text-align:center;color:var(--tx2)">جاري تحميل الوسائط…</div>';return `<div class="md">${m.k==='a'?`<audio controls preload="metadata" src="${esc(u)}"></audio>`:m.k==='v'?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<img loading="lazy" alt="" src="${esc(u)}">`}</div>`};
-const vis=p=>{const n=Date.now();return !(p.exp&&p.exp<n)&&(p.ts<=n||p.uid===me.id)};
+const vis=p=>{const n=Date.now();return !BLK.has(p.uid)&&!(p.exp&&p.exp<n)&&(p.ts<=n||p.uid===me.id)};
 const QS=['إيه أحلى أكلة في بيتكم؟','لو معاك أجازة أسبوع، هتسافر فين؟','إيه أحلى ذكرى من أيام المدرسة؟','إيه الحاجة اللي بتفرحك بسرعة؟','لو تتعلم مهارة واحدة بكرة، هتبقى إيه؟','مين الشخص اللي أثّر فيك أكتر؟','إيه أحلى نصيحة سمعتها؟','شاي ولا قهوة؟ وليه؟','إيه الفيلم أو الكتاب اللي غيّر نظرتك؟','إيه أول حاجة هتعملها لو كسبت مليون؟','إيه عادة صغيرة بتحسن يومك؟','لو ترجع بالزمن، هتروح أنهي سنة؟','إيه أغرب هواية عندك؟','إيه اللي بتتمناه للسنة الجاية؟'];
 function post(p,id){
- const rs=Object.values(S.rx).filter(r=>r.pid===id),ce=Object.entries(S.cm).filter(([,c])=>c.pid===id).sort((a,b)=>a[1].ts-b[1].ts),cs=ce.map(x=>x[1]),my=S.rx[id+'_'+kk(me.id)],top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]),cmHtml=top.map(([cid,c])=>`<p><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b></span> ${esc(c.x)} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button></p>`+ce.filter(([,r])=>r.rp===cid).map(([,r])=>`<p class="rpl"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b></span> ${esc(r.x)}</p>`).join('')).join(''),rpTo=RP[id]&&S.cm[RP[id]];
- return `<article class="card" data-id="${esc(id)}"><div class="ph"><span class="ulink" data-uid="${esc(p.uid)}">${av(p.uid)}</span><div><b class="ulink" data-uid="${esc(p.uid)}">${esc(nm(p.uid))}</b><small>${p.ts>Date.now()?'<svg class="si s20"><use href="#i-lock"/></svg> كبسولة تُفتح '+new Date(p.ts).toLocaleDateString('ar-EG'):ago(p.ts)+' · '+(p.visibility==='private'?'<svg class="si s20"><use href="#i-lock"/></svg> خاص':p.visibility==='followers'?'<svg class="si s20"><use href="#i-users"/></svg> للمتابعين':'<svg class="si s20"><use href="#i-globe"/></svg> عام')}${p.exp?' · <svg class="si s20"><use href="#i-clock"/></svg> مؤقت':''}${p.edited?' · <svg class="si s20"><use href="#i-pencil"/></svg> معدّل':''}</small></div>${p.uid===me.id?'<span style="margin-right:auto;display:flex;gap:4px"><button class="ed" aria-label="تعديل"><svg class="si s20"><use href="#i-pencil"/></svg></button><button class="dl" aria-label="حذف"><svg class="si s20"><use href="#i-trash"/></svg></button></span>':''}</div>
+ const rs=Object.values(S.rx).filter(r=>r.pid===id),ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),cs=ce.map(x=>x[1]),my=S.rx[id+'_'+kk(me.id)],top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]),cmHtml=top.map(([cid,c])=>`<p><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b></span> ${esc(c.x)} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button></p>`+ce.filter(([,r])=>r.rp===cid).map(([,r])=>`<p class="rpl"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b></span> ${esc(r.x)}</p>`).join('')).join(''),rpTo=RP[id]&&S.cm[RP[id]];
+ return `<article class="card" data-id="${esc(id)}"><div class="ph"><span class="ulink" data-uid="${esc(p.uid)}">${av(p.uid)}</span><div><b class="ulink" data-uid="${esc(p.uid)}">${esc(nm(p.uid))}</b><small>${p.ts>Date.now()?'<svg class="si s20"><use href="#i-lock"/></svg> كبسولة تُفتح '+new Date(p.ts).toLocaleDateString('ar-EG'):ago(p.ts)+' · '+(p.visibility==='private'?'<svg class="si s20"><use href="#i-lock"/></svg> خاص':p.visibility==='followers'?'<svg class="si s20"><use href="#i-users"/></svg> للمتابعين':'<svg class="si s20"><use href="#i-globe"/></svg> عام')}${p.exp?' · <svg class="si s20"><use href="#i-clock"/></svg> مؤقت':''}${p.edited?' · <svg class="si s20"><use href="#i-pencil"/></svg> معدّل':''}</small></div>${p.uid!==me.id?'<span style="margin-right:auto"><button class="rpt" aria-label="إبلاغ" title="إبلاغ">⚑</button></span>':''}${p.uid===me.id?'<span style="margin-right:auto;display:flex;gap:4px"><button class="ed" aria-label="تعديل"><svg class="si s20"><use href="#i-pencil"/></svg></button><button class="dl" aria-label="حذف"><svg class="si s20"><use href="#i-trash"/></svg></button></span>':''}</div>
 ${EDIT===id?`<div class="txt"><textarea class="edta">${esc(p.x)}</textarea><div class="edb"><button class="btn edok">حفظ</button><button class="btn g edno">إلغاء</button></div></div>`:`<div class="txt">${esc(p.x)}</div>`}${media(p.m)}
 <div class="rxs" hidden>${E.map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>
 <div class="act"><button class="lk ${my?'on':''}">${my?`<span class="emo">${my.e}</span>`:'<svg class="si s20"><use href="#i-thumb"/></svg>'}<span>${my?'تفاعلت':'تفاعل'}</span>${rs.length?`<b class="n">${rs.length}</b>`:''}</button><button class="cmb"><svg class="si s20"><use href="#i-comment"/></svg><span>تعليق</span>${cs.length?`<b class="n">${cs.length}</b>`:''}</button><button class="shr"><svg class="si s20"><use href="#i-share"/></svg><span>مشاركة</span></button>${p.x.length>80||cs.length>1?'<button class="sm"><svg class="si s20"><use href="#i-spark"/></svg><span>لخّص</span></button>':''}</div>${SUM[id]?`<div class="sumb">✨ ${esc(SUM[id])}</div>`:''}
@@ -1449,7 +1479,7 @@ function paint(force){
  const dn=Math.floor(Date.now()/864e5),ans=Object.values(S.qa).filter(a=>a.day===dn),done=S.qa[dn+'_'+kk(me.id)];
  $('#qcard').innerHTML=`<div class="card qc"><b style="display:inline-flex;align-items:center;gap:6px"><svg class="si s20"><use href="#i-help"/></svg>سؤال الليلة</b><div class="txt" style="margin:6px 0">${QS[dn%QS.length]}</div>`+(done?`<div class="lock">جاوبت <svg class="si s20"><use href="#i-check"/></svg> إجابات الناس (${ans.length}):</div>`+ans.sort((a,b)=>b.ts-a.ts).map(a=>`<div class="qa"><b>${esc(nm(a.uid))}</b> ${esc(a.x)}</div>`).join(''):`<div class="lock">${ans.length} جاوبوا. جاوب عشان تشوف إجاباتهم</div><div class="cm"><div class="cmr"><input id="qin" placeholder="إجابتك..."><button id="qsend">إرسال</button></div></div>`)+'</div>';
  const day=Date.now()-864e5;
- $('#stories').innerHTML='<div class="st new" id="newSt"><b>＋</b>قصتك</div>'+sorted('st').filter(([,s])=>s.ts>day).map(([id,s],i)=>`<div class="st${Object.values(S.sv||{}).some(v=>v.uid===me.id&&v.sid===id)?' seen':''}" data-s="${esc(id)}"><div class="r" style="background:${s.m&&s.m.k==='i'?`url(${MU(s.m.id)}) center/cover`:grads[s.g|0]}">${esc(nm(s.uid)[0])}</div>${esc(nm(s.uid))}</div>`).join('');
+ $('#stories').innerHTML='<div class="st new" id="newSt"><b>＋</b>قصتك</div>'+sorted('st').filter(([,s])=>!BLK.has(s.uid)&&s.ts>day).map(([id,s],i)=>`<div class="st${Object.values(S.sv||{}).some(v=>v.uid===me.id&&v.sid===id)?' seen':''}" data-s="${esc(id)}"><div class="r" style="background:${s.m&&s.m.k==='i'?`url(${MU(s.m.id)}) center/cover`:grads[s.g|0]}">${esc(nm(s.uid)[0])}</div>${esc(nm(s.uid))}</div>`).join('');
  setAv($('#cav'),me.id);setAv($('#dav'),me.id);setAv($('#pav'),pu);
  $('#pname').textContent=nm(pu);$('#dnm').textContent=me.name;
  $('#album').innerHTML=mine.filter(([,p])=>p.m).map(([id,p])=>`<div data-a="${esc(id)}" style="${p.m.k==='i'?`background-image:url(${MU(p.m.id)})`:''}">${p.m.k==='v'?'▶':''}</div>`).join('')||'<div style="grid-column:1/-1;aspect-ratio:auto;padding:16px;color:var(--tx2)">لا توجد صور بعد</div>';
@@ -1462,7 +1492,7 @@ function paint(force){
  try{$$('#pstats .st-i[data-st]').forEach(function(b){b.style.cursor='pointer';b.onclick=function(){var t=b.dataset.st,k=t==='in'?'#flIn':'#flOut';var e=$(k);if(e)e.click()}})}catch(e){}
  $('#pabout').innerHTML=`<b>${esc(nm(pu))}</b><div class="row"><span>نوع الحساب</span><span>${((pu===me.id?me.private:(N[pu]&&N[pu].private))?'خاص':'عام')}</span></div><div class="row"><span>المنشورات</span><span>${mine.length}</span></div>`+(isMe?`<div class="row"><span>المتابعون</span><span>${fc}</span></div><div class="row"><span>أتابعهم</span><span>${fg}</span></div>`:'');
  if(isMe){let ab='';if(me.bio)ab+='<div class="pabio">'+esc(me.bio)+'</div>';if(me.link)ab+='<a class="pabio plink" href="'+esc(me.link)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+esc(me.link)+'</a>';if(ab){const bb=$('#pabout').querySelector('b');if(bb)bb.insertAdjacentHTML('afterend',ab);else $('#pabout').insertAdjacentHTML('afterbegin',ab)}}
- if(!isMe){const b=$('#ofw');b.dataset.u=pu;b.textContent=fbLabel(pu);b.classList.toggle('g',fwState(pu)!=='none')}
+ if(!isMe){const b=$('#ofw');b.dataset.u=pu;b.textContent=fbLabel(pu);b.classList.toggle('g',fwState(pu)!=='none');$('#obk').textContent=BLK.has(pu)?'إلغاء الحظر':'🚫 حظر'}
  const nts=[];
  Object.values(S.rx).forEach(r=>{const p=S.posts[r.pid];if(p&&p.uid===me.id&&r.uid!==me.id)nts.push({k:'rx',ts:r.ts,u:r.uid,t:`تفاعل ${r.e} مع منشورك`})});
  Object.values(S.cm).forEach(c=>{const p=S.posts[c.pid];if(p&&p.uid===me.id&&c.uid!==me.id)nts.push({k:'cm',ts:c.ts,u:c.uid,t:`علّق: ${c.x.slice(0,40)}`})});
@@ -1486,7 +1516,7 @@ function chPaint(){
  }else{
   const ids=new Set(PEOPLE.map(p=>p.id));Object.values(S.ms).forEach(m=>ids.add(m.from===me.id?m.to:m.from));ids.delete(me.id);
   const _svw=new Set(Object.values(S.sv||{}).filter(v=>v.uid===me.id).map(v=>v.sid)),_day=Date.now()-864e5;
-  const _byU={};sorted('st').filter(([,s])=>s.ts>_day).forEach(([id,s])=>{(_byU[s.uid]=_byU[s.uid]||[]).push([id,s])});
+  const _byU={};sorted('st').filter(([,s])=>!BLK.has(s.uid)&&s.ts>_day).forEach(([id,s])=>{(_byU[s.uid]=_byU[s.uid]||[]).push([id,s])});
   const _myS=_byU[me.id]||[];delete _byU[me.id];
   const _ring=u=>{const a=_byU[u]||[];return a.length?(a.some(([id])=>!_svw.has(id))?'un':'se'):''};
   const _mst='<div id="mst">'+(_myS.length?`<div class="st own" data-s="${_myS[0][0]}"><div class="r" style="background:${cl(me.id)}">${esc(nm(me.id)[0]||'؟')}</div>قصتك<small class="vc">👁 ${Object.values(S.sv||{}).filter(v=>_myS.some(([id])=>id===v.sid)).length} مشاهدة</small></div>`:`<div class="st add" id="mstNew"><div class="r">＋</div>قصتك</div>`)+Object.keys(_byU).map(u=>{const a=_byU[u],un=a.find(([id])=>!_svw.has(id));return `<div class="st${un?'':' seen'}" data-s="${un?un[0]:a[0][0]}"><div class="r" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</div>${esc(nm(u))}</div>`}).join('')+'</div>';
@@ -1568,6 +1598,8 @@ $('#msgBtn').onclick=()=>{ls('seenM',Date.now());$('#chat').hidden=false;$('#chL
 $('#chBack').onclick=()=>{if(!$('#chThread').hidden){$('#chThread').hidden=true;$('#chList').hidden=false;$('#chTitle').textContent='الرسائل';chPaint()}else $('#chat').hidden=true};
 $('#chSend').onclick=sendMsg;
 setTimeout(()=>{var s=document.getElementById("splash");if(s){s.classList.add("off");setTimeout(()=>s.remove(),600)}},1400);
+
+document.addEventListener('click',e=>{const t=e.target;let x;if(x=t.closest('[data-lg]')){e.preventDefault();openLegal(x.dataset.lg)}else if(x=t.closest('[data-ub]'))unblockUser(x.dataset.ub);else if(t.closest('#lgX'))$('#lg').hidden=true;else if(t.closest('#obk')){const u=VU;if(u)BLK.has(u)?unblockUser(u):(confirm('تحظر '+nm(u)+'؟ مش هيقدر يراسلك ومش هتشوف محتواه.')&&blockUser(u))}else if(t.closest('#orp')){if(VU)reportDlg('user',VU,VU)}else if((x=t.closest('.rpt'))){const a=x.closest('[data-id]');if(a&&S.posts[a.dataset.id])reportDlg('post',a.dataset.id,S.posts[a.dataset.id].uid)}});
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}try{if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 
 /* ===== الوضع المحلي التجريبي: بيانات وهمية، من غير أي اتصال بـ Supabase ===== */
@@ -1636,10 +1668,10 @@ try{
  $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.textContent='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال بـ Supabase.'}
  as={upload:async b=>{const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
  $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
- C.forEach(sub);loadPeople();loadMyProfile();initCalls();paint(1);setInterval(draw,30000);openPermalink();
+ C.forEach(sub);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
 })();
 </script>
-<script id="xpro-js">
+<div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
 /* ============================================================
    Xocial UI v2 — عارض الصور + عارض القصص + لمسات الواجهة
    يعتمد على الدوال العامة الموجودة في التطبيق (S, me, MU, nm, grads, ago)
@@ -2887,8 +2919,8 @@ window.CHX=(function(){
    {i:'🎨',t:'مظهر المحادثة',fn:themeSheet},
    {i:isM?'🔔':'🔕',t:isM?'إلغاء الكتم':'كتم الإشعارات',fn:()=>{if(muted[cur])delete muted[cur];else muted[cur]=true;save();toast(muted[cur]?'تم كتم إشعارات المحادثة':'اتلغى الكتم')}},
    {i:'🧹',t:'مسح المحادثة',d:1,fn:clearChat},
-   {i:'🚫',t:'حظر',d:1,fn:()=>{if(!confirm('تحظر '+nm(cur)+'؟ مش هيقدر يبعتلك رسايل.'))return;blocked[cur]=true;save();toast('تم حظر '+nm(cur));$('#chBack').click()}},
-   {i:'⚑',t:'إبلاغ',d:1,fn:()=>{if(confirm('إبلاغ عن '+nm(cur)+'؟'))toast('وصلنا بلاغك وهنراجعه')}}];
+   {i:'🚫',t:'حظر',d:1,fn:()=>{if(!confirm('تحظر '+nm(cur)+'؟ مش هيقدر يراسلك ومش هتشوف محتواه.'))return;const u=cur;if(window.blockUser)blockUser(u);else{blocked[u]=true;save()}$('#chBack').click()}},
+   {i:'⚑',t:'إبلاغ',d:1,fn:()=>{if(window.reportDlg)reportDlg('user',cur,cur)}}];
   const r=$('#chOpts').getBoundingClientRect();showMenu(items,r.left-170,r.bottom+6)}
  function themeSheet(){mkBack();sheet=document.createElement('div');sheet.className='chx-sheet';
   let h='<h3>مظهر المحادثة</h3><div class="chx-ths">';
@@ -2914,7 +2946,7 @@ window.CHX=(function(){
  function bind(){const o=$('#chOpts');if(o)o.addEventListener('click',e=>{e.stopPropagation();optsMenu()});
   const q=$('#chSq');if(q)q.addEventListener('input',()=>filterMsgs(q.value.trim()))}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
- return{theme:theme,afterPaint:afterPaint,rpBar:rpBar,isBlocked:u=>!!blocked[u],_msgMenu:msgMenu,_optsMenu:optsMenu,_themeSheet:themeSheet,
+ return{theme:theme,afterPaint:afterPaint,rpBar:rpBar,isBlocked:u=>!!blocked[u]||!!(window.BLK&&BLK.has(u)),_msgMenu:msgMenu,_optsMenu:optsMenu,_themeSheet:themeSheet,
   get rp(){return st.rp},set rp(v){st.rp=v},get editing(){return st.editing},set editing(v){st.editing=v}};
 })();
 
