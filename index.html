@@ -1552,7 +1552,7 @@ ${EDIT===id?`<div class="txt"><textarea class="edta">${esc(p.x)}</textarea><div 
 <div class="cm" ${OPEN.has(id)?'':'hidden'}>${cmHtml}${rpTo?`<div class="rpn">↩ ردًّا على ${esc(nm(rpTo.uid))} <button class="rpx">× إلغاء</button></div>`:''}<div class="cmr"><input placeholder="${rpTo?'اكتب ردّك...':'اكتب تعليقًا...'}"><button class="cs">إرسال</button></div></div></article>`}
 function paint(force){
  if(!force&&document.activeElement&&document.activeElement.matches('.cm input,.edta')){setTimeout(draw,1500);return}
- const ps=sorted('posts').filter(([,p])=>vis(p)),fd=FEED==='fw'?ps.filter(([,p])=>p.uid===me.id||fwState(p.uid)==='ok'):ps,pu=VU||me.id,isMe=pu===me.id,mine=ps.filter(([,p])=>p.uid===pu),empty='<div class="card" style="color:var(--tx2);text-align:center">لا توجد منشورات بعد، كن أول من ينشر</div>';
+ const ps=sorted('posts').filter(([,p])=>vis(p)),fd=FEED==='fw'?ps.filter(([,p])=>p.uid===me.id||fwState(p.uid)==='ok'):ps,pu=VU||me.id,isMe=pu===me.id,mine=ps.filter(([,p])=>p.uid===pu&&!p.pg),empty='<div class="card" style="color:var(--tx2);text-align:center">لا توجد منشورات بعد، كن أول من ينشر</div>';
  $('#feed').innerHTML=fd.map(([id,p])=>post(p,id)).join('')||empty;$('#pin').innerHTML=PIN&&S.posts[PIN]?'<div class="card pinh"><svg class="si s20"><use href="#i-share"/></svg> منشور مشترك<button id="unpin" class="btn g">إغلاق</button></div>'+post(S.posts[PIN],PIN):'';pgDraw();$('#hdAv').innerHTML=av(me.id);
  $('#mine').innerHTML=mine.map(([id,p])=>post(p,id)).join('')||(isMe?empty:'<div class="card" style="color:var(--tx2);text-align:center">لا توجد منشورات ظاهرة لك من هذا المستخدم.</div>');
  const dn=Math.floor(Date.now()/864e5),ans=Object.values(S.qa).filter(a=>a.day===dn),done=S.qa[dn+'_'+kk(me.id)];
