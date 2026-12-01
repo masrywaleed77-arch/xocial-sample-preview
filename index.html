@@ -1096,7 +1096,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v41 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v42 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1315,8 +1315,8 @@ async function shareApp(){const url=location.protocol.startsWith('http')?locatio
  window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank')}
 /* الغلاف */
 const CV={};
-async function coverUrl(path){if(!path||!/^[0-9a-f-]{36}\/cover-\d+\.jpg$/.test(path))return '';const c=CV[path];if(c&&c.exp>Date.now())return c.url;const r=await sb.storage.from('covers').createSignedUrl(path,3600);if(r.error||!r.data||!r.data.signedUrl)return '';CV[path]={url:r.data.signedUrl,exp:Date.now()+3000000};return CV[path].url}
-async function paintCover(u){const el=$('#v-profile .cover');if(!el)return;const path=u===me.id?me.cover_path:(N[u]&&N[u].cover_path);if(!path){el.style.backgroundImage='';return}const url=await coverUrl(path);if(url&&(VU||me.id)===u)el.style.backgroundImage=`url("${url.replace(/"/g,'%22')}")`}
+async function coverUrl(path){if(!path||!/^[0-9a-f-]{36}\/cover-\d+\.jpg$/.test(path))return '';const c=CV[path];if(c&&c.exp>Date.now())return c.url;let url='';try{const r=await sb.storage.from('covers').createSignedUrl(path,3600);if(!r.error&&r.data&&r.data.signedUrl)url=r.data.signedUrl}catch(e){}if(!url){try{const p=sb.storage.from('covers').getPublicUrl(path);if(p&&p.data&&p.data.publicUrl)url=p.data.publicUrl}catch(e){}}if(!url)return '';CV[path]={url:url,exp:Date.now()+3000000};return CV[path].url}
+async function paintCover(u){const el=$('#v-profile .cover');if(!el)return;const path=u===me.id?me.cover_path:(N[u]&&N[u].cover_path);if(!path){el.style.backgroundImage='';return}const url=await coverUrl(path);if(!url||(VU||me.id)!==u)return;const img=new Image();img.onload=()=>{if((VU||me.id)===u)el.style.backgroundImage=`url("${url.replace(/"/g,'%22')}")`};img.src=url}
 function cropCover(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{const W=1200,H=400,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),r=Math.max(W/im.width,H/im.height),w=W/r,h=H/r;g.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,W,H);URL.revokeObjectURL(url);let q=.85;const tryIt=()=>c.toBlob(b=>{if(!b)return rej(new Error('تعذّر معالجة الصورة'));if(b.size<=1.8*1048576||q<.4)b.size<=1.8*1048576?res(b):rej(new Error('الصورة كبيرة بعد الضغط'));else{q-=.1;tryIt()}},'image/jpeg',q);tryIt()};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
 async function saveCover(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('اختار صورة JPG أو PNG أو WEBP');if(file.size>15*1048576)return toast('الصورة أكبر من ١٥ ميجا');
@@ -1585,7 +1585,7 @@ function demoClient(){
    rows.sort((x,y)=>y.ts-x.ts);return{data:rows.slice(0,this.lim).map(r=>({id:r.id,data:r.data})),error:null}}}
  const files={},meRow={id:U.me,name:'مستخدم تجريبي',color:'#6a4cff'},ch={on(){return ch},subscribe(){return ch}},no=async()=>({error:{message:'الرفع غير متاح في الوضع المحلي'}});
  return{auth:{getSession:async()=>({data:{session:{user:{id:U.me,email:'demo@local',user_metadata:{full_name:'مستخدم تجريبي'}}}}}),signInWithOAuth:async()=>{},signOut:async()=>{},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
-  from:t=>new Q(t),channel:()=>ch,removeChannel(){},storage:{from:b=>({createSignedUrl:async p=>files[b+p]?{data:{signedUrl:files[b+p]},error:null}:{data:null,error:{message:'demo'}},upload:async(p,blob)=>(files[b+p]=URL.createObjectURL(blob),{error:null}),remove:async()=>({error:null})})}}}
+  from:t=>new Q(t),channel:()=>ch,removeChannel(){},storage:{from:b=>({createSignedUrl:async p=>files[b+p]?{data:{signedUrl:files[b+p]},error:null}:{data:null,error:{message:'demo'}},getPublicUrl:p=>({data:{publicUrl:files[b+p]||''}}),upload:async(p,blob)=>(files[b+p]=URL.createObjectURL(blob),{error:null}),remove:async()=>({error:null})})}}}
 
 /* ===== زرار الرجوع في أندرويد: يقفل آخر نافذة بدل ما يخرج من التطبيق ===== */
 function makeNav(d){let pushed=0,ignore=0,timer=null;
