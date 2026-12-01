@@ -1162,6 +1162,7 @@ article .pgx-fsrc{padding:0 0 8px}
 .pgx-fhead{display:flex;align-items:center;gap:8px;cursor:pointer}
 .pgx-ghead b{font-size:16px}
 .pgx-memline{font-size:12px;color:var(--tx2);padding:2px 4px 6px}
+.pgx-ulink{cursor:pointer}
 
 </style>
 </head>
@@ -1540,7 +1541,7 @@ async function load(c){const x=await sb.from('docs').select('id,data').eq('col',
 function sub(c){load(c);sb.channel('r-'+c).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'col=eq.'+c},()=>{clearTimeout(RF[c]);RF[c]=setTimeout(()=>load(c),300)}).subscribe()}
 async function loadPeople(){const x=await profs(q=>q.neq('id',me.id).limit(200));PEOPLE=x.data||[];PEOPLE.forEach(p=>N[p.id]=p);draw()}
 const media=m=>{if(!m)return '';const u=MU(m.id);if(!u)return '<div class="md" style="padding:24px;text-align:center;color:var(--tx2)">جاري تحميل الوسائط…</div>';return `<div class="md">${m.k==='a'?`<audio controls preload="metadata" src="${esc(u)}"></audio>`:m.k==='v'?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<img loading="lazy" alt="" src="${esc(u)}">`}</div>`};
-const vis=p=>{const n=Date.now();return !BLK.has(p.uid)&&!(p.exp&&p.exp<n)&&(p.ts<=n||p.uid===me.id)};
+const vis=p=>{const n=Date.now();return !BLK.has(p.uid)&&!(p.exp&&p.exp<n)&&(p.ts<=n||p.uid===me.id)&&(p.uid===me.id||!p.visibility||p.visibility==='public'||(p.visibility==='followers'&&fwState(p.uid)==='ok'))};
 const QS=['إيه أحلى أكلة في بيتكم؟','لو معاك أجازة أسبوع، هتسافر فين؟','إيه أحلى ذكرى من أيام المدرسة؟','إيه الحاجة اللي بتفرحك بسرعة؟','لو تتعلم مهارة واحدة بكرة، هتبقى إيه؟','مين الشخص اللي أثّر فيك أكتر؟','إيه أحلى نصيحة سمعتها؟','شاي ولا قهوة؟ وليه؟','إيه الفيلم أو الكتاب اللي غيّر نظرتك؟','إيه أول حاجة هتعملها لو كسبت مليون؟','إيه عادة صغيرة بتحسن يومك؟','لو ترجع بالزمن، هتروح أنهي سنة؟','إيه أغرب هواية عندك؟','إيه اللي بتتمناه للسنة الجاية؟'];
 function post(p,id){
  const rs=Object.values(S.rx).filter(r=>r.pid===id),ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),cs=ce.map(x=>x[1]),my=S.rx[id+'_'+kk(me.id)],top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]),cmHtml=top.map(([cid,c])=>`<p><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b></span> ${esc(c.x)} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button></p>`+ce.filter(([,r])=>r.rp===cid).map(([,r])=>`<p class="rpl"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b></span> ${esc(r.x)}</p>`).join('')).join(''),rpTo=RP[id]&&S.cm[RP[id]];
@@ -3159,11 +3160,11 @@ function postCard(pid,p,isGroup,canInteract){
  const liked=!!(isGroup?D.grx:S.rx)[pid+'_'+kk(me.id)];
  let author;
  if(!isGroup&&p.pg&&D.pages[p.pg])author=avHtml(D.pages[p.pg].name,D.pages[p.pg].av,'pgx-pav')+'<div><b>'+esc(D.pages[p.pg].name)+'</b><small>'+ago(p.ts)+' · صفحة</small></div>';
- else author=avHtml(pname(p.uid),null,'pgx-pav')+'<div><b>'+esc(pname(p.uid))+'</b><small>'+ago(p.ts)+'</small></div>';
+ else author='<span class="pgx-ulink" data-uopen="'+esc(p.uid)+'">'+avHtml(pname(p.uid),null,'pgx-pav')+'</span><div class="pgx-ulink" data-uopen="'+esc(p.uid)+'"><b>'+esc(pname(p.uid))+'</b><small>'+ago(p.ts)+'</small></div>';
  let media='';
  if(p.m&&p.m.id){const u=murl(p.m.id);if(u)media=p.m.k==='v'?'<video class="pgx-media" src="'+u+'" controls></video>':'<img class="pgx-media" src="'+u+'" alt="">'}
  const canDel=p.uid===me.id||(isGroup&&canModerate(cur.gr));
- const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const c=en[1];return '<div class="pgx-cm"><b>'+esc(pname(c.uid))+':</b> '+esc(c.x)+'</div>'}).join('');
+ const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const c=en[1];return '<div class="pgx-cm"><b class="pgx-ulink" data-uopen="'+esc(c.uid)+'">'+esc(pname(c.uid))+':</b> '+esc(c.x)+'</div>'}).join('');
  return '<div class="pgx-post">'+author+
   (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
   '<div class="pgx-actions">'+(canInteract?'<button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">👍 '+likes.length+'</button>':'<span>👍 '+likes.length+'</span>')+
@@ -3363,10 +3364,10 @@ async function deleteGroup(){
 function pageAdmins(){
  const pid=cur.pg;
  const rows=pgFollowers(pid).map(function(k){const m=D.pgm[k];
-  return '<div class="pgx-mrow"><b>'+esc(pname(m.uid))+'</b><small>'+(m.role==='admin'?'مشرف':'متابع')+'</small>'+
+  return '<div class="pgx-mrow"><b class="pgx-ulink" data-uopen="'+esc(m.uid)+'">'+esc(pname(m.uid))+'</b><small>'+(m.role==='admin'?'مشرف':'متابع')+'</small>'+
   (m.role==='admin'?'<button class="pgx-btn2" data-pgunadm="'+k+'">إلغاء الإشراف</button>':'<button class="pgx-btn" data-pgadm="'+k+'">تعيين مشرف</button>')+'</div>'}).join('');
  const own=D.pages[pid]?D.pages[pid].uid:null;
- const head=own?'<div class="pgx-mrow"><b>'+esc(pname(own))+'</b><small>المالك</small></div>':'';
+ const head=own?'<div class="pgx-mrow"><b class="pgx-ulink" data-uopen="'+esc(own)+'">'+esc(pname(own))+'</b><small>المالك</small></div>':'';
  openOv('<h3>مشرفو الصفحة</h3>'+head+(rows||'<div class="pgx-empty">مفيش متابعين لسه</div>')+
   '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
 }
@@ -3378,14 +3379,14 @@ function groupMembers(){
    btns='<select data-grole="'+k+'"><option value="member" '+(m.role==='member'?'selected':'')+'>عضو</option><option value="mod" '+(m.role==='mod'?'selected':'')+'>مشرف</option><option value="admin" '+(m.role==='admin'?'selected':'')+'>أدمن</option></select>';
   }
   if(canManageGroup(gid)&&!isOwnerRow&&!isMe)btns+='<button class="pgx-btn2 pgx-danger" data-grm="'+k+'">إزالة</button>';
-  return '<div class="pgx-mrow"><b>'+esc(pname(m.uid))+(isMe?' (أنت)':'')+'</b><small>'+({owner:'المالك',admin:'أدمن',mod:'مشرف',member:'عضو'}[m.role]||m.role)+'</small>'+btns+'</div>'}).join('');
+  return '<div class="pgx-mrow"><b class="pgx-ulink" data-uopen="'+esc(m.uid)+'">'+esc(pname(m.uid))+(isMe?' (أنت)':'')+'</b><small>'+({owner:'المالك',admin:'أدمن',mod:'مشرف',member:'عضو'}[m.role]||m.role)+'</small>'+btns+'</div>'}).join('');
  openOv('<h3>أعضاء الجروب ('+gmMembers(gid).length+')</h3>'+rows+
   '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
 }
 function groupReqs(){
  const gid=cur.gr;
  const rows=gmPending(gid).map(function(k){const m=D.gm[k];
-  return '<div class="pgx-mrow"><b>'+esc(pname(m.uid))+'</b><small>طلب انضمام</small>'+
+  return '<div class="pgx-mrow"><b class="pgx-ulink" data-uopen="'+esc(m.uid)+'">'+esc(pname(m.uid))+'</b><small>طلب انضمام</small>'+
   '<button class="pgx-btn" data-gracc="'+k+'">قبول</button><button class="pgx-btn2 pgx-danger" data-grdec="'+k+'">رفض</button></div>'}).join('');
  openOv('<h3>طلبات الانضمام</h3>'+(rows||'<div class="pgx-empty">مفيش طلبات</div>')+
   '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
@@ -3467,7 +3468,7 @@ function groupCard(pid,p){
  const h=document.createElement('div');h.className='pgx-fhead pgx-ghead';h.setAttribute('data-gropen',p.gr);
  h.innerHTML=avHtml(g.name,g.av,'pgx-pav')+'<div><b>'+esc(g.name)+'</b><small>جروب · '+ago(p.ts)+'</small></div>';
  wrap.appendChild(h);
- const mem=document.createElement('div');mem.className='pgx-memline';mem.textContent='\u{1F464} '+pname(p.uid);
+ const mem=document.createElement('div');mem.className='pgx-memline';mem.innerHTML='\u{1F464} <span class="pgx-ulink" data-uopen="'+esc(p.uid)+'">'+esc(pname(p.uid))+'</span>';
  wrap.appendChild(mem);
  const body=document.createElement('div');body.innerHTML=postCard(pid,p,true,true);
  const post=body.firstElementChild;
@@ -3513,6 +3514,7 @@ const _rr=rerender;rerender=function(){_rr();try{feedAugment()}catch(e){}};
 document.addEventListener('click',async e=>{const t=e.target;let x;
  if(x=t.closest('[data-pgopen]')){if(!D.loaded)await loadAll();cur.pg=x.getAttribute('data-pgopen');go('page');renderPageDetail()}
  else if(x=t.closest('[data-gropen]')){if(!D.loaded)await loadAll();cur.gr=x.getAttribute('data-gropen');go('group');renderGroupDetail()}
+ else if(x=t.closest('[data-uopen]')){if(typeof openUser==='function')openUser(x.getAttribute('data-uopen'))}
 },true);
 
 /* ---------- تشغيل ---------- */
