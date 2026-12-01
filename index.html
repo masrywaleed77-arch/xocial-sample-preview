@@ -1059,7 +1059,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v37 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v38 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2771,8 +2771,9 @@ window.CHX=(function(){
  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{if(pt){clearTimeout(pt);pt=null}},true));
  document.addEventListener('contextmenu',e=>{const g=e.target.closest&&e.target.closest('#chMsgs .mg');if(g){e.preventDefault();msgMenu(g.dataset.m,e.clientX,e.clientY)}});
  /* إصلاح اختفاء شريط الإرسال لما الكيبورد يفتح */
- if(window.visualViewport){const vv=visualViewport,fix=()=>{const c=$('#chat');if(!c||c.hidden)return;
-   c.style.height=vv.height+'px';c.style.top=vv.offsetTop+'px';c.style.inset='auto 0 auto 0';c.style.maxWidth='520px';c.style.margin='0 auto';
+ if(window.visualViewport){const vv=visualViewport,clr=c=>{c.style.top=c.style.bottom=c.style.left=c.style.right=c.style.height=''},fix=()=>{const c=$('#chat');if(!c)return;
+   if(c.hidden){clr(c);return}
+   c.style.left='0';c.style.right='0';c.style.bottom='auto';c.style.top=vv.offsetTop+'px';c.style.height=vv.height+'px';
    const b=$('#chMsgs');if(b&&document.activeElement===$('#chInp'))b.scrollTop=b.scrollHeight};
   vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);
   document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='chInp')setTimeout(fix,60)})}
