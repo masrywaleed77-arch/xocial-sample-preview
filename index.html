@@ -1096,7 +1096,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v48 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v49</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2890,6 +2890,7 @@ window.CHX=(function(){
  function theme(){const c=$('#chat');if(!c)return;const t=THEMES[themeIdx()]||THEMES[0];
   c.style.setProperty('--chbg',t.bg||'var(--bg)');c.style.setProperty('--chme',t.me||'var(--bl)');c.style.setProperty('--chmetx',t.metx||'#fff');c.style.setProperty('--chth',t.th||'var(--card2)');c.style.setProperty('--chthtx',t.thtx||'var(--tx)')}
  function closeAll(){[back,menu,sheet].forEach(e=>{if(e)e.remove()});back=menu=sheet=null}
+ function cfm(t,s2,y,fn){const o=document.createElement('div');o.className='rpov';const E=window.esc||(x=>String(x));o.innerHTML='<div class="rpbx"><b>'+E(t)+'</b>'+(s2?'<small>'+E(s2)+'</small>':'')+'<button class="btn g pmd" id="cfY">'+E(y)+'</button><button class="btn primary" id="cfN">لأ، رجوع</button></div>';document.body.appendChild(o);const cl=()=>o.remove();o.onclick=e=>{if(e.target===o)cl()};o.querySelector('#cfN').onclick=cl;o.querySelector('#cfY').onclick=()=>{cl();fn()}}
  function mkBack(){closeAll();back=document.createElement('div');back.className='chx-back';back.onclick=closeAll;document.body.appendChild(back)}
  function place(el,x,y){document.body.appendChild(el);const r=el.getBoundingClientRect();el.style.left=Math.min(Math.max(8,x),innerWidth-r.width-8)+'px';el.style.top=Math.min(Math.max(8,y),innerHeight-r.height-8)+'px'}
  function showMenu(items,x,y){mkBack();menu=document.createElement('div');menu.className='chx-menu';
@@ -2906,22 +2907,22 @@ window.CHX=(function(){
    {i:'📋',t:'نسخ',fn:()=>{const v=m.x||'';if(!v)return toast('مفيش نص للنسخ');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>toast('اتنسخت'),()=>toast('تعذّر النسخ'));else toast('النسخ غير متاح هنا')}},
    {i:'❤️',t:'تفاعل',fn:()=>emojiRow(id,x,y)}];
   if(own){items.push({i:'✏️',t:'تعديل',fn:()=>{st.editing=id;st.rp=null;$('#chInp').value=m.x||'';rpBar();$('#chInp').focus()}});
-   items.push({i:'🗑',t:'حذف',d:1,fn:()=>{if(confirm('تحذف الرسالة؟'))del('ms',id)}})}
+   items.push({i:'🗑',t:'حذف',d:1,fn:()=>{cfm('تحذف الرسالة؟','مش هتقدر ترجعها تاني.','أيوه، احذف',()=>del('ms',id))}})}
   showMenu(items,x,y)}
  function rpBar(){const b=$('#rpBar');if(!b)return;
   if(st.rp){b.hidden=false;b.innerHTML='';const s=document.createElement('span');s.innerHTML='↩ ردًا على <b></b>: ';s.querySelector('b').textContent=nm(st.rp.u);s.appendChild(document.createTextNode(String(st.rp.x).slice(0,60)));const x=document.createElement('span');x.className='x';x.textContent='×';x.onclick=()=>{st.rp=null;rpBar()};b.appendChild(s);b.appendChild(x)}
   else if(st.editing){b.hidden=false;b.innerHTML='';const s=document.createElement('span');s.textContent='✏️ تعديل الرسالة';const x=document.createElement('span');x.className='x';x.textContent='×';x.onclick=()=>{st.editing=null;$('#chInp').value='';rpBar()};b.appendChild(s);b.appendChild(x)}
   else b.hidden=true}
  function filterMsgs(q){$$('#chMsgs .mg').forEach(el=>{el.style.display=!q||el.textContent.includes(q)?'':'none'})}
- function clearChat(){if(!confirm('تمسح كل رسائل المحادثة دي؟'))return;
-  Object.keys(S.ms).forEach(id=>{const m=S.ms[id];if((m.from===me.id&&m.to===cur)||(m.from===cur&&m.to===me.id))del('ms',id)});toast('اتمسحت المحادثة')}
+ function doClear(){Object.keys(S.ms).forEach(id=>{const m=S.ms[id];if((m.from===me.id&&m.to===cur)||(m.from===cur&&m.to===me.id))del('ms',id)});toast('اتمسحت المحادثة')}
+ function clearChat(){cfm('تمسح كل رسائل المحادثة دي؟','مش هتقدر ترجعهم تاني.','أيوه، امسح',doClear)}
  function optsMenu(){if($('#chThread').hidden)return toast('افتح محادثة الأول');
   const isM=!!muted[cur],items=[
    {i:'🔎',t:'بحث في المحادثة',fn:()=>{const s=$('#chSearch');s.hidden=!s.hidden;if(!s.hidden)$('#chSq').focus();else{$('#chSq').value='';filterMsgs('')}}},
    {i:'🎨',t:'مظهر المحادثة',fn:themeSheet},
    {i:isM?'🔔':'🔕',t:isM?'إلغاء الكتم':'كتم الإشعارات',fn:()=>{if(muted[cur])delete muted[cur];else muted[cur]=true;save();toast(muted[cur]?'تم كتم إشعارات المحادثة':'اتلغى الكتم')}},
    {i:'🧹',t:'مسح المحادثة',d:1,fn:clearChat},
-   {i:'🚫',t:'حظر',d:1,fn:()=>{if(!confirm('تحظر '+nm(cur)+'؟ مش هيقدر يراسلك ومش هتشوف محتواه.'))return;const u=cur;if(window.blockUser)blockUser(u);else{blocked[u]=true;save()}$('#chBack').click()}},
+   {i:'🚫',t:'حظر',d:1,fn:()=>{const u=cur;cfm('تحظر '+nm(u)+'؟','مش هيقدر يراسلك ومش هتشوف منشوراته وقصصه. تقدر تلغي الحظر من الإعدادات.','أيوه، احظر',()=>{if(window.blockUser)blockUser(u);else{blocked[u]=true;save()}const b=$('#chBack');if(b)b.click()})}},
    {i:'⚑',t:'إبلاغ',d:1,fn:()=>{if(window.reportDlg)reportDlg('user',cur,cur)}}];
   const r=$('#chOpts').getBoundingClientRect();showMenu(items,r.left-170,r.bottom+6)}
  function themeSheet(){mkBack();sheet=document.createElement('div');sheet.className='chx-sheet';
