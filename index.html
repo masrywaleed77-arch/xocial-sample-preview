@@ -3033,7 +3033,7 @@ function murl(id){if(!id)return '';if(UC[id])return UC[id];
  sb.storage.from('media').createSignedUrl(id,3600).then(r=>{if(!r.error&&r.data&&r.data.signedUrl){UC[id]=r.data.signedUrl;rerender()}}).catch(()=>{});return ''}
 function putDoc(col,id,data){return sb.from('docs').upsert({col:col,id:id,ts:data.ts||Date.now(),data:data})}
 function delDoc(col,id){return sb.from('docs').delete().eq('col',col).eq('id',id)}
-function pname(uid){return (window.N&&N[uid]&&N[uid].name)||'مستخدم'}
+function pname(uid){if(uid===me.id)return me.name||'أنا';try{if(typeof N!=='undefined'&&N[uid]&&N[uid].name)return N[uid].name}catch(e){}return 'مستخدم'}
 function pcolor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return ['#6a4cff','#e91e63','#2d88ff','#00a884','#ff9800','#8b5cf6'][h%6]}
 function avHtml(name,av,cls){const u=murl(av);if(u)return '<img class="'+cls+'" src="'+u+'" alt="">';
  return '<span class="'+cls+' pgx-avl" style="background:'+pcolor(name||'؟')+'">'+esc((name||'؟').trim()[0]||'؟')+'</span>'}
@@ -3223,8 +3223,8 @@ function renderGroupDetail(){
  if(canManageGroup(cur.gr)&&pend.length)acts+='<button class="pgx-btn" id="grReqs">طلبات الانضمام ('+pend.length+')</button>';
  if(st==='ok')acts+='<button class="pgx-btn2" data-grlv="'+cur.gr+'">خروج من الجروب</button>';
  else if(st==='pending')acts+='<button class="pgx-btn2" data-grlv="'+cur.gr+'">إلغاء الطلب</button>';
- else if(g.priv==='private')acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">طلب انضمام</button>';
- else acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">انضمام</button>';
+ else if(!st&&g.priv==='private')acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">طلب انضمام</button>';
+ else if(!st)acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">انضمام</button>';
  acts+='</div>';
  let body='';
  if(st==='ok'||st==='owner'){
