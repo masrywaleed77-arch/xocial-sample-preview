@@ -1096,7 +1096,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v43 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v44 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1303,7 +1303,7 @@ const fwState=u=>{const d=S.fw[fwKey(u)];return !d?'none':(d.st==='pending'?'pen
 const fbLabel=u=>({none:'متابعة',pending:'تم الطلب · إلغاء',ok:'إلغاء المتابعة'})[fwState(u)];
 const fbBtn=u=>`<button class="btn fb ${fwState(u)==='none'?'':'g'}" data-u="${esc(u)}">${fbLabel(u)}</button>`;
 const reqs=()=>Object.entries(S.fw).filter(([,f])=>f.b===me.id&&f.st==='pending');
-async function acceptReq(id){const f=S.fw[id];if(!f||f.b!==me.id)return;const nd={...f,st:'ok'};S.fw[id]=nd;draw();const r=await sb.from('docs').update({data:nd}).eq('col','fw').eq('id',id).select('id');if(r.error||!(r.data&&r.data.length)){S.fw[id]=f;draw();toast('تعذّر قبول الطلب'+(r.error?': '+r.error.message:' (محتاج تحديث قاعدة البيانات)'));return}snd('like');toast('تم قبول المتابعة')}
+async function acceptReq(id){const f=S.fw[id];if(!f||f.b!==me.id)return;const nd={...f,st:'ok',ats:Date.now()};S.fw[id]=nd;draw();const r=await sb.from('docs').update({data:nd}).eq('col','fw').eq('id',id).select('id');if(r.error||!(r.data&&r.data.length)){S.fw[id]=f;draw();toast('تعذّر قبول الطلب'+(r.error?': '+r.error.message:' (محتاج تحديث قاعدة البيانات)'));return}snd('like');toast('تم قبول المتابعة')}
 function declineReq(id){const f=S.fw[id];if(f&&f.b===me.id)del('fw',id)}
 async function setPrivate(v){const r=await sb.from('profiles').update({private:v}).eq('id',me.id).select('id');
  if(r.error){toast(/private|42703|column/i.test((r.error.message||'')+(r.error.code||''))?'ميزة الحساب الخاص محتاجة تحديث قاعدة البيانات (ملف 03-follow-requests.sql) ولسه ما اتنفذش':'تعذّر الحفظ: '+r.error.message);return}
@@ -1454,8 +1454,9 @@ function paint(force){
  Object.values(S.rx).forEach(r=>{const p=S.posts[r.pid];if(p&&p.uid===me.id&&r.uid!==me.id)nts.push({k:'rx',ts:r.ts,u:r.uid,t:`تفاعل ${r.e} مع منشورك`})});
  Object.values(S.cm).forEach(c=>{const p=S.posts[c.pid];if(p&&p.uid===me.id&&c.uid!==me.id)nts.push({k:'cm',ts:c.ts,u:c.uid,t:`علّق: ${c.x.slice(0,40)}`})});
   reqs().forEach(([id,f])=>nts.push({k:'fr',id,ts:f.ts,u:f.a,t:'عايز يتابعك'}));
+ Object.values(S.fw).forEach(f=>{if(f.a===me.id&&f.st==='ok'&&f.ats)nts.push({k:'fa',ts:f.ats,u:f.b,t:'قبل طلب متابعتك ✅'})});
  nts.sort((a,b)=>b.ts-a.ts);
- const nv=nts.filter(n=>NF==='all'||n.k===NF),nc=k=>k==='all'?nts.length:nts.filter(n=>n.k===k).length;
+ const nv=nts.filter(n=>NF==='all'||n.k===NF||(NF==='fr'&&n.k==='fa')),nc=k=>k==='all'?nts.length:nts.filter(n=>k==='fr'?(n.k==='fr'||n.k==='fa'):n.k===k).length;
   $('#v-notifs').innerHTML='<div class="card"><b>الإشعارات</b></div><div class="ntabs">'+[['all','الكل'],['rx','الإعجابات'],['cm','التعليقات'],['fr','الطلبات']].map(([k,l])=>`<button data-nf="${k}" class="${NF===k?'on':''}">${l}${nc(k)?` (${nc(k)})`:''}</button>`).join('')+'</div>'+(nv.map(n=>`<div class="row"><span class="ulink" data-uid="${esc(n.u)}">${av(n.u)}</span><div><b>${esc(nm(n.u))}</b> ${esc(n.t)}<small>${ago(n.ts)}</small></div>${n.k==='fr'?`<span class="rqb"><button class="btn rqa" data-id="${esc(n.id)}">قبول</button><button class="btn g rqd" data-id="${esc(n.id)}">رفض</button></span>`:''}</div>`).join('')||'<div class="card" style="color:var(--tx2)">لا توجد إشعارات'+(NF==='all'?'':' في هذا القسم')+'</div>');
  bd($('#bellBtn i'),nts.filter(n=>n.ts>ls('seenN')).length);
  bd($('#msgBtn i'),Object.values(S.ms).filter(m=>m.to===me.id&&m.ts>ls('seenM')).length);
@@ -1512,7 +1513,7 @@ document.addEventListener('click',e=>{
  const s=t.closest('[data-s]');if(s){const x=S.st[s.dataset.s];if(x){$('#sv').style.background=grads[x.g|0];$('#sv').innerHTML=`<b>${esc(nm(x.uid))}</b>${media(x.m)}<p>${esc(x.x)}</p>`;$('#sv').hidden=false}}
  const fc=t.closest('[data-f]');if(fc){FEED=fc.dataset.f;$$('.chips button').forEach(b=>b.classList.toggle('on',b===fc));draw()}
  const al=t.closest('[data-a]');if(al){const p=S.posts[al.dataset.a];if(p){$('#sv').style.background='#000';$('#sv').innerHTML=`${media(p.m)}<p>${esc(p.x)}</p>`;$('#sv').hidden=false}}
- const f=t.closest('[data-u]');if(f){const k=kk(me.id)+'_'+kk(f.dataset.u);S.fw[k]?del('fw',k):put('fw',k,{a:me.id,b:f.dataset.u,ts:Date.now(),...(N[f.dataset.u]&&N[f.dataset.u].private?{st:'pending'}:{})})}
+ const f=t.closest('[data-u]');if(f){const k=kk(me.id)+'_'+kk(f.dataset.u);S.fw[k]?del('fw',k):(put('fw',k,{a:me.id,b:f.dataset.u,ts:Date.now(),st:'pending'}),toast('اتبعت طلب متابعة لـ'+nm(f.dataset.u)))}
  const r=t.closest('[data-n]');if(r){cur=r.dataset.n;$('#chList').hidden=true;$('#chThread').hidden=false;$('#chTitle').textContent=nm(cur);chPaint();$('#chMsgs').scrollTop=1e9;$('#chInp').focus()}
 });
 document.addEventListener('keydown',e=>{
@@ -1572,6 +1573,7 @@ function demoClient(){
  add('ms','m3',{from:U.a,to:U.me,x:'شكله حلو أوي بصراحة 👌',ts:now-50*60000});
  add('ms','m4',{from:U.me,to:U.a,x:'لسه فيه حاجات جاية كمان 😉',ts:now-45*60000});
  add('st','s1',{uid:U.a,ts:now-H,x:'يوم جميل',g:1});add('fw',kk(U.me)+'_'+kk(U.a),{a:U.me,b:U.a,ts:now-6*H});
+ add('fw',kk(U.b)+'_'+kk(U.me),{a:U.b,b:U.me,ts:now-2*H,st:'pending'});add('fw',kk(U.me)+'_'+kk(U.c),{a:U.me,b:U.c,ts:now-3*H,st:'ok',ats:now-H});
  add('st','s0',{uid:U.me,ts:now-2*H,x:'قصة تجريبية من حسابي ✨',g:2});
  add('sv','s0_'+kk(U.b),{sid:'s0',uid:U.b,ts:now-90*60000});add('sv','s0_'+kk(U.c),{sid:'s0',uid:U.c,ts:now-80*60000});add('sv','s0_'+kk(U.a),{sid:'s0',uid:U.a,ts:now-70*60000});
  add('rx','s0_'+kk(U.a),{pid:'s0',uid:U.a,e:'❤️',ts:now-65*60000});
