@@ -670,6 +670,10 @@ header .xprev{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.0
 .chrav.se{background:var(--line)}
 .chrav .av.xs{width:26px;height:26px;font-size:12px;margin-left:0}
 
+/* وضع بسيط لعارض الصور (صورة شخصية): زر إغلاق فقط */
+#xv.simple .dl,#xv.simple .sh,#xv.simple .arw,#xv.simple .cnt,#xv.simple .hint{display:none!important}
+#pav{cursor:pointer}
+
 /* ===== عائلة أيقونات واحدة: شبكة 24، سماكة 1.75، نهايات دائرية، outline فقط ===== */
 .si{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;pointer-events:none;margin:0}
 .si.s20{width:20px;height:20px}
@@ -1096,7 +1100,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v49</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v50</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1608,7 +1612,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then
 const DEMO=!/^https?:$/.test(location.protocol)||location.hash==='#demo';
 function demoClient(){
  const now=Date.now(),H=3600000,U={me:'00000000-0000-4000-8000-000000000001',a:'00000000-0000-4000-8000-0000000000a1',b:'00000000-0000-4000-8000-0000000000b2',c:'00000000-0000-4000-8000-0000000000c3'};
- const prof=[{id:U.a,name:'سارة',color:'#e91e63'},{id:U.b,name:'أحمد',color:'#00a884'},{id:U.c,name:'ليلى',color:'#9c27b0'}],docs=[];
+ const prof=[{id:U.a,name:'سارة',color:'#e91e63',avatar:'data:image/jpeg;base64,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'},{id:U.b,name:'أحمد',color:'#00a884'},{id:U.c,name:'ليلى',color:'#9c27b0'}],docs=[];
  const add=(col,id,d)=>docs.push({col,id,ts:d.ts,data:d});
  add('posts','p1',{uid:U.me,ts:now-5*H,x:'أول منشور تجريبي ليّا ✨',visibility:'public'});
  add('posts','p2',{uid:U.a,ts:now-3*H,x:'صباح الخير يا جماعة ☀️',visibility:'public'});
@@ -1826,10 +1830,11 @@ function xvGo(i){
   if(i<0||i>=XI.list.length)return;
   XI.i=i;xvFill();
 }
-function xvOpen(list,start){
+function xvOpen(list,start,opts){
   if(!list||!list.length)return;
   xvBuild();
   XI.list=list;XI.i=Math.max(0,Math.min(start||0,list.length-1));
+  if(opts&&opts.simple)XV.classList.add('simple');else XV.classList.remove('simple');
   XV.hidden=false;
   document.body.style.overflow='hidden';
   requestAnimationFrame(function(){XV.classList.add('on')});
@@ -2265,6 +2270,18 @@ function xboot(){
 try{new MutationObserver(function(){try{xbadges()}catch(e){}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){T(xboot,400)});else T(xboot,400);
 window.XPROV='v8';
+/* الضغط على الصورة الشخصية في البروفايل يكبّرها */
+document.addEventListener('click',function(e){
+  var p=e.target.closest&&e.target.closest('#pav');
+  if(!p)return;
+  try{
+    var pu=(typeof VU!=='undefined'&&VU)||(typeof me!=='undefined'&&me&&me.id);
+    if(!pu)return;
+    var a=(typeof avatarOf==='function')?avatarOf(pu):'';
+    if(!a)return;
+    if(window.XV)window.XV([{src:a,name:'profile-photo.jpg'}],0,{simple:true});
+  }catch(x){}
+},true);
 window.XV=xvOpen; /* للاختبار */
 })();
 
