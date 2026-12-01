@@ -651,6 +651,24 @@ header .xprev{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.0
 #stv .svwx{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
 #stv .svwr{display:flex;align-items:center;gap:8px;padding:6px 0;text-align:start}
 #stv .svwr span{margin-inline-start:auto;font-size:18px}
+/* v41: شريط القصص في الرسائل + حلقات الحالة */
+#mst{display:flex;gap:12px;overflow-x:auto;padding:12px 14px;border-bottom:1px solid var(--line);scrollbar-width:none;background:transparent}
+#mst::-webkit-scrollbar{display:none}
+#mst .st{width:64px}
+#mst .st .r{width:56px;height:56px;font-size:20px}
+#mst .st.own .r{position:relative}
+#mst .st.own .r::after{content:'＋';position:absolute;bottom:-3px;left:-3px;width:20px;height:20px;border-radius:50%;background:var(--bl);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid var(--card)}
+#mst .st.add .r{border:2px dashed var(--bl);box-shadow:none!important;color:var(--bl);background:transparent}
+#mst .st small.vc{display:block;font-size:10px;color:var(--tx2);font-weight:400}
+.st.seen .r{box-shadow:0 0 0 2.5px var(--line)!important;opacity:.6}
+#mst .st.seen{opacity:.8}
+.chr{display:inline-flex;padding:2.5px;border-radius:50%;flex:none}
+.chr.un{background:linear-gradient(135deg,var(--bl),var(--vi))}
+.chr.se{background:var(--line)}
+.chrav{display:inline-flex;vertical-align:middle;margin-left:8px;padding:2px;border-radius:50%;cursor:pointer}
+.chrav.un{background:linear-gradient(135deg,var(--bl),var(--vi))}
+.chrav.se{background:var(--line)}
+.chrav .av.xs{width:26px;height:26px;font-size:12px;margin-left:0}
 
 /* ===== عائلة أيقونات واحدة: شبكة 24، سماكة 1.75، نهايات دائرية، outline فقط ===== */
 .si{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;pointer-events:none;margin:0}
@@ -1078,7 +1096,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v40 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v41 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1418,7 +1436,7 @@ function paint(force){
  const dn=Math.floor(Date.now()/864e5),ans=Object.values(S.qa).filter(a=>a.day===dn),done=S.qa[dn+'_'+kk(me.id)];
  $('#qcard').innerHTML=`<div class="card qc"><b style="display:inline-flex;align-items:center;gap:6px"><svg class="si s20"><use href="#i-help"/></svg>سؤال الليلة</b><div class="txt" style="margin:6px 0">${QS[dn%QS.length]}</div>`+(done?`<div class="lock">جاوبت <svg class="si s20"><use href="#i-check"/></svg> إجابات الناس (${ans.length}):</div>`+ans.sort((a,b)=>b.ts-a.ts).map(a=>`<div class="qa"><b>${esc(nm(a.uid))}</b> ${esc(a.x)}</div>`).join(''):`<div class="lock">${ans.length} جاوبوا. جاوب عشان تشوف إجاباتهم</div><div class="cm"><div class="cmr"><input id="qin" placeholder="إجابتك..."><button id="qsend">إرسال</button></div></div>`)+'</div>';
  const day=Date.now()-864e5;
- $('#stories').innerHTML='<div class="st new" id="newSt"><b>＋</b>قصتك</div>'+sorted('st').filter(([,s])=>s.ts>day).map(([id,s],i)=>`<div class="st" data-s="${esc(id)}"><div class="r" style="background:${s.m&&s.m.k==='i'?`url(${MU(s.m.id)}) center/cover`:grads[s.g|0]}">${esc(nm(s.uid)[0])}</div>${esc(nm(s.uid))}</div>`).join('');
+ $('#stories').innerHTML='<div class="st new" id="newSt"><b>＋</b>قصتك</div>'+sorted('st').filter(([,s])=>s.ts>day).map(([id,s],i)=>`<div class="st${Object.values(S.sv||{}).some(v=>v.uid===me.id&&v.sid===id)?' seen':''}" data-s="${esc(id)}"><div class="r" style="background:${s.m&&s.m.k==='i'?`url(${MU(s.m.id)}) center/cover`:grads[s.g|0]}">${esc(nm(s.uid)[0])}</div>${esc(nm(s.uid))}</div>`).join('');
  setAv($('#cav'),me.id);setAv($('#dav'),me.id);setAv($('#pav'),pu);
  $('#pname').textContent=nm(pu);$('#dnm').textContent=me.name;
  $('#album').innerHTML=mine.filter(([,p])=>p.m).map(([id,p])=>`<div data-a="${esc(id)}" style="${p.m.k==='i'?`background-image:url(${MU(p.m.id)})`:''}">${p.m.k==='v'?'▶':''}</div>`).join('')||'<div style="grid-column:1/-1;aspect-ratio:auto;padding:16px;color:var(--tx2)">لا توجد صور بعد</div>';
@@ -1449,9 +1467,17 @@ function chPaint(){
  if(!$('#chThread').hidden){
   const ms=Object.entries(S.ms).map(([id,m])=>Object.assign({},m,{id:id})).filter(m=>(m.from===me.id&&m.to===cur)||(m.from===cur&&m.to===me.id)).sort((a,b)=>a.ts-b.ts),b=$('#chMsgs'),end=b.scrollHeight-b.scrollTop-b.clientHeight<60;
   b.innerHTML=ms.map(m=>`<div class="mg ${m.from===me.id?'me':''}" data-m="${m.id}">${m.rp?`<div class="rq">↩ <b>${esc(nm(m.rp.u))}</b> ${esc(String(m.rp.x||'').slice(0,80))}</div>`:''}${media(m.m)}${esc(m.x||'')}${m.ed?'<small class="edm">معدّلة</small>':''}${m.rxn?`<span class="rxb">${m.rxn.e}</span>`:''}</div>`).join('');if(end)b.scrollTop=b.scrollHeight;
+ const _hs=Object.entries(S.st).filter(([id,s])=>s.uid===cur&&s.ts>Date.now()-864e5).sort((a,b)=>b[1].ts-a[1].ts),_hsv=new Set(Object.values(S.sv||{}).filter(v=>v.uid===me.id).map(v=>v.sid)),_hUn=_hs.find(([id])=>!_hsv.has(id));
+  $('#chTitle').innerHTML=(_hs.length?`<span class="chrav ${_hUn?'un':'se'}" data-s="${_hUn?_hUn[0]:_hs[0][0]}">${av(cur,'xs')}</span>`:'')+esc(nm(cur));
  }else{
   const ids=new Set(PEOPLE.map(p=>p.id));Object.values(S.ms).forEach(m=>ids.add(m.from===me.id?m.to:m.from));ids.delete(me.id);
-  $('#chList').innerHTML=[...ids].filter(u=>!(window.CHX&&CHX.isBlocked(u))).map(u=>{const l=Object.values(S.ms).filter(m=>m.from===u||m.to===u).sort((a,b)=>b.ts-a.ts)[0];return `<div class="row" data-n="${esc(u)}" style="cursor:pointer">${av(u)}<div><b>${esc(nm(u))}</b><small>${l?esc(l.x||(l.m&&l.m.k==='a'?'🎤 رسالة صوتية':'📎 مرفق')):'ابدأ المحادثة'}</small></div></div>`}).join('')||'<div class="card" style="color:var(--tx2)">لا توجد محادثات. عندما ينضم أصحابك سيظهرون هنا.</div>';
+  const _svw=new Set(Object.values(S.sv||{}).filter(v=>v.uid===me.id).map(v=>v.sid)),_day=Date.now()-864e5;
+  const _byU={};sorted('st').filter(([,s])=>s.ts>_day).forEach(([id,s])=>{(_byU[s.uid]=_byU[s.uid]||[]).push([id,s])});
+  const _myS=_byU[me.id]||[];delete _byU[me.id];
+  const _ring=u=>{const a=_byU[u]||[];return a.length?(a.some(([id])=>!_svw.has(id))?'un':'se'):''};
+  const _mst='<div id="mst">'+(_myS.length?`<div class="st own" data-s="${_myS[0][0]}"><div class="r" style="background:${cl(me.id)}">${esc(nm(me.id)[0]||'؟')}</div>قصتك<small class="vc">👁 ${Object.values(S.sv||{}).filter(v=>_myS.some(([id])=>id===v.sid)).length} مشاهدة</small></div>`:`<div class="st add" id="mstNew"><div class="r">＋</div>قصتك</div>`)+Object.keys(_byU).map(u=>{const a=_byU[u],un=a.find(([id])=>!_svw.has(id));return `<div class="st${un?'':' seen'}" data-s="${un?un[0]:a[0][0]}"><div class="r" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</div>${esc(nm(u))}</div>`}).join('')+'</div>';
+  $('#chList').innerHTML=_mst+([...ids].filter(u=>!(window.CHX&&CHX.isBlocked(u))).map(u=>{const l=Object.values(S.ms).filter(m=>m.from===u||m.to===u).sort((a,b)=>b.ts-a.ts)[0];const rg=_ring(u);return `<div class="row" data-n="${esc(u)}" style="cursor:pointer">${rg?`<span class="chr ${rg}">${av(u)}</span>`:av(u)}<div><b>${esc(nm(u))}</b><small>${l?esc(l.x||(l.m&&l.m.k==='a'?'🎤 رسالة صوتية':'📎 مرفق')):'ابدأ المحادثة'}</small></div></div>`}).join('')||'<div class="card" style="color:var(--tx2)">لا توجد محادثات. عندما ينضم أصحابك سيظهرون هنا.</div>');
+  const _mn=$('#mstNew');if(_mn)_mn.onclick=e=>{e.stopPropagation();openSheet('story')};
  }
 }
 const SUM={};let sm=null,ORIG='';
@@ -2056,7 +2082,7 @@ function svVwsList(id){
   vws.querySelector('.svwx').onclick=function(e){e.stopPropagation();vws.hidden=true;svPause(false)};
 }
 document.addEventListener('click',function(e){
-  var t=e.target.closest&&e.target.closest('#stories .st[data-s]');
+  var t=e.target.closest&&e.target.closest('#stories .st[data-s], #mst .st[data-s], .chrav[data-s]');
   if(!t)return;
   e.preventDefault();e.stopPropagation();
   svOpen(t);
