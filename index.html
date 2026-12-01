@@ -3455,7 +3455,7 @@ function pickFile(cb){const i=document.createElement('input');i.type='file';i.ac
 /* ---------- دمج الرئيسية: منشورات الصفحات المتابَعة والجروبات المنضم إليها (v56) ---------- */
 function myPageFollows(){const s=new Set();Object.values(D.pgm).forEach(m=>{if(m.uid===me.id&&m.pg)s.add(m.pg)});Object.keys(D.pages).forEach(id=>{if(D.pages[id].uid===me.id)s.add(id)});return s}
 function myGroups(){const s=new Set();Object.values(D.gm).forEach(m=>{if(m.uid===me.id&&m.gr&&(m.st==='ok'||m.st==='owner'))s.add(m.gr)});Object.keys(D.groups).forEach(id=>{if(D.groups[id].uid===me.id)s.add(id)});return s}
-function pageCard(pid,p){
+function pgFeedCard(pid,p){
  const wrap=document.createElement('div');wrap.className='pgx-feedcard';wrap.setAttribute('data-pid',pid);wrap.setAttribute('data-gpts',p.ts);
  const body=document.createElement('div');body.innerHTML=postCard(pid,p,false,true);
  const post=body.firstElementChild;
@@ -3494,13 +3494,13 @@ function feedAugment(){
  Array.from(feed.querySelectorAll('article[data-id]')).forEach(a=>{
   const p=S.posts[a.dataset.id];if(!p||!p.pg)return;
   if(!fpg.has(p.pg)&&p.uid!==me.id){a.remove();return}
-  a.replaceWith(pageCard(a.dataset.id,p));
+  a.replaceWith(pgFeedCard(a.dataset.id,p));
  });
  if(isFw){
   Object.keys(S.posts).forEach(pid=>{const p=S.posts[pid];
    if(!p||!p.pg||!fpg.has(p.pg)||!canSee(p))return;
    if(feed.querySelector('[data-pid="'+pid+'"]'))return;
-   insertCard(feed,pageCard(pid,p),p.ts);
+   insertCard(feed,pgFeedCard(pid,p),p.ts);
   });
   return;
  }
