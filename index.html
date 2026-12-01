@@ -1155,6 +1155,10 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .pgx-mrow b{flex:1}
 .pgx-mrow small{color:var(--tx2)}
 .pgx-mrow select{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--tx)}
+.pgx-fsrc{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--tx2);padding:2px 2px 8px;cursor:pointer}
+.pgx-fsrc:hover{color:var(--tx)}
+.pgx-feedcard{margin:0 0 12px}
+article .pgx-fsrc{padding:0 0 8px}
 
 </style>
 </head>
@@ -1165,7 +1169,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v55</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v56</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3020,7 +3024,7 @@ window.CHX=(function(){
 
 </script>
 <script id="pgx-js">
-/* ===== Pages & Groups — Xocial v54 (معاينة) ===== */
+/* ===== Pages & Groups — Xocial v56 (معاينة) ===== */
 window.XPages=(function(){
 const UC={};
 const D={pages:{},pgm:{},groups:{},gm:{},gp:{},gcm:{},grx:{},loaded:false};
@@ -3441,6 +3445,45 @@ function bind(){
 }
 function pickFile(cb){const i=document.createElement('input');i.type='file';i.accept='image/*,video/*';i.onchange=()=>{if(i.files&&i.files[0])cb(i.files[0])};i.click()}
 
+
+/* ---------- دمج الرئيسية: منشورات الصفحات المتابَعة والجروبات المنضم إليها (v56) ---------- */
+function myPageFollows(){const s=new Set();Object.values(D.pgm).forEach(m=>{if(m.uid===me.id&&m.pg)s.add(m.pg)});Object.keys(D.pages).forEach(id=>{if(D.pages[id].uid===me.id)s.add(id)});return s}
+function myGroups(){const s=new Set();Object.values(D.gm).forEach(m=>{if(m.uid===me.id&&m.gr&&(m.st==='ok'||m.st==='owner'))s.add(m.gr)});Object.keys(D.groups).forEach(id=>{if(D.groups[id].uid===me.id)s.add(id)});return s}
+function feedAugment(){
+ const feed=$('#feed');if(!feed||!D.loaded)return;
+ const fpg=myPageFollows(),mgr=myGroups();
+ const blocked=function(uid){try{return typeof BLK!=='undefined'&&BLK.has(uid)}catch(e){return false}};
+ Array.from(feed.querySelectorAll('article[data-id]')).forEach(a=>{
+  const p=S.posts[a.dataset.id];if(!p||!p.pg)return;
+  if(!fpg.has(p.pg)&&p.uid!==me.id){a.remove();return}
+  if(!a.querySelector('.pgx-fsrc')){
+   const pg=D.pages[p.pg];const d=document.createElement('div');
+   d.className='pgx-fsrc';d.setAttribute('data-pgopen',p.pg);
+   d.textContent='\u{1F4C4} صفحة · '+(pg?pg.name:'صفحة');a.insertBefore(d,a.firstChild);
+  }
+ });
+ const gps=Object.entries(D.gp).filter(function(en){const p=en[1];return p&&p.gr&&mgr.has(p.gr)&&!blocked(p.uid)&&(p.ts<=Date.now()||p.uid===me.id)});
+ if(gps.length&&feed.children.length===1&&!feed.querySelector('article')&&!feed.querySelector('.pgx-feedcard'))feed.innerHTML='';
+ gps.sort((a,b)=>b[1].ts-a[1].ts).forEach(function(en){
+  const pid=en[0],p=en[1],g=D.groups[p.gr];
+  const wrap=document.createElement('div');wrap.className='pgx-feedcard';wrap.setAttribute('data-gpts',p.ts);
+  const src=document.createElement('div');src.className='pgx-fsrc';src.setAttribute('data-gropen',p.gr);
+  src.textContent='\u{1F465} جروب · '+(g?g.name:'جروب');wrap.appendChild(src);
+  const body=document.createElement('div');body.innerHTML=postCard(pid,p,true,true);wrap.appendChild(body);
+  let ref=null;const kids=feed.children;
+  for(let i=0;i<kids.length;i++){const k=kids[i];let kts=null;
+   if(k.dataset&&k.dataset.id&&S.posts[k.dataset.id])kts=S.posts[k.dataset.id].ts;
+   else if(k.dataset&&k.dataset.gpts)kts=+k.dataset.gpts;
+   if(kts!==null&&kts<p.ts){ref=k;break}}
+  feed.insertBefore(wrap,ref);
+ });
+}
+const _rr=rerender;rerender=function(){_rr();try{feedAugment()}catch(e){}};
+document.addEventListener('click',async e=>{const t=e.target;let x;
+ if(x=t.closest('[data-pgopen]')){if(!D.loaded)await loadAll();cur.pg=x.getAttribute('data-pgopen');go('page');renderPageDetail()}
+ else if(x=t.closest('[data-gropen]')){if(!D.loaded)await loadAll();cur.gr=x.getAttribute('data-gropen');go('group');renderGroupDetail()}
+},true);
+
 /* ---------- تشغيل ---------- */
 function init(){
  const secP=$('#v-pages'),secG=$('#v-groups');
@@ -3455,6 +3498,8 @@ function init(){
  if(!$('#v-page')){const s=document.createElement('section');s.className='view';s.id='v-page';s.hidden=true;s.innerHTML='<div id="pgDetail"></div>';secP?secP.after(s):document.body.appendChild(s)}
  if(!$('#v-group')){const s=document.createElement('section');s.className='view';s.id='v-group';s.hidden=true;s.innerHTML='<div id="grDetail"></div>';$('#v-page')?$('#v-page').after(s):document.body.appendChild(s)}
  bind();
+ if(typeof window.paint==='function'&&!window.paint.__pgx){const _p=window.paint;const w=function(force){_p.call(this,force);try{feedAugment()}catch(e){}};w.__pgx=1;window.paint=w}
+ setTimeout(async()=>{try{if(!D.loaded)await loadAll();if(typeof draw==='function')draw();feedAugment()}catch(e){}},800);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 return{loadAll:loadAll};
