@@ -2758,9 +2758,9 @@ window.CHX=(function(){
   const r=$('#chOpts').getBoundingClientRect();showMenu(items,r.left-170,r.bottom+6)}
  function themeSheet(){mkBack();sheet=document.createElement('div');sheet.className='chx-sheet';
   let h='<h3>مظهر المحادثة</h3><div class="chx-ths">';
-  THEMES.forEach((t,i)=>{h+='<button class="chx-th'+(i===themeIdx()?' on':'')+'" data-th="'+i+'"><span class="pv" style="background:'+(t.bg||'var(--bg)')+'"><span class="b1" style="background:'+(t.th||'var(--card2)')+'"></span><span class="b2" style="background:'+(t.me||'var(--bl)')+'"></span></span><small>'+t.n+'</small></button>'});
+  THEMES.forEach((t,i)=>{h+='<button class="chx-th'+(i===themeIdx()?' on':'')+'" data-cht="'+i+'"><span class="pv" style="background:'+(t.bg||'var(--bg)')+'"><span class="b1" style="background:'+(t.th||'var(--card2)')+'"></span><span class="b2" style="background:'+(t.me||'var(--bl)')+'"></span></span><small>'+t.n+'</small></button>'});
   sheet.innerHTML=h+'</div>';document.body.appendChild(sheet);
-  sheet.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('chTh_'+cur,b.dataset.th)}catch(e){}closeAll();theme();toast('اتغيّر مظهر المحادثة')})}
+  sheet.querySelectorAll('[data-cht]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('chTh_'+cur,b.dataset.cht)}catch(e){}closeAll();theme();toast('اتغيّر مظهر المحادثة')})}
  function afterPaint(){const o=$('#chOpts');if(o)o.hidden=$('#chThread').hidden;
   if(lastCur!==cur){lastCur=cur;st.rp=null;st.editing=null;rpBar();const q=$('#chSq');if(q){q.value='';$('#chSearch').hidden=true;filterMsgs('')}}}
  /* ضغطة مطولة على الرسالة */
