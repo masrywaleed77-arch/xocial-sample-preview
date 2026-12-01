@@ -203,7 +203,7 @@ nav button{min-width:0}
 #call .cbar{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);left:0;right:0;display:flex;gap:16px;justify-content:center;z-index:3}
 #call .cbar button{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.18);font-size:24px;backdrop-filter:blur(8px)}
 #call .cbar .red{background:#e11d48}#call .cbar .grn{background:#16a34a}
-#chMic{font-size:22px;padding:0 8px}#chMic.rec{color:#e11d48;font-size:14px;font-weight:700}
+#chMic{font-size:22px;padding:0 8px}#chMic.rec{color:#e11d48;font-size:14px;font-weight:700}.chin[hidden]{display:none!important}#recBar,#revBar{display:flex;align-items:center;gap:10px;padding:8px 10px;flex:none}#recBar[hidden],#revBar[hidden]{display:none}#recDot{width:10px;height:10px;border-radius:50%;background:#e11d48;animation:recBk 1s infinite}@keyframes recBk{50%{opacity:.25}}#recTime{flex:1;font-variant-numeric:tabular-nums;color:var(--tx)}#revAud{flex:1;height:38px;min-width:0}#revTime{font-size:12px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}#recCancel,#revDel{font-size:20px;background:none;border:0;cursor:pointer;padding:0 4px}#recStop,#revSend{background:var(--bl);color:#fff;border:0;border-radius:18px;padding:8px 16px;font:inherit;cursor:pointer;white-space:nowrap}
 .ch .cc{margin-right:auto;display:flex;gap:6px}.ch .cc button{font-size:20px;width:38px;height:38px;border-radius:50%;background:var(--card2)}
 .md audio{width:100%;min-width:200px}
 
@@ -1059,7 +1059,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v38 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v39 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1149,7 +1149,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div class="chat" id="chat" hidden>
   <div class="ch"><button id="chBack" aria-label="رجوع">→</button><b id="chTitle">الرسائل</b><span class="cc"><button id="chOpts" aria-label="خيارات المحادثة" hidden style="font-size:20px">⋮</button><button id="callA" hidden aria-label="مكالمة صوتية"><svg class="si s20"><use href="#i-phone"/></svg></button><button id="callV" hidden aria-label="مكالمة فيديو">🎥</button></span></div>
   <div id="chList"></div>
-  <div id="chThread" hidden><div id="chSearch" hidden><input id="chSq" placeholder="بحث في المحادثة..."></div><div id="chMsgs"></div><div id="rpBar" hidden></div><div class="chin"><input id="chInp" placeholder="اكتب رسالة..."><label id="chAtt" style="position:relative;font-size:22px;padding:0 8px;display:flex;align-items:center"><svg class="si s20"><use href="#i-clip"/></svg><input type="file" id="cf" accept="image/*,video/*" class="vh"></label><button id="chMic" aria-label="تسجيل صوتي">🎤</button><button id="chSend">إرسال</button></div></div>
+  <div id="chThread" hidden><div id="chSearch" hidden><input id="chSq" placeholder="بحث في المحادثة..."></div><div id="chMsgs"></div><div id="rpBar" hidden></div><div id="recBar" hidden><button id="recCancel" aria-label="إلغاء التسجيل">🗑</button><span id="recDot"></span><span id="recTime">0:00</span><button id="recStop">إيقاف</button></div><div id="revBar" hidden><button id="revDel" aria-label="حذف التسجيل">🗑</button><audio id="revAud" controls preload="auto"></audio><span id="revTime"></span><button id="revSend">إرسال</button></div><div class="chin"><input id="chInp" placeholder="اكتب رسالة..."><label id="chAtt" style="position:relative;font-size:22px;padding:0 8px;display:flex;align-items:center"><svg class="si s20"><use href="#i-clip"/></svg><input type="file" id="cf" accept="image/*,video/*" class="vh"></label><button id="chMic" aria-label="تسجيل صوتي">🎤</button><button id="chSend">إرسال</button></div></div>
 </div>
 
 <div id="call" hidden><video id="cRem" autoplay playsinline></video><video id="cLoc" autoplay muted playsinline></video><div class="cinfo"><div id="cAv"></div><b id="cNm"></b><small id="cSt"></small><small id="cDbg" style="opacity:.65;font-size:11px;direction:ltr"></small></div><div class="cbar"><button id="cDec" class="red" aria-label="رفض"><svg class="si s20"><use href="#i-close"/></svg></button><button id="cAcc" class="grn" aria-label="رد">📞</button><button id="cMute" aria-label="كتم">🎙️</button><button id="cCam" aria-label="الكاميرا">📷</button><button id="cFlip" aria-label="قلب الكاميرا">🔄</button><button id="cEnd" class="red" aria-label="إنهاء">📵</button></div></div>
@@ -1344,17 +1344,25 @@ function endCall(notify,msg){
  PC=null;LS=null;PEND=[];$('#cRem').srcObject=null;$('#cLoc').srcObject=null;cui('off');if(msg)toast(msg);
  if(c.role==='out'&&c.sent){const ty=c.kind==='v'?'فيديو':'صوتية';put('ms',rid(),{from:me.id,to:c.peer,x:secs?`${c.kind==='v'?'🎥':'📞'} مكالمة ${ty} • ${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`:`📵 مكالمة ${ty} فائتة`,ts:Date.now()})}}
 async function flipCam(){if(!LS||!PC||!CALL||CALL.kind!=='v')return;try{FACE=FACE==='user'?'environment':'user';const ns=await navigator.mediaDevices.getUserMedia({video:VIDEO_C(FACE)}),nt=ns.getVideoTracks()[0],s=PC.getSenders().find(x=>x.track&&x.track.kind==='video');if(s){await s.replaceTrack(nt);tune(s)}LS.getVideoTracks().forEach(t=>{t.stop();LS.removeTrack(t)});LS.addTrack(nt);$('#cLoc').srcObject=LS}catch(e){FACE=FACE==='user'?'environment':'user';toast('تعذّر قلب الكاميرا')}}
-let REC=null,RCH=[],RT0=0,RTM=null;
+let REC=null,RCH=[],RT0=0,RTM=null,RURL=null,RBLOB=null,RMT='',RDUR=0;
+const recUI=s=>{const c=$('.chin'),rb=$('#recBar'),vb=$('#revBar');if(!c||!rb||!vb)return;c.hidden=(s!=='idle');rb.hidden=(s!=='rec');vb.hidden=(s!=='rev')},fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function recStopTracks(){if(RTM){clearInterval(RTM);RTM=null}if(REC){try{REC.stream.getTracks().forEach(t=>t.stop())}catch(e){}REC=null}const b=$('#chMic');if(b)b.classList.remove('rec')}
+function revCleanup(){if(RURL){try{URL.revokeObjectURL(RURL)}catch(e){}RURL=null}RBLOB=null;const a=$('#revAud');if(a){try{a.pause();a.removeAttribute('src');a.load()}catch(e){}}recUI('idle')}
 async function micToggle(){
- const b=$('#chMic');if(REC){REC.stop();return}
+ if(REC){REC.stop();return}
  if(!cur)return;if(!navigator.mediaDevices||!window.MediaRecorder){toast('المتصفح لا يدعم التسجيل');return}
  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}),mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||'',to=cur;
-  REC=new MediaRecorder(s,mt?{mimeType:mt,audioBitsPerSecond:64000}:{});RCH=[];RT0=Date.now();REC.ondataavailable=e=>{e.data&&e.data.size&&RCH.push(e.data)};
-  REC.onstop=async()=>{s.getTracks().forEach(t=>t.stop());clearInterval(RTM);b.classList.remove('rec');b.textContent='إيقاف';const dur=Math.round((Date.now()-RT0)/1000);REC=null;if(dur<1)return;
-   const blob=new Blob(RCH,{type:(mt||'audio/webm').split(';')[0]});
-   try{toast('جاري إرسال التسجيل...');const x=await as.upload(blob);put('ms',rid(),{from:me.id,to,x:'',m:{id:x.id,k:'a',d:dur},ts:Date.now()})}catch(e){toast('فشل رفع التسجيل: '+((e&&(e.code||e.message))||''))}};
-  REC.start();b.classList.add('rec');RTM=setInterval(()=>{const s2=Math.round((Date.now()-RT0)/1000);b.textContent='⏹ '+s2+'s';if(s2>=120&&REC)REC.stop()},500)}
+  REC=new MediaRecorder(s,mt?{mimeType:mt,audioBitsPerSecond:64000}:{});RCH=[];RT0=Date.now();RMT=mt;REC.ondataavailable=e=>{e.data&&e.data.size&&RCH.push(e.data)};
+  REC.onstop=()=>{const dur=Math.round((Date.now()-RT0)/1000),blob=new Blob(RCH,{type:(RMT||'audio/webm').split(';')[0]}),canc=REC._cancel;recStopTracks();
+   if(canc||dur<1||!blob.size){revCleanup();return}
+   RBLOB=blob;RDUR=dur;RURL=URL.createObjectURL(blob);const a=$('#revAud');if(a)a.src=RURL;$('#revTime').textContent=fmtT(dur);recUI('rev')};
+  REC.start();recUI('rec');const b=$('#chMic');if(b)b.classList.add('rec');
+  RTM=setInterval(()=>{const s2=Math.round((Date.now()-RT0)/1000),el=$('#recTime');if(el)el.textContent=fmtT(s2);if(s2>=120&&REC)REC.stop()},500)}
  catch(e){toast('اسمح للمتصفح باستخدام الميكروفون')}}
+$('#recCancel').onclick=()=>{if(REC){REC._cancel=true;REC.stop()}};
+$('#recStop').onclick=()=>{if(REC)REC.stop()};
+$('#revDel').onclick=()=>revCleanup();
+$('#revSend').onclick=async()=>{const blob=RBLOB,dur=RDUR,to=cur;if(!blob)return;revCleanup();try{toast('جاري إرسال التسجيل...');const x=await as.upload(blob);put('ms',rid(),{from:me.id,to,x:'',m:{id:x.id,k:'a',d:dur},ts:Date.now()})}catch(e){toast('فشل رفع التسجيل: '+((e&&(e.code||e.message))||''))}};
 function initCalls(){
  if(!(typeof DEMO!=='undefined'&&DEMO)){sb.channel('sg-'+me.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'docs',filter:'col=eq.sg'},pl=>handleSg(pl&&pl.new,true)).subscribe();recentSg();setInterval(pollSg,2500);setInterval(()=>{const e=$('#cDbg');if(e)e.textContent=CALL&&PC&&!CALL.live?`إرسال ${SNT} • استقبال ${RCV} • signaling:${PC.signalingState} • ice:${PC.iceConnectionState} • conn:${PC.connectionState}`:''},800)}
  $('#callA').onclick=()=>startCall('a');$('#callV').onclick=()=>startCall('v');$('#chMic').onclick=micToggle;
@@ -1529,7 +1537,7 @@ function demoClient(){
    rows.sort((x,y)=>y.ts-x.ts);return{data:rows.slice(0,this.lim).map(r=>({id:r.id,data:r.data})),error:null}}}
  const files={},meRow={id:U.me,name:'مستخدم تجريبي',color:'#6a4cff'},ch={on(){return ch},subscribe(){return ch}},no=async()=>({error:{message:'الرفع غير متاح في الوضع المحلي'}});
  return{auth:{getSession:async()=>({data:{session:{user:{id:U.me,email:'demo@local',user_metadata:{full_name:'مستخدم تجريبي'}}}}}),signInWithOAuth:async()=>{},signOut:async()=>{},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
-  from:t=>new Q(t),channel:()=>ch,removeChannel(){},storage:{from:b=>({createSignedUrl:async p=>files[b+p]?{data:{signedUrl:files[b+p]},error:null}:{data:null,error:{message:'demo'}},upload:async(p,blob)=>b==='covers'?(files[b+p]=URL.createObjectURL(blob),{error:null}):no(),remove:async()=>({error:null})})}}}
+  from:t=>new Q(t),channel:()=>ch,removeChannel(){},storage:{from:b=>({createSignedUrl:async p=>files[b+p]?{data:{signedUrl:files[b+p]},error:null}:{data:null,error:{message:'demo'}},upload:async(p,blob)=>(files[b+p]=URL.createObjectURL(blob),{error:null}),remove:async()=>({error:null})})}}}
 
 /* ===== زرار الرجوع في أندرويد: يقفل آخر نافذة بدل ما يخرج من التطبيق ===== */
 function makeNav(d){let pushed=0,ignore=0,timer=null;
