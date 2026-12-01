@@ -3070,6 +3070,7 @@ async function seed(){
   ['pg','pg2',{uid:me.id,name:'صفحتي التجريبية',desc:'أول صفحة أعملها على Xocial',cat:'عام',ts:now-20*H}],
   ['pgm','pg1_'+kk(me.id),{pg:'pg1',uid:me.id,role:'follower',st:'ok',ts:now-10*H}],
   ['pgm','pg1_'+kk(b),{pg:'pg1',uid:b,role:'follower',st:'ok',ts:now-9*H}],
+  ['pgm','pg2_'+kk(b),{pg:'pg2',uid:b,role:'follower',st:'ok',ts:now-8*H}],
   ['posts','pp1',{uid:a,pg:'pg1',x:'وصفة النهارده: مكرونة بالصلصة والفراخ في ٢٠ دقيقة 🍝',ts:now-8*H}],
   ['posts','pp2',{uid:a,pg:'pg1',x:'طريقة الكنافة بالقشطة على أصولها',ts:now-5*H}],
   ['posts','pp3',{uid:me.id,pg:'pg2',x:'أول منشور على صفحتي 👋',ts:now-2*H}],
@@ -3332,7 +3333,9 @@ function pageAdmins(){
  const rows=pgFollowers(pid).map(function(k){const m=D.pgm[k];
   return '<div class="pgx-mrow"><b>'+esc(pname(m.uid))+'</b><small>'+(m.role==='admin'?'مشرف':'متابع')+'</small>'+
   (m.role==='admin'?'<button class="pgx-btn2" data-pgunadm="'+k+'">إلغاء الإشراف</button>':'<button class="pgx-btn" data-pgadm="'+k+'">تعيين مشرف</button>')+'</div>'}).join('');
- openOv('<h3>مشرفو الصفحة</h3>'+(rows||'<div class="pgx-empty">مفيش متابعين لسه</div>')+
+ const own=D.pages[pid]?D.pages[pid].uid:null;
+ const head=own?'<div class="pgx-mrow"><b>'+esc(pname(own))+'</b><small>المالك</small></div>':'';
+ openOv('<h3>مشرفو الصفحة</h3>'+head+(rows||'<div class="pgx-empty">مفيش متابعين لسه</div>')+
   '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
 }
 function groupMembers(){
