@@ -1159,6 +1159,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .pgx-fsrc:hover{color:var(--tx)}
 .pgx-feedcard{margin:0 0 12px}
 article .pgx-fsrc{padding:0 0 8px}
+.pgx-fhead{display:flex;align-items:center;gap:8px;cursor:pointer}
 
 </style>
 </head>
@@ -3155,7 +3156,7 @@ function postCard(pid,p,isGroup,canInteract){
  const cms=isGroup?Object.entries(D.gcm).filter(([,c])=>c.pid===pid):Object.entries(S.cm||{}).filter(([,c])=>c.pid===pid);
  const liked=!!(isGroup?D.grx:S.rx)[pid+'_'+kk(me.id)];
  let author;
- if(!isGroup&&p.pg&&D.pages[p.pg])author=avHtml(D.pages[p.pg].name,D.pages[p.pg].av,'pgx-pav')+'<div><b>'+esc(D.pages[p.pg].name)+'</b><small>'+ago(p.ts)+'</small></div>';
+ if(!isGroup&&p.pg&&D.pages[p.pg])author=avHtml(D.pages[p.pg].name,D.pages[p.pg].av,'pgx-pav')+'<div><b>'+esc(D.pages[p.pg].name)+'</b><small>'+ago(p.ts)+' · صفحة</small></div>';
  else author=avHtml(pname(p.uid),null,'pgx-pav')+'<div><b>'+esc(pname(p.uid))+'</b><small>'+ago(p.ts)+'</small></div>';
  let media='';
  if(p.m&&p.m.id){const u=murl(p.m.id);if(u)media=p.m.k==='v'?'<video class="pgx-media" src="'+u+'" controls></video>':'<img class="pgx-media" src="'+u+'" alt="">'}
@@ -3456,11 +3457,13 @@ function feedAugment(){
  Array.from(feed.querySelectorAll('article[data-id]')).forEach(a=>{
   const p=S.posts[a.dataset.id];if(!p||!p.pg)return;
   if(!fpg.has(p.pg)&&p.uid!==me.id){a.remove();return}
-  if(!a.querySelector('.pgx-fsrc')){
-   const pg=D.pages[p.pg];const d=document.createElement('div');
-   d.className='pgx-fsrc';d.setAttribute('data-pgopen',p.pg);
-   d.textContent='\u{1F4C4} صفحة · '+(pg?pg.name:'صفحة');a.insertBefore(d,a.firstChild);
-  }
+  const wrap=document.createElement('div');wrap.className='pgx-feedcard';wrap.setAttribute('data-gpts',p.ts);
+  const body=document.createElement('div');body.innerHTML=postCard(a.dataset.id,p,false,true);
+  const post=body.firstElementChild;
+  if(post){const av=post.querySelector('.pgx-pav');const nd=av&&av.nextElementSibling;
+   if(av&&nd){const h=document.createElement('div');h.className='pgx-fhead';h.setAttribute('data-pgopen',p.pg);
+    post.insertBefore(h,av);h.appendChild(av);h.appendChild(nd)}}
+  wrap.appendChild(body);a.replaceWith(wrap);
  });
  const gps=Object.entries(D.gp).filter(function(en){const p=en[1];return p&&p.gr&&mgr.has(p.gr)&&!blocked(p.uid)&&(p.ts<=Date.now()||p.uid===me.id)});
  if(gps.length&&feed.children.length===1&&!feed.querySelector('article')&&!feed.querySelector('.pgx-feedcard'))feed.innerHTML='';
