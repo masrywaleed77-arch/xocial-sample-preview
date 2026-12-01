@@ -207,7 +207,7 @@ nav button{min-width:0}
 .ch .cc{margin-right:auto;display:flex;gap:6px}.ch .cc button{font-size:20px;width:38px;height:38px;border-radius:50%;background:var(--card2)}
 .md audio{width:100%;min-width:200px}
 
-#chMsgs{min-height:0}#chMsgs>.mg{flex:none;overflow-wrap:anywhere}.mg audio{max-width:100%}
+#chMsgs{min-height:0}#chLock{margin:8px 12px;padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--tx2);font-size:14px;text-align:center;line-height:1.7}#chMsgs>.mg{flex:none;overflow-wrap:anywhere}.mg audio{max-width:100%}
 .chin{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;flex:none}.chin input{min-width:0!important}#chThread{min-width:0;max-width:100%;overflow-x:hidden}#chMsgs{overflow-x:hidden}.chin{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}.chin input#chInp{width:100%;min-width:0;box-sizing:border-box}.chin button,.chin label{white-space:nowrap}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1096,7 +1096,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v45 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v46 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1186,7 +1186,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div class="chat" id="chat" hidden>
   <div class="ch"><button id="chBack" aria-label="رجوع">→</button><b id="chTitle">الرسائل</b><span class="cc"><button id="chOpts" aria-label="خيارات المحادثة" hidden style="font-size:20px">⋮</button><button id="callA" hidden aria-label="مكالمة صوتية"><svg class="si s20"><use href="#i-phone"/></svg></button><button id="callV" hidden aria-label="مكالمة فيديو">🎥</button></span></div>
   <div id="chList"></div>
-  <div id="chThread" hidden><div id="chSearch" hidden><input id="chSq" placeholder="بحث في المحادثة..."></div><div id="chMsgs"></div><div id="rpBar" hidden></div><div id="recBar" hidden><button id="recCancel" aria-label="إلغاء التسجيل">🗑</button><span id="recDot"></span><span id="recTime">0:00</span><button id="recStop">إيقاف</button></div><div id="revBar" hidden><button id="revDel" aria-label="حذف التسجيل">🗑</button><audio id="revAud" controls preload="auto"></audio><span id="revTime"></span><button id="revSend">إرسال</button></div><div class="chin"><input id="chInp" placeholder="اكتب رسالة..."><label id="chAtt" style="position:relative;font-size:22px;padding:0 8px;display:flex;align-items:center"><svg class="si s20"><use href="#i-clip"/></svg><input type="file" id="cf" accept="image/*,video/*" class="vh"></label><button id="chMic" aria-label="تسجيل صوتي">🎤</button><button id="chSend">إرسال</button></div></div>
+  <div id="chThread" hidden><div id="chSearch" hidden><input id="chSq" placeholder="بحث في المحادثة..."></div><div id="chMsgs"></div><div id="rpBar" hidden></div><div id="chLock" hidden>🔒 الرسايل والمكالمات بين الأصدقاء بس: لازم تبقوا متابعين لبعض عشان تقدروا تراسلوا. المحادثة دي للقراءة بس.</div><div id="recBar" hidden><button id="recCancel" aria-label="إلغاء التسجيل">🗑</button><span id="recDot"></span><span id="recTime">0:00</span><button id="recStop">إيقاف</button></div><div id="revBar" hidden><button id="revDel" aria-label="حذف التسجيل">🗑</button><audio id="revAud" controls preload="auto"></audio><span id="revTime"></span><button id="revSend">إرسال</button></div><div class="chin"><input id="chInp" placeholder="اكتب رسالة..."><label id="chAtt" style="position:relative;font-size:22px;padding:0 8px;display:flex;align-items:center"><svg class="si s20"><use href="#i-clip"/></svg><input type="file" id="cf" accept="image/*,video/*" class="vh"></label><button id="chMic" aria-label="تسجيل صوتي">🎤</button><button id="chSend">إرسال</button></div></div>
 </div>
 
 <div id="call" hidden><video id="cRem" autoplay playsinline></video><video id="cLoc" autoplay muted playsinline></video><div class="cinfo"><div id="cAv"></div><b id="cNm"></b><small id="cSt"></small><small id="cDbg" style="opacity:.65;font-size:11px;direction:ltr"></small></div><div class="cbar"><button id="cDec" class="red" aria-label="رفض"><svg class="si s20"><use href="#i-close"/></svg></button><button id="cAcc" class="grn" aria-label="رد">📞</button><button id="cMute" aria-label="كتم">🎙️</button><button id="cCam" aria-label="الكاميرا">📷</button><button id="cFlip" aria-label="قلب الكاميرا">🔄</button><button id="cEnd" class="red" aria-label="إنهاء">📵</button></div></div>
@@ -1300,6 +1300,7 @@ $('#bellBtn').onclick=()=>go('notifs');$('#hdAv').onclick=()=>go('profile');$('#
 /* ===== المرحلة 2: متابعة بطلب، غلاف، تسجيل صوتي، مكالمات، دعوة أصدقاء ===== */
 const fwKey=u=>kk(me.id)+'_'+kk(u);
 const fwState=u=>{const d=S.fw[fwKey(u)];return !d?'none':(d.st==='pending'?'pending':'ok')};
+const fwStateB=u=>{const d=S.fw[kk(u)+'_'+kk(me.id)];return !d?'none':(d.st==='pending'?'pending':'ok')},isFriend=u=>u===me.id||(fwState(u)==='ok'&&fwStateB(u)==='ok');
 const fbLabel=u=>({none:'متابعة',pending:'تم الطلب · إلغاء',ok:'إلغاء المتابعة'})[fwState(u)];
 const fbBtn=u=>`<button class="btn fb ${fwState(u)==='none'?'':'g'}" data-u="${esc(u)}">${fbLabel(u)}</button>`;
 const reqs=()=>Object.entries(S.fw).filter(([,f])=>f.b===me.id&&f.st==='pending');
@@ -1366,7 +1367,7 @@ async function setup(kind){CAND={};
  $('#cLoc').srcObject=LS}
 function live(){if(!CALL||CALL.live)return;CALL.live=1;clearTimeout(CTO);clearTimeout(HINT);try{PC.getSenders().forEach(tune)}catch(e){}clearInterval(RING);cui('live');CT0=Date.now();CTM=setInterval(()=>{const s=Math.floor((Date.now()-CT0)/1000);cst(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))},500)}
 async function startCall(kind){
- if(CALL||!cur)return;if(typeof DEMO!=='undefined'&&DEMO){toast('المكالمات غير متاحة في الوضع التجريبي المحلي');return}
+ if(CALL||!cur)return;if(!isFriend(cur)){toast('المكالمات بين الأصدقاء بس: لازم تبقوا متابعين لبعض');return}if(typeof DEMO!=='undefined'&&DEMO){toast('المكالمات غير متاحة في الوضع التجريبي المحلي');return}
  if(!navigator.mediaDevices||!window.RTCPeerConnection){toast('المتصفح لا يدعم المكالمات');return}
  if(!canRing(cur)){toast('تقدر تتصل بس بالناس اللي متابعينهم (بعد القبول) أو بينكم محادثة');return}
  CALL={peer:cur,kind,role:'out',cid:rid()};SNT=RCV=0;cui('out');cst('جاري الاتصال...');
@@ -1411,7 +1412,7 @@ async function micToggle(){
 $('#recCancel').onclick=()=>{if(REC){REC._cancel=true;REC.stop()}};
 $('#recStop').onclick=()=>{if(REC)REC.stop()};
 $('#revDel').onclick=()=>revCleanup();
-$('#revSend').onclick=async()=>{const blob=RBLOB,dur=RDUR,to=cur;if(!blob)return;revCleanup();try{toast('جاري إرسال التسجيل...');const x=await as.upload(blob);put('ms',rid(),{from:me.id,to,x:'',m:{id:x.id,k:'a',d:dur},ts:Date.now()})}catch(e){toast('فشل رفع التسجيل: '+((e&&(e.code||e.message))||''))}};
+$('#revSend').onclick=async()=>{const blob=RBLOB,dur=RDUR,to=cur;if(!blob)return;if(!isFriend(to)){revCleanup();toast('الرسايل بين الأصدقاء بس: لازم تبقوا متابعين لبعض');return}revCleanup();try{toast('جاري إرسال التسجيل...');const x=await as.upload(blob);put('ms',rid(),{from:me.id,to,x:'',m:{id:x.id,k:'a',d:dur},ts:Date.now()})}catch(e){toast('فشل رفع التسجيل: '+((e&&(e.code||e.message))||''))}};
 function initCalls(){
  if(!(typeof DEMO!=='undefined'&&DEMO)){sb.channel('sg-'+me.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'docs',filter:'col=eq.sg'},pl=>handleSg(pl&&pl.new,true)).subscribe();recentSg();setInterval(pollSg,2500);setInterval(()=>{const e=$('#cDbg');if(e)e.textContent=CALL&&PC&&!CALL.live?`إرسال ${SNT} • استقبال ${RCV} • signaling:${PC.signalingState} • ice:${PC.iceConnectionState} • conn:${PC.connectionState}`:''},800)}
  $('#callA').onclick=()=>startCall('a');$('#callV').onclick=()=>startCall('v');$('#chMic').onclick=micToggle;
@@ -1479,7 +1480,7 @@ function chPaint(){
  if(window.CHX){CHX.theme();CHX.afterPaint()}
  if(!$('#chThread').hidden){
   const ms=Object.entries(S.ms).map(([id,m])=>Object.assign({},m,{id:id})).filter(m=>(m.from===me.id&&m.to===cur)||(m.from===cur&&m.to===me.id)).sort((a,b)=>a.ts-b.ts),b=$('#chMsgs'),end=b.scrollHeight-b.scrollTop-b.clientHeight<60;
-  b.innerHTML=ms.map(m=>`<div class="mg ${m.from===me.id?'me':''}" data-m="${m.id}">${m.rp?`<div class="rq">↩ <b>${esc(nm(m.rp.u))}</b> ${esc(String(m.rp.x||'').slice(0,80))}</div>`:''}${media(m.m)}${esc(m.x||'')}${m.ed?'<small class="edm">معدّلة</small>':''}${m.rxn?`<span class="rxb">${m.rxn.e}</span>`:''}</div>`).join('');if(end)b.scrollTop=b.scrollHeight;
+  b.innerHTML=ms.map(m=>`<div class="mg ${m.from===me.id?'me':''}" data-m="${esc(m.id)}">${m.rp?`<div class="rq">↩ <b>${esc(nm(m.rp.u))}</b> ${esc(String(m.rp.x||'').slice(0,80))}</div>`:''}${media(m.m)}${esc(m.x||'')}${m.ed?'<small class="edm">معدّلة</small>':''}${m.rxn?`<span class="rxb">${m.rxn.e}</span>`:''}</div>`).join('');const _fr=isFriend(cur);$('#chLock').hidden=_fr;$('#chInp').disabled=!_fr;$('#chSend').disabled=!_fr;$('#cf').disabled=!_fr;$('#chMic').disabled=!_fr;$('#chAtt').style.opacity=_fr?'':'.4';if(end)b.scrollTop=b.scrollHeight;
  const _hs=Object.entries(S.st).filter(([id,s])=>s.uid===cur&&s.ts>Date.now()-864e5).sort((a,b)=>b[1].ts-a[1].ts),_hsv=new Set(Object.values(S.sv||{}).filter(v=>v.uid===me.id).map(v=>v.sid)),_hUn=_hs.find(([id])=>!_hsv.has(id));
   $('#chTitle').innerHTML=(_hs.length?`<span class="chrav ${_hUn?'un':'se'}" data-s="${_hUn?_hUn[0]:_hs[0][0]}">${av(cur,'xs')}</span>`:'')+esc(nm(cur));
  }else{
@@ -1489,7 +1490,7 @@ function chPaint(){
   const _myS=_byU[me.id]||[];delete _byU[me.id];
   const _ring=u=>{const a=_byU[u]||[];return a.length?(a.some(([id])=>!_svw.has(id))?'un':'se'):''};
   const _mst='<div id="mst">'+(_myS.length?`<div class="st own" data-s="${_myS[0][0]}"><div class="r" style="background:${cl(me.id)}">${esc(nm(me.id)[0]||'؟')}</div>قصتك<small class="vc">👁 ${Object.values(S.sv||{}).filter(v=>_myS.some(([id])=>id===v.sid)).length} مشاهدة</small></div>`:`<div class="st add" id="mstNew"><div class="r">＋</div>قصتك</div>`)+Object.keys(_byU).map(u=>{const a=_byU[u],un=a.find(([id])=>!_svw.has(id));return `<div class="st${un?'':' seen'}" data-s="${un?un[0]:a[0][0]}"><div class="r" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</div>${esc(nm(u))}</div>`}).join('')+'</div>';
-  $('#chList').innerHTML=_mst+([...ids].filter(u=>!(window.CHX&&CHX.isBlocked(u))).map(u=>{const l=Object.values(S.ms).filter(m=>m.from===u||m.to===u).sort((a,b)=>b.ts-a.ts)[0];const rg=_ring(u);return `<div class="row" data-n="${esc(u)}" style="cursor:pointer">${rg?`<span class="chr ${rg}">${av(u)}</span>`:av(u)}<div><b>${esc(nm(u))}</b><small>${l?esc(l.x||(l.m&&l.m.k==='a'?'🎤 رسالة صوتية':'📎 مرفق')):'ابدأ المحادثة'}</small></div></div>`}).join('')||'<div class="card" style="color:var(--tx2)">لا توجد محادثات. عندما ينضم أصحابك سيظهرون هنا.</div>');
+  $('#chList').innerHTML=_mst+([...ids].filter(u=>!(window.CHX&&CHX.isBlocked(u))).map(u=>{const l=Object.values(S.ms).filter(m=>m.from===u||m.to===u).sort((a,b)=>b.ts-a.ts)[0];const rg=_ring(u);return `<div class="row" data-n="${esc(u)}" style="cursor:pointer">${rg?`<span class="chr ${rg}">${av(u)}</span>`:av(u)}<div><b>${esc(nm(u))}${isFriend(u)?'':' 🔒'}</b><small>${l?esc(l.x||(l.m&&l.m.k==='a'?'🎤 رسالة صوتية':'📎 مرفق')):'ابدأ المحادثة'}</small></div></div>`}).join('')||'<div class="card" style="color:var(--tx2)">لا توجد محادثات. عندما ينضم أصحابك سيظهرون هنا.</div>');
   const _mn=$('#mstNew');if(_mn)_mn.onclick=e=>{e.stopPropagation();openSheet('story')};
  }
 }
@@ -1506,7 +1507,7 @@ $('#aiBtn').onclick=async()=>{const v=$('#newTxt').value.trim();if(!v)return toa
 $('#undoAi').onclick=()=>{$('#newTxt').value=ORIG;$('#undoAi').hidden=true};
 let CF=null;
 $('#cf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!as)return toast('رفع الملفات غير متاح لحسابك');{const er=badFile(f);if(er)return toast(er)}CF=f;$('#chInp').placeholder=f.name+' — أرسل الآن'};
-async function sendMsg(){const v=$('#chInp').value.trim();if((!v&&!CF)||!cur)return;const f=CF,to=cur;let m=null;$('#chInp').value='';
+async function sendMsg(){const v=$('#chInp').value.trim();if((!v&&!CF)||!cur)return;if(!isFriend(cur)){toast('الرسايل بين الأصدقاء بس: لازم تبقوا متابعين لبعض');return}const f=CF,to=cur;let m=null;$('#chInp').value='';
  if(f){CF=null;$('#chInp').placeholder='اكتب رسالة...';$('#chSend').disabled=true;try{const vid=f.type.startsWith('video'),x=await as.upload(vid?f:await shrink(f));m={id:x.id,k:vid?'v':'i'}}catch(e){toast('فشل رفع الملف: '+((e&&(e.code||e.message))||''));$('#chSend').disabled=false;return}$('#chSend').disabled=false}
  if(window.CHX&&CHX.editing){const eid=CHX.editing,od=S.ms[eid]||{};CHX.editing=null;CHX.rpBar();put('ms',eid,Object.assign({},od,{x:v,ed:1,ts:od.ts||Date.now()}));return}
  const d={from:me.id,to,x:v,ts:Date.now()};if(m)d.m=m;if(window.CHX&&CHX.rp){d.rp=CHX.rp;CHX.rp=null;CHX.rpBar()}put('ms',rid(),d);setTimeout(()=>{const b=$('#chMsgs');b.scrollTop=b.scrollHeight},50)}
@@ -1584,7 +1585,8 @@ function demoClient(){
  add('ms','m2',{from:U.me,to:U.a,x:'تمام الحمد لله، بجرب الشكل الجديد',ts:now-55*60000});
  add('ms','m3',{from:U.a,to:U.me,x:'شكله حلو أوي بصراحة 👌',ts:now-50*60000});
  add('ms','m4',{from:U.me,to:U.a,x:'لسه فيه حاجات جاية كمان 😉',ts:now-45*60000});
- add('st','s1',{uid:U.a,ts:now-H,x:'يوم جميل',g:1});add('fw',kk(U.me)+'_'+kk(U.a),{a:U.me,b:U.a,ts:now-6*H});
+ add('st','s1',{uid:U.a,ts:now-H,x:'يوم جميل',g:1});add('fw',kk(U.me)+'_'+kk(U.a),{a:U.me,b:U.a,ts:now-6*H});add('fw',kk(U.a)+'_'+kk(U.me),{a:U.a,b:U.me,ts:now-6*H});
+ add('ms','m5',{from:U.c,to:U.me,x:'أهلًا! شفت البروفايل بتاعك 👋',ts:now-30*60000});
  add('fw',kk(U.b)+'_'+kk(U.me),{a:U.b,b:U.me,ts:now-2*H,st:'pending'});add('fw',kk(U.me)+'_'+kk(U.c),{a:U.me,b:U.c,ts:now-3*H,st:'ok',ats:now-H});
  add('st','s0',{uid:U.me,ts:now-2*H,x:'قصة تجريبية من حسابي ✨',g:2});
  add('sv','s0_'+kk(U.b),{sid:'s0',uid:U.b,ts:now-90*60000});add('sv','s0_'+kk(U.c),{sid:'s0',uid:U.c,ts:now-80*60000});add('sv','s0_'+kk(U.a),{sid:'s0',uid:U.a,ts:now-70*60000});
