@@ -3462,7 +3462,7 @@ function pageCard(pid,p){
    post.insertBefore(h,av);h.appendChild(av);h.appendChild(nd)}}
  wrap.appendChild(body);return wrap;
 }
-function groupCard(pid,p){
+function grpFeedCard(pid,p){
  const g=D.groups[p.gr]||{name:'جروب'};
  const wrap=document.createElement('div');wrap.className='pgx-feedcard';wrap.setAttribute('data-pid',pid);wrap.setAttribute('data-gpts',p.ts);
  const h=document.createElement('div');h.className='pgx-fhead pgx-ghead';h.setAttribute('data-gropen',p.gr);
@@ -3507,7 +3507,7 @@ function feedAugment(){
  gps.sort((a,b)=>b[1].ts-a[1].ts).forEach(function(en){
   const pid=en[0],p=en[1];
   const old=feed.querySelector('.pgx-feedcard[data-pid="'+pid+'"]');if(old)old.remove();
-  insertCard(feed,groupCard(pid,p),p.ts);
+  insertCard(feed,grpFeedCard(pid,p),p.ts);
  });
 }
 const _rr=rerender;rerender=function(){_rr();try{feedAugment()}catch(e){}};
