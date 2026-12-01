@@ -1100,7 +1100,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v50</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v51</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2607,6 +2607,8 @@ window.XV=xvOpen; /* للاختبار */
 })();
 
 </script>
+<script src="dir-data1.js"></script>
+<script src="dir-data2.js"></script>
 <script id="dir-js">
 /* ===== دليل الأماكن — كفر صقر، الشرقية (بيانات من أدلة عامة) ===== */
 (function(){
@@ -2633,31 +2635,12 @@ window.XV=xvOpen; /* للاختبار */
 
   var NEWP=[];
   var NEWSRC={};
-  
-  var NEWP2=[];
-  var NEWSRC2={};
-  
-  var NEWP3=[];
-  var NEWP4=[];
-  var NEWSRC4={};
-  var NEWSRC3={};
-  var SRC={};
+  var SRC={"a10_c":["العاشر دوت كوم","https://al10th.com/pages/Cafes"],"a10_h":["العاشر دوت كوم","https://al10th.com/pages/Hospitals"],"a10_k":["العاشر دوت كوم","https://al10th.com/pages/Cars"],"a10_r":["العاشر دوت كوم","https://al10th.com/pages/Restaurants"],"a10_t":["العاشر دوت كوم","https://al10th.com/pages/Hotels"],"doc_ah":["الدكتورز","https://aldoctorz.com/%D8%A7%D8%B7%D8%A8%D8%A7%D8%A1/%D8%A7%D8%A8%D9%88-%D8%AD%D9%85%D8%A7%D8%AF/%D9%83%D9%84-%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA/"],"doc_dn":["الدكتورز","https://aldoctorz.com/%D8%A7%D8%B7%D8%A8%D8%A7%D8%A1/%D8%AF%D9%8A%D8%B1%D8%A8-%D9%86%D8%AC%D9%85/%D9%83%D9%84-%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA/"],"doc_hus":["الدكتورز","https://aldoctorz.com/%D8%A7%D8%B7%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%D9%8A%D8%A9/%D9%83%D9%84-%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA/"],"dz":["دليل الزقازيق","https://dalilzag.com/"],"fk":["دليل فاقوس","https://fakous.com/"],"ie2":["دليل مصر (infoeg)","https://infoeg.com/sharqia/categories"],"ie_zc":["دليل مصر","https://infoeg.com/sharqia/section/96/categories/665"],"ie_zf":["دليل مصر","https://infoeg.com/sharqia/section/96/categories/307"],"ie_zq":["دليل مصر","https://infoeg.com/sharqia/section/96/categories/380"],"kosh_ah":["كشوفات","https://koshofat.com/pharmacies/%D8%A7%D8%A8%D9%88-%D8%AD%D9%85%D8%A7%D8%AF/"],"kosh_hus":["كشوفات","https://koshofat.com/pharmacies/%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%D9%8A%D8%A9/"],"kosh_mq":["كشوفات","https://koshofat.com/pharmacies/%D9%85%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D9%82%D9%85%D8%AD/"],"kosh_zag":["كشوفات","https://koshofat.com/pharmacies/%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/"],"osm":["OpenStreetMap","https://www.openstreetmap.org/copyright"],"shw_abk":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D8%A7%D8%A8%D9%88-%D9%83%D8%A8%D9%8A%D8%B1"],"shw_ah":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D8%A7%D8%A8%D9%88-%D8%AD%D9%85%D8%A7%D8%AF"],"shw_bil":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D8%A8%D9%84%D8%A8%D9%8A%D8%B3"],"shw_dn":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D8%AF%D9%8A%D8%B1%D8%A8-%D9%86%D8%AC%D9%85"],"shw_faq":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D9%81%D8%A7%D9%82%D9%88%D8%B3"],"shw_hah":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D9%87%D9%87%D9%8A%D8%A7"],"shw_hus":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%D9%8A%D8%A9"],"shw_mq":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D9%85%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D9%82%D9%85%D8%AD"],"shw_ram":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1-%D9%85%D9%86-%D8%B1%D9%85%D8%B6%D8%A7%D9%86"],"shw_zag":["دليل شوية","https://eg.shewaya.com/category/%D8%B3%D9%88%D8%A8%D8%B1-%D9%85%D8%A7%D8%B1%D9%83%D8%AA/state/%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/city/%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82"]};
 
-  /* كل مكان هنا مصدره دليل عام مذكور في SRC. الحقول اللي مش متأكدين منها سايبينها فاضية بدل ما نخترعها. */
-  var PLACES=[
-    {id:'smp1',c:'ks',n:'مطعم تجريبي (نموذج)',k:'food',ad:'عنوان تجريبي',tg:'نموذج، مش مكان حقيقي'},
-    {id:'smp2',c:'zag',n:'كافيه تجريبي (نموذج)',k:'cafe',ad:'عنوان تجريبي',tg:'نموذج، مش مكان حقيقي'},
-    {id:'smp3',c:'faq',n:'صيدلية تجريبية (نموذج)',k:'pharm',ad:'عنوان تجريبي',tg:'نموذج، مش مكان حقيقي'}
-  ];
-
-  NEWP.forEach(function(p){PLACES.push(p)});
-  Object.keys(NEWSRC).forEach(function(k){SRC[k]={n:NEWSRC[k][0],u:NEWSRC[k][1]}});
-  NEWP2.forEach(function(p){PLACES.push(p)});
-  Object.keys(NEWSRC2).forEach(function(k){SRC[k]={n:NEWSRC2[k][0],u:NEWSRC2[k][1]}});
-  NEWP3.forEach(function(p){PLACES.push(p)});
-  Object.keys(NEWSRC3).forEach(function(k){SRC[k]={n:NEWSRC3[k][0],u:NEWSRC3[k][1]}});
-  NEWP4.forEach(function(p){PLACES.push(p)});
-  Object.keys(NEWSRC4).forEach(function(k){SRC[k]={n:NEWSRC4[k][0],u:NEWSRC4[k][1]}});
+  /* كل مكان هنا مصدره مذكور: s يشاور على SRC، ولو فيه su فده لينك صفحة المكان نفسها عند المصدر. الحقول اللي مش متأكدين منها سايبينها فاضية بدل ما نخترعها. */
+  var PLACES=[];
+  var NEWDATA=[].concat(window.XDIR1||[],window.XDIR2||[]);
+  NEWDATA.forEach(function(p){PLACES.push(p)});
   var LS=window.localStorage;
   function lsGet(k,d){try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}}
   function lsSet(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -2730,7 +2713,7 @@ window.XV=xvOpen; /* للاختبار */
           '<div class="dirtools">'+
             '<div class="dirsort" id="dirSort"><button data-s="name" class="on">بالاسم</button><button data-s="cat">بالفئة</button></div>'+
           '</div>'+
-          '<div class="dirnote">بيانات أولية من أدلة عامة، والتغطية بتزيد مدينة مدينة. المسافات والتقييمات والمواعيد لسه مش متاحة، والأماكن اللي مش موثّقة مش موجودة.</div>'+
+          '<div class="dirnote">بيانات من أدلة عامة (دليل فاقوس، دليل الزقازيق، دليل مصر، كشوفات، شوية، العاشر دوت كوم) ومن OpenStreetMap © المساهمين في OpenStreetMap — رخصة ODbL. البيانات محتاجة تأكيد ميداني، والتغطية بتزيد مدينة مدينة.</div>'+
         '</div>'+
         '<div class="dircount" id="dirCount"></div>'+
         '<div class="dirlist" id="dirList"></div>';
