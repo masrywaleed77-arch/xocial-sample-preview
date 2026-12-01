@@ -1138,8 +1138,8 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .pgx-cm{font-size:14px;padding:3px 0}
 .pgx-cm b{color:var(--bl)}
 .pgx-cmrow{display:flex;gap:8px;margin-top:8px}
-.pgx-cmrow input{flex:1;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--tx);font-size:14px}
-.pgx-cmrow button{background:var(--bl);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700}
+.pgx-cmrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--tx);font-size:14px}
+.pgx-cmrow button{flex-shrink:0;background:var(--bl);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700}
 #pgxOv{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:60;overflow-y:auto}
 #pgxOv.show{display:block}
 .pgx-ovbox{background:var(--bg);color:var(--tx);margin:8vh auto;max-width:440px;width:calc(100% - 32px);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
@@ -3080,6 +3080,10 @@ async function seed(){
   ['gm','gr1_'+kk(b),{gr:'gr1',uid:b,role:'member',st:'ok',ts:now-24*H}],
   ['gm','gr2_'+kk(b),{gr:'gr2',uid:b,role:'owner',st:'ok',ts:now-28*H}],
   ['gm','gr2_'+kk(me.id),{gr:'gr2',uid:me.id,role:'member',st:'pending',ts:now-3*H}],
+  ['gr','gr3',{uid:me.id,name:'جروبي الخاص',desc:'جروب خاص أملكه للتجربة',priv:'private',ts:now-26*H}],
+  ['gm','gr3_'+kk(me.id),{gr:'gr3',uid:me.id,role:'owner',st:'ok',ts:now-26*H}],
+  ['gm','gr3_'+kk(b),{gr:'gr3',uid:b,role:'member',st:'pending',ts:now-2*H}],
+  ['gm','gr3_'+kk(a),{gr:'gr3',uid:a,role:'member',st:'ok',ts:now-20*H}],
   ['gp','gp1',{uid:a,gr:'gr1',x:'حد عنده ترشيح لكهربائي كويس في الزقازيق؟',ts:now-7*H}],
   ['gp','gp2',{uid:b,gr:'gr1',x:'مبارك التعادل النهارده ⚽',ts:now-4*H}],
   ['gcm','gc1',{pid:'gp1',uid:me.id,x:'أبعتلك رقم واحد ممتاز',ts:now-6*H}],
