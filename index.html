@@ -1091,6 +1091,71 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .chx-th .b2{align-self:flex-end;width:52%}
 .chx-th small{display:block;text-align:center;padding:6px 0;color:var(--tx);font-size:12.5px}
 
+/* Pages & Groups — v54 */
+.pgx-head{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 6px}
+.pgx-head h2{margin:0;font-size:20px}
+.pgx-search{display:block;width:calc(100% - 28px);margin:8px 14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--tx);font-size:15px}
+.pgx-tabs{display:flex;gap:8px;padding:4px 14px 10px}
+.pgx-tabs button{flex:1;padding:8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--tx2);font-weight:600}
+.pgx-tabs button.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.pgx-btn{background:var(--bl);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px}
+.pgx-btn2{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
+.pgx-danger{color:#dc2626}
+.pgx-own{color:var(--tx2);font-size:13px;font-weight:700}
+.pgx-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 14px;cursor:pointer}
+.pgx-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pgx-info b{font-size:16px}
+.pgx-info small{color:var(--tx2)}
+.pgx-av,.pgx-dav,.pgx-pav{border-radius:50%;object-fit:cover;flex-shrink:0}
+.pgx-av{width:52px;height:52px}
+.pgx-dav{width:72px;height:72px;border:3px solid var(--card);margin-top:-30px}
+.pgx-pav{width:40px;height:40px}
+.pgx-avl{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:22px}
+.pgx-pav.pgx-avl{font-size:17px}
+.pgx-empty{text-align:center;color:var(--tx2);padding:32px 16px;font-size:15px}
+.pgx-back{display:block;margin:12px 14px 0;background:none;border:0;color:var(--bl);font-size:15px;font-weight:700}
+.pgx-cover{height:150px;margin:10px 0 0;background:linear-gradient(160deg,#4facfe,#a18cd1);background-size:cover;background-position:center;border-radius:0}
+.pgx-dhead{display:flex;align-items:flex-end;gap:12px;padding:0 16px}
+.pgx-dhead h2{margin:0;font-size:20px}
+.pgx-dhead small{color:var(--tx2)}
+.pgx-desc{padding:8px 16px 0;color:var(--tx);margin:0}
+.pgx-dacts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.pgx-composer{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:6px 14px;padding:12px}
+.pgx-composer textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--tx);font-size:15px;resize:vertical}
+.pgx-crow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.pgx-crow button:first-child{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.pgx-crow span{flex:1;color:var(--tx2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgx-post{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 14px;padding:12px}
+.pgx-post>div:first-child{display:flex;align-items:center;gap:10px}
+.pgx-post>div:first-child small{display:block;color:var(--tx2)}
+.pgx-post p{margin:10px 0;font-size:15px;line-height:1.8;white-space:pre-wrap}
+.pgx-media{width:100%;border-radius:12px;margin-top:6px;max-height:420px;object-fit:cover}
+.pgx-actions{display:flex;align-items:center;gap:14px;margin-top:10px;color:var(--tx2)}
+.pgx-actions button{background:none;border:0;color:var(--tx2);font-size:15px;padding:4px 8px;border-radius:8px}
+.pgx-actions button.on{color:var(--bl);font-weight:700;background:var(--card2)}
+.pgx-del{margin-inline-start:auto;color:#dc2626 !important}
+.pgx-cms{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.pgx-cm{font-size:14px;padding:3px 0}
+.pgx-cm b{color:var(--bl)}
+.pgx-cmrow{display:flex;gap:8px;margin-top:8px}
+.pgx-cmrow input{flex:1;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--tx);font-size:14px}
+.pgx-cmrow button{background:var(--bl);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700}
+#pgxOv{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:60;overflow-y:auto}
+#pgxOv.show{display:block}
+.pgx-ovbox{background:var(--bg);color:var(--tx);margin:8vh auto;max-width:440px;width:calc(100% - 32px);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pgx-ovbox h3{margin:0 0 4px}
+.pgx-ovbox input,.pgx-ovbox textarea,.pgx-ovbox select{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--tx);font-size:15px;width:100%}
+.pgx-ovbox textarea{min-height:80px;resize:vertical}
+.pgx-lbl{font-size:13px;color:var(--tx2);font-weight:700}
+.pgx-frow{display:flex;align-items:center;gap:10px}
+.pgx-frow button{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.pgx-frow span{color:var(--tx2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgx-orow{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.pgx-mrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pgx-mrow b{flex:1}
+.pgx-mrow small{color:var(--tx2)}
+.pgx-mrow select{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--tx)}
+
 </style>
 </head>
 <body>
@@ -1100,7 +1165,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v53</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v54</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2951,6 +3016,416 @@ window.CHX=(function(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
  return{theme:theme,afterPaint:afterPaint,rpBar:rpBar,isBlocked:u=>!!blocked[u]||!!(window.BLK&&BLK.has(u)),_msgMenu:msgMenu,_optsMenu:optsMenu,_themeSheet:themeSheet,
   get rp(){return st.rp},set rp(v){st.rp=v},get editing(){return st.editing},set editing(v){st.editing=v}};
+})();
+
+</script>
+<script id="pgx-js">
+/* ===== Pages & Groups — Xocial v54 (معاينة) ===== */
+window.XPages=(function(){
+const UC={};
+const D={pages:{},pgm:{},groups:{},gm:{},gp:{},gcm:{},grx:{},loaded:false};
+const cur={pg:null,gr:null,ptab:'discover',gtab:'discover',pq:'',gq:''};
+const CATS=['عام','متجر','مطعم','تعليم','صحة','رياضة','تصميم','تقنية','مجتمع','ترفيه'];
+let PFILE=null;
+
+/* ---------- أدوات ---------- */
+function murl(id){if(!id)return '';if(UC[id])return UC[id];
+ sb.storage.from('media').createSignedUrl(id,3600).then(r=>{if(!r.error&&r.data&&r.data.signedUrl){UC[id]=r.data.signedUrl;rerender()}}).catch(()=>{});return ''}
+function putDoc(col,id,data){return sb.from('docs').upsert({col:col,id:id,ts:data.ts||Date.now(),data:data})}
+function delDoc(col,id){return sb.from('docs').delete().eq('col',col).eq('id',id)}
+function pname(uid){return (window.N&&N[uid]&&N[uid].name)||'مستخدم'}
+function pcolor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return ['#6a4cff','#e91e63','#2d88ff','#00a884','#ff9800','#8b5cf6'][h%6]}
+function avHtml(name,av,cls){const u=murl(av);if(u)return '<img class="'+cls+'" src="'+u+'" alt="">';
+ return '<span class="'+cls+' pgx-avl" style="background:'+pcolor(name||'؟')+'">'+esc((name||'؟').trim()[0]||'؟')+'</span>'}
+function ago(ts){const d=Date.now()-(ts||0);if(d<6e4)return 'الآن';if(d<36e5)return Math.floor(d/6e4)+' د';if(d<864e5)return Math.floor(d/36e5)+' س';return Math.floor(d/864e5)+' يوم'}
+async function upMedia(f){const ext=((f.type||'').split('/')[1]||'jpg').replace(/[^a-z0-9]/gi,'').slice(0,5)||'jpg';
+ const path=me.id+'/'+rid()+'.'+ext;const r=await sb.storage.from('media').upload(path,f,{contentType:f.type});
+ return r.error?null:{id:path,k:(f.type||'').startsWith('video')?'v':'i'}}
+function snd2(x){try{if(typeof snd==='function')snd(x)}catch(e){}}
+
+/* ---------- تحميل ---------- */
+async function loadAll(){
+ const map={pg:'pages',pgm:'pgm',gr:'groups',gm:'gm',gp:'gp',gcm:'gcm',grx:'grx'};
+ for(const c of Object.keys(map)){
+  const r=await sb.from('docs').select('id,data').eq('col',c).order('ts',{ascending:false}).limit(500);
+  const o={};(r.data||[]).forEach(x=>o[x.id]=x.data);D[map[c]]=o;
+ }
+ const uids=new Set();
+ Object.values(D.pages).forEach(p=>uids.add(p.uid));
+ Object.values(D.pgm).forEach(m=>uids.add(m.uid));
+ Object.values(D.groups).forEach(g=>uids.add(g.uid));
+ Object.values(D.gm).forEach(m=>uids.add(m.uid));
+ Object.values(D.gp).forEach(p=>uids.add(p.uid));
+ Object.values(D.gcm).forEach(c=>uids.add(c.uid));
+ try{if(typeof need==='function')await need([...uids])}catch(e){}
+ D.loaded=true;
+ if(DEMO)await seed();
+}
+async function seed(){
+ if(Object.keys(D.pages).length||Object.keys(D.groups).length)return;
+ const now=Date.now(),H=36e5;
+ const a='00000000-0000-4000-8000-0000000000a1',b='00000000-0000-4000-8000-0000000000b2';
+ const rows=[
+  ['pg','pg1',{uid:a,name:'مطبخ سارة',desc:'وصفات بيتي سهلة وسريعة كل يوم 🍲',cat:'مطعم',ts:now-40*H}],
+  ['pg','pg2',{uid:me.id,name:'صفحتي التجريبية',desc:'أول صفحة أعملها على Xocial',cat:'عام',ts:now-20*H}],
+  ['pgm','pg1_'+kk(me.id),{pg:'pg1',uid:me.id,role:'follower',st:'ok',ts:now-10*H}],
+  ['pgm','pg1_'+kk(b),{pg:'pg1',uid:b,role:'follower',st:'ok',ts:now-9*H}],
+  ['posts','pp1',{uid:a,pg:'pg1',x:'وصفة النهارده: مكرونة بالصلصة والفراخ في ٢٠ دقيقة 🍝',ts:now-8*H}],
+  ['posts','pp2',{uid:a,pg:'pg1',x:'طريقة الكنافة بالقشطة على أصولها',ts:now-5*H}],
+  ['posts','pp3',{uid:me.id,pg:'pg2',x:'أول منشور على صفحتي 👋',ts:now-2*H}],
+  ['gr','gr1',{uid:a,name:'أهل الشرقية',desc:'جروب عام لأهل الشرقية، أخبار ونقاشات وفرص شغل',priv:'public',ts:now-30*H}],
+  ['gr','gr2',{uid:b,name:'جروب مغلق تجريبي',desc:'جروب خاص للتجربة، الانضمام بطلب',priv:'private',ts:now-28*H}],
+  ['gm','gr1_'+kk(a),{gr:'gr1',uid:a,role:'owner',st:'ok',ts:now-30*H}],
+  ['gm','gr1_'+kk(me.id),{gr:'gr1',uid:me.id,role:'member',st:'ok',ts:now-25*H}],
+  ['gm','gr1_'+kk(b),{gr:'gr1',uid:b,role:'member',st:'ok',ts:now-24*H}],
+  ['gm','gr2_'+kk(b),{gr:'gr2',uid:b,role:'owner',st:'ok',ts:now-28*H}],
+  ['gm','gr2_'+kk(me.id),{gr:'gr2',uid:me.id,role:'member',st:'pending',ts:now-3*H}],
+  ['gp','gp1',{uid:a,gr:'gr1',x:'حد عنده ترشيح لكهربائي كويس في الزقازيق؟',ts:now-7*H}],
+  ['gp','gp2',{uid:b,gr:'gr1',x:'مبارك التعادل النهارده ⚽',ts:now-4*H}],
+  ['gcm','gc1',{pid:'gp1',uid:me.id,x:'أبعتلك رقم واحد ممتاز',ts:now-6*H}],
+  ['grx','gp1_'+kk(me.id),{pid:'gp1',uid:me.id,e:'👍',ts:now-6*H}]
+ ];
+ for(const r of rows){
+  await putDoc(r[0],r[1],r[2]);
+  const map={pg:'pages',pgm:'pgm',gr:'groups',gm:'gm',gp:'gp',gcm:'gcm',grx:'grx',posts:'posts'}[r[0]];
+  if(map==='posts'){S.posts[r[1]]=r[2]}else{D[map][r[1]]=r[2]}
+ }
+}
+
+/* ---------- صلاحيات ---------- */
+function pgFollowers(pid){return Object.keys(D.pgm).filter(k=>D.pgm[k].pg===pid)}
+function pgMyRole(pid){const p=D.pages[pid];if(!p)return null;if(p.uid===me.id)return 'owner';const m=D.pgm[pid+'_'+kk(me.id)];return m?m.role:null}
+function pgFollowing(pid){return pgMyRole(pid)!==null}
+function gmMembers(gid){return Object.keys(D.gm).filter(k=>D.gm[k].gr===gid&&D.gm[k].st==='ok')}
+function gmPending(gid){return Object.keys(D.gm).filter(k=>D.gm[k].gr===gid&&D.gm[k].st==='pending')}
+function gmMyRole(gid){const g=D.groups[gid];if(!g)return null;if(g.uid===me.id)return 'owner';const m=D.gm[gid+'_'+kk(me.id)];return m&&m.st==='ok'?m.role:null}
+function gmMyState(gid){const g=D.groups[gid];if(!g)return null;if(g.uid===me.id)return 'owner';const m=D.gm[gid+'_'+kk(me.id)];return m?m.st:null}
+function canManageGroup(gid){const r=gmMyRole(gid);return r==='owner'||r==='admin'}
+function canModerate(gid){const r=gmMyRole(gid);return r==='owner'||r==='admin'||r==='mod'}
+
+/* ---------- قوائم ---------- */
+function pageCard(pid){const p=D.pages[pid];const n=pgFollowers(pid).length;
+ const role=pgMyRole(pid);
+ const btn=role==='owner'?'<span class="pgx-own">صفحتك</span>':(role?'<button class="pgx-btn2" data-pguf="'+pid+'">إلغاء المتابعة</button>':'<button class="pgx-btn" data-pgf="'+pid+'">متابعة</button>');
+ return '<div class="pgx-card" data-pg="'+pid+'">'+avHtml(p.name,p.av,'pgx-av')+
+  '<div class="pgx-info"><b>'+esc(p.name)+'</b><small>'+esc(p.cat||'عام')+' · '+n+' متابع</small></div>'+btn+'</div>'}
+function renderPages(){
+ const el=$('#pgList');if(!el)return;
+ let ids=Object.keys(D.pages);
+ if(cur.pq)ids=ids.filter(id=>(D.pages[id].name||'').includes(cur.pq)||(D.pages[id].desc||'').includes(cur.pq));
+ if(cur.ptab==='mine')ids=ids.filter(id=>pgFollowing(id));
+ ids.sort((x,y)=>pgFollowers(y).length-pgFollowers(x).length||(D.pages[y].ts-D.pages[x].ts));
+ el.innerHTML=ids.length?ids.map(pageCard).join(''):'<div class="pgx-empty">مفيش صفحات هنا. ابدأ واعمل أول صفحة!</div>';
+ $$('#pgxTabsP button').forEach(b=>b.classList.toggle('on',b.dataset.pt===cur.ptab));
+}
+function groupCard(gid){const g=D.groups[gid];const n=gmMembers(gid).length;
+ const st=gmMyState(gid);
+ let btn;
+ if(st==='owner')btn='<span class="pgx-own">جروبك</span>';
+ else if(st==='ok')btn='<button class="pgx-btn2" data-grlv="'+gid+'">خروج</button>';
+ else if(st==='pending')btn='<button class="pgx-btn2" data-grlv="'+gid+'">إلغاء الطلب</button>';
+ else if(g.priv==='private')btn='<button class="pgx-btn" data-grj="'+gid+'">طلب انضمام</button>';
+ else btn='<button class="pgx-btn" data-grj="'+gid+'">انضمام</button>';
+ return '<div class="pgx-card" data-gr="'+gid+'">'+avHtml(g.name,g.av,'pgx-av')+
+  '<div class="pgx-info"><b>'+esc(g.name)+(g.priv==='private'?' 🔒':'')+'</b><small>'+n+' عضو</small></div>'+btn+'</div>'}
+function renderGroups(){
+ const el=$('#grList');if(!el)return;
+ let ids=Object.keys(D.groups);
+ if(cur.gq)ids=ids.filter(id=>(D.groups[id].name||'').includes(cur.gq)||(D.groups[id].desc||'').includes(cur.gq));
+ if(cur.gtab==='mine')ids=ids.filter(id=>gmMyState(id)!=null);
+ ids.sort((x,y)=>gmMembers(y).length-gmMembers(x).length||(D.groups[y].ts-D.groups[x].ts));
+ el.innerHTML=ids.length?ids.map(groupCard).join(''):'<div class="pgx-empty">مفيش جروبات هنا. ابدأ واعمل أول جروب!</div>';
+ $$('#pgxTabsG button').forEach(b=>b.classList.toggle('on',b.dataset.gt===cur.gtab));
+}
+
+/* ---------- منشورات ---------- */
+function postCard(pid,p,isGroup){
+ const likes=isGroup?Object.values(D.grx).filter(r=>r.pid===pid):Object.values(S.rx||{}).filter(r=>r.pid===pid);
+ const cms=isGroup?Object.entries(D.gcm).filter(([,c])=>c.pid===pid):Object.entries(S.cm||{}).filter(([,c])=>c.pid===pid);
+ const liked=!!(isGroup?D.grx:S.rx)[pid+'_'+kk(me.id)];
+ let author;
+ if(!isGroup&&p.pg&&D.pages[p.pg])author=avHtml(D.pages[p.pg].name,D.pages[p.pg].av,'pgx-pav')+'<div><b>'+esc(D.pages[p.pg].name)+'</b><small>'+ago(p.ts)+'</small></div>';
+ else author=avHtml(pname(p.uid),null,'pgx-pav')+'<div><b>'+esc(pname(p.uid))+'</b><small>'+ago(p.ts)+'</small></div>';
+ let media='';
+ if(p.m&&p.m.id){const u=murl(p.m.id);if(u)media=p.m.k==='v'?'<video class="pgx-media" src="'+u+'" controls></video>':'<img class="pgx-media" src="'+u+'" alt="">'}
+ const canDel=p.uid===me.id||(isGroup&&canModerate(cur.gr))||(!isGroup&&(pgMyRole(cur.pg)==='owner'||pgMyRole(cur.pg)==='admin'));
+ const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const c=en[1];return '<div class="pgx-cm"><b>'+esc(pname(c.uid))+':</b> '+esc(c.x)+'</div>'}).join('');
+ return '<div class="pgx-post">'+author+
+  (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
+  '<div class="pgx-actions"><button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">👍 '+likes.length+'</button>'+
+  '<span>💬 '+cms.length+'</span>'+(canDel?'<button class="pgx-del" data-pdel="'+pid+'" data-g="'+(isGroup?1:0)+'">حذف</button>':'')+'</div>'+
+  '<div class="pgx-cms">'+cmHtml+'</div>'+
+  '<div class="pgx-cmrow"><input id="cmi-'+pid+'" placeholder="اكتب تعليق..."><button data-cms="'+pid+'" data-g="'+(isGroup?1:0)+'">إرسال</button></div></div>'}
+async function toggleLike(pid,isGroup){
+ const col=isGroup?'grx':'rx',store=isGroup?D.grx:S.rx,k=pid+'_'+kk(me.id);
+ if(store[k]){await delDoc(col,k);delete store[k]}
+ else{const v={pid:pid,uid:me.id,e:'👍',ts:Date.now()};await putDoc(col,k,v);store[k]=v}
+ snd2('like');rerender();
+}
+async function sendComment(pid,isGroup){
+ const inp=$('#cmi-'+CSS.escape(pid));const v=(inp.value||'').trim();if(!v)return;
+ const col=isGroup?'gcm':'cm',store=isGroup?D.gcm:S.cm,id=rid();
+ const d={pid:pid,uid:me.id,x:v,ts:Date.now()};
+ const r=await putDoc(col,id,d);if(r.error){toast('تعذّر إرسال التعليق');return}
+ store[id]=d;snd2('send');rerender();
+}
+async function deletePost(pid,isGroup){
+ const cms=isGroup?D.gcm:S.cm,rx=isGroup?D.grx:S.rx;
+ for(const k of Object.keys(cms))if(cms[k].pid===pid){await delDoc(isGroup?'gcm':'cm',k);delete cms[k]}
+ for(const k of Object.keys(rx))if(rx[k].pid===pid){await delDoc(isGroup?'grx':'rx',k);delete rx[k]}
+ await delDoc(isGroup?'gp':'posts',pid);delete (isGroup?D.gp:S.posts)[pid];
+ toast('اتحذف المنشور');rerender();
+}
+
+/* ---------- تفاصيل صفحة ---------- */
+function renderPageDetail(){
+ const el=$('#pgDetail');if(!el)return;const p=D.pages[cur.pg];if(!p){el.innerHTML='';return}
+ const role=pgMyRole(cur.pg),n=pgFollowers(cur.pg).length;
+ const cover=murl(p.cv);
+ let head='<div class="pgx-cover" style="'+(cover?'background-image:url('+cover+')':'')+'"></div>'+
+  '<div class="pgx-dhead">'+avHtml(p.name,p.av,'pgx-dav')+'<div><h2>'+esc(p.name)+'</h2><small>'+esc(p.cat||'عام')+' · '+n+' متابع</small></div></div>'+
+  (p.desc?'<p class="pgx-desc">'+esc(p.desc)+'</p>':'');
+ let acts='<div class="pgx-dacts">';
+ if(role==='owner'||role==='admin')acts+='<button class="pgx-btn" id="pgEdit">تعديل الصفحة</button>';
+ if(role==='owner')acts+='<button class="pgx-btn" id="pgAdmins">المشرفون</button><button class="pgx-btn2 pgx-danger" id="pgDelete">حذف الصفحة</button>';
+ acts+=role?'<button class="pgx-btn2" data-pguf="'+cur.pg+'">إلغاء المتابعة</button>':'<button class="pgx-btn" data-pgf="'+cur.pg+'">متابعة</button>';
+ acts+='</div>';
+ let composer='';
+ if(role==='owner'||role==='admin')composer='<div class="pgx-composer"><textarea id="pgxTxt" placeholder="انشر باسم '+esc(p.name)+'..."></textarea>'+
+  '<div class="pgx-crow"><button id="pgxImg">📷 صورة</button><span id="pgxPrev"></span><button class="pgx-btn" id="pgxPub">نشر</button></div></div>';
+ const posts=Object.entries(S.posts||{}).filter(([,x])=>x.pg===cur.pg).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+ el.innerHTML='<button class="pgx-back" id="pgBack">→ رجوع</button>'+head+acts+composer+
+  (posts.length?posts.map(function(en){return postCard(en[0],en[1],false)}).join(''):'<div class="pgx-empty">مفيش منشورات لسه</div>');
+}
+async function toggleFollowPage(pid){
+ const k=pid+'_'+kk(me.id);
+ if(D.pgm[k]){await delDoc('pgm',k);delete D.pgm[k]}
+ else{const d={pg:pid,uid:me.id,role:'follower',st:'ok',ts:Date.now()};await putDoc('pgm',k,d);D.pgm[k]=d;snd2('like')}
+ rerender();
+}
+
+/* ---------- تفاصيل جروب ---------- */
+function renderGroupDetail(){
+ const el=$('#grDetail');if(!el)return;const g=D.groups[cur.gr];if(!g){el.innerHTML='';return}
+ const role=gmMyRole(cur.gr),st=gmMyState(cur.gr),n=gmMembers(cur.gr).length,pend=gmPending(cur.gr);
+ const cover=murl(g.cv);
+ let head='<div class="pgx-cover" style="'+(cover?'background-image:url('+cover+')':'')+'"></div>'+
+  '<div class="pgx-dhead">'+avHtml(g.name,g.av,'pgx-dav')+'<div><h2>'+esc(g.name)+'</h2><small>'+(g.priv==='private'?'جروب خاص 🔒':'جروب عام')+' · '+n+' عضو</small></div></div>'+
+  (g.desc?'<p class="pgx-desc">'+esc(g.desc)+'</p>':'');
+ let acts='<div class="pgx-dacts">';
+ if(canManageGroup(cur.gr))acts+='<button class="pgx-btn" id="grEdit">تعديل الجروب</button>';
+ if(role==='owner')acts+='<button class="pgx-btn" id="grMembers">الأعضاء</button><button class="pgx-btn2 pgx-danger" id="grDelete">حذف الجروب</button>';
+ else if(canManageGroup(cur.gr))acts+='<button class="pgx-btn" id="grMembers">الأعضاء</button>';
+ if(canManageGroup(cur.gr)&&pend.length)acts+='<button class="pgx-btn" id="grReqs">طلبات الانضمام ('+pend.length+')</button>';
+ if(st==='ok')acts+='<button class="pgx-btn2" data-grlv="'+cur.gr+'">خروج من الجروب</button>';
+ else if(st==='pending')acts+='<button class="pgx-btn2" data-grlv="'+cur.gr+'">إلغاء الطلب</button>';
+ else if(g.priv==='private')acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">طلب انضمام</button>';
+ else acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">انضمام</button>';
+ acts+='</div>';
+ let body='';
+ if(st==='ok'||st==='owner'){
+  body='<div class="pgx-composer"><textarea id="pgxTxt" placeholder="اكتب منشور في الجروب..."></textarea>'+
+   '<div class="pgx-crow"><button id="pgxImg">📷 صورة</button><span id="pgxPrev"></span><button class="pgx-btn" id="pgxPub">نشر</button></div></div>';
+  const posts=Object.entries(D.gp).filter(([,x])=>x.gr===cur.gr).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+  body+=posts.length?posts.map(function(en){return postCard(en[0],en[1],true)}).join(''):'<div class="pgx-empty">مفيش منشورات لسه</div>';
+ }else{
+  body='<div class="pgx-empty">'+(g.priv==='private'?'ده جروب خاص. محتواه بيظهر للأعضاء بس بعد قبول طلب الانضمام.':'انضم للجروب عشان تشوف المنشورات وتشارك.')+'</div>';
+ }
+ el.innerHTML='<button class="pgx-back" id="grBack">→ رجوع</button>'+head+acts+body;
+}
+async function joinGroup(gid){
+ const g=D.groups[gid];const k=gid+'_'+kk(me.id);
+ const d={gr:gid,uid:me.id,role:'member',st:g.priv==='private'?'pending':'ok',ts:Date.now()};
+ await putDoc('gm',k,d);D.gm[k]=d;
+ toast(g.priv==='private'?'اتبعت طلب الانضمام':'انضممت للجروب');snd2('send');rerender();
+}
+async function leaveGroup(gid){
+ const k=gid+'_'+kk(me.id);
+ if(D.gm[k]){await delDoc('gm',k);delete D.gm[k];toast('خرجت من الجروب')}
+ rerender();
+}
+
+/* ---------- نشر ---------- */
+async function publish(){
+ const inp=$('#pgxTxt');const v=(inp.value||'').trim();
+ if(!v&&!PFILE)return;
+ let m=null;
+ if(PFILE){m=await upMedia(PFILE);if(!m){toast('فشل رفع الملف');return}}
+ const d={uid:me.id,x:v,ts:Date.now()};if(m)d.m=m;
+ const id=rid();
+ const onPage=$('#v-page')&&!$('#v-page').hidden;
+ if(onPage&&cur.pg){d.pg=cur.pg;const r=await putDoc('posts',id,d);if(r.error){toast('تعذّر النشر');return}S.posts[id]=d}
+ else if(cur.gr){d.gr=cur.gr;const r=await putDoc('gp',id,d);if(r.error){toast('تعذّر النشر');return}D.gp[id]=d}
+ PFILE=null;snd2('post');toast('تم النشر');rerender();
+}
+
+/* ---------- نوافذ (إنشاء/تعديل/إدارة) ---------- */
+function openOv(html){let o=$('#pgxOv');if(!o){o=document.createElement('div');o.id='pgxOv';document.body.appendChild(o)}o.innerHTML='<div class="pgx-ovbox">'+html+'</div>';o.classList.add('show')}
+function closeOv(){const o=$('#pgxOv');if(o)o.classList.remove('show')}
+let FAV=null,FCV=null;
+function fileRow(lbl,id){return '<div class="pgx-frow"><button type="button" data-file="'+id+'">📷 '+lbl+'</button><span id="'+id+'Name"></span></div>'}
+function catOptions(sel){return CATS.map(c=>'<option '+(c===sel?'selected':'')+'>'+c+'</option>').join('')}
+function pageForm(p){
+ FAV=null;FCV=null;
+ openOv('<h3>'+(p?'تعديل الصفحة':'إنشاء صفحة جديدة')+'</h3>'+
+  '<input id="pfName" placeholder="اسم الصفحة" value="'+(p?esc(p.name):'')+'">'+
+  '<textarea id="pfDesc" placeholder="وصف الصفحة">'+(p?esc(p.desc||''):'')+'</textarea>'+
+  '<label class="pgx-lbl">التصنيف</label><select id="pfCat">'+catOptions(p?p.cat:'عام')+'</select>'+
+  fileRow('صورة الصفحة','pfAv')+fileRow('صورة الغلاف','pfCv')+
+  '<div class="pgx-orow"><button class="pgx-btn" id="pfSave">'+(p?'حفظ':'إنشاء')+'</button><button class="pgx-btn2" id="pfCancel">إلغاء</button></div>');
+ $('#pfSave').dataset.pid=p?cur.pg:'';
+}
+function groupForm(g){
+ FAV=null;FCV=null;
+ openOv('<h3>'+(g?'تعديل الجروب':'إنشاء جروب جديد')+'</h3>'+
+  '<input id="gfName" placeholder="اسم الجروب" value="'+(g?esc(g.name):'')+'">'+
+  '<textarea id="gfDesc" placeholder="وصف الجروب">'+(g?esc(g.desc||''):'')+'</textarea>'+
+  '<label class="pgx-lbl">الخصوصية</label><select id="gfPriv"><option value="public" '+(g&&g.priv!=='private'?'selected':'')+'>عام — أي حد يشوف وينضم</option><option value="private" '+(g&&g.priv==='private'?'selected':'')+'>خاص — الانضمام بطلب والمحتوى للأعضاء بس</option></select>'+
+  fileRow('صورة الجروب','gfAv')+fileRow('صورة الغلاف','gfCv')+
+  '<div class="pgx-orow"><button class="pgx-btn" id="gfSave">'+(g?'حفظ':'إنشاء')+'</button><button class="pgx-btn2" id="gfCancel">إلغاء</button></div>');
+ $('#gfSave').dataset.gid=g?cur.gr:'';
+}
+async function savePage(pid){
+ const name=($('#pfName').value||'').trim();if(!name){toast('اكتب اسم الصفحة');return}
+ const d=pid?{...D.pages[pid]}:{uid:me.id,ts:Date.now()};
+ d.name=name;d.desc=($('#pfDesc').value||'').trim();d.cat=$('#pfCat').value;
+ if(FAV){const r=await upMedia(FAV);if(r)d.av=r.id}
+ if(FCV){const r=await upMedia(FCV);if(r)d.cv=r.id}
+ const id=pid||rid();
+ const r=await putDoc('pg',id,d);if(r.error){toast('تعذّر الحفظ: '+r.error.message);return}
+ D.pages[id]=d;
+ if(!pid){const k=id+'_'+kk(me.id);const m={pg:id,uid:me.id,role:'follower',st:'ok',ts:Date.now()};await putDoc('pgm',k,m);D.pgm[k]=m}
+ closeOv();toast(pid?'اتحفظت التعديلات':'اتعملت الصفحة');cur.pg=id;go('page');renderPageDetail();
+}
+async function saveGroup(gid){
+ const name=($('#gfName').value||'').trim();if(!name){toast('اكتب اسم الجروب');return}
+ const d=gid?{...D.groups[gid]}:{uid:me.id,ts:Date.now()};
+ d.name=name;d.desc=($('#gfDesc').value||'').trim();d.priv=$('#gfPriv').value;
+ if(FAV){const r=await upMedia(FAV);if(r)d.av=r.id}
+ if(FCV){const r=await upMedia(FCV);if(r)d.cv=r.id}
+ const id=gid||rid();
+ const r=await putDoc('gr',id,d);if(r.error){toast('تعذّر الحفظ: '+r.error.message);return}
+ D.groups[id]=d;
+ if(!gid){const k=id+'_'+kk(me.id);const m={gr:id,uid:me.id,role:'owner',st:'ok',ts:Date.now()};await putDoc('gm',k,m);D.gm[k]=m}
+ closeOv();toast(gid?'اتحفظت التعديلات':'اتعمل الجروب');cur.gr=id;go('group');renderGroupDetail();
+}
+async function deletePage(){
+ if(!confirm('متأكد إنك عايز تحذف الصفحة؟ كل منشوراتها هتتحذف.'))return;
+ for(const k of pgFollowers(cur.pg)){await delDoc('pgm',k);delete D.pgm[k]}
+ for(const k of Object.keys(S.posts))if(S.posts[k].pg===cur.pg){await delDoc('posts',k);delete S.posts[k]}
+ await delDoc('pg',cur.pg);delete D.pages[cur.pg];cur.pg=null;
+ toast('اتحذفت الصفحة');go('pages');renderPages();
+}
+async function deleteGroup(){
+ if(!confirm('متأكد إنك عايز تحذف الجروب؟ كل منشوراته هتتحذف.'))return;
+ for(const k of Object.keys(D.gm))if(D.gm[k].gr===cur.gr){await delDoc('gm',k);delete D.gm[k]}
+ for(const k of Object.keys(D.gp))if(D.gp[k].gr===cur.gr){await deletePost(k,true)}
+ await delDoc('gr',cur.gr);delete D.groups[cur.gr];cur.gr=null;
+ toast('اتحذف الجروب');go('groups');renderGroups();
+}
+function pageAdmins(){
+ const pid=cur.pg;
+ const rows=pgFollowers(pid).map(function(k){const m=D.pgm[k];
+  return '<div class="pgx-mrow"><b>'+esc(pname(m.uid))+'</b><small>'+(m.role==='admin'?'مشرف':'متابع')+'</small>'+
+  (m.role==='admin'?'<button class="pgx-btn2" data-pgunadm="'+k+'">إلغاء الإشراف</button>':'<button class="pgx-btn" data-pgadm="'+k+'">تعيين مشرف</button>')+'</div>'}).join('');
+ openOv('<h3>مشرفو الصفحة</h3>'+(rows||'<div class="pgx-empty">مفيش متابعين لسه</div>')+
+  '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
+}
+function groupMembers(){
+ const gid=cur.gr;
+ const rows=gmMembers(gid).map(function(k){const m=D.gm[k];const isMe=m.uid===me.id;const isOwnerRow=D.groups[gid].uid===m.uid;
+  let btns='';
+  if(gmMyRole(gid)==='owner'&&!isOwnerRow){
+   btns='<select data-grole="'+k+'"><option value="member" '+(m.role==='member'?'selected':'')+'>عضو</option><option value="mod" '+(m.role==='mod'?'selected':'')+'>مشرف</option><option value="admin" '+(m.role==='admin'?'selected':'')+'>أدمن</option></select>';
+  }
+  if(canManageGroup(gid)&&!isOwnerRow&&!isMe)btns+='<button class="pgx-btn2 pgx-danger" data-grm="'+k+'">إزالة</button>';
+  return '<div class="pgx-mrow"><b>'+esc(pname(m.uid))+(isMe?' (أنت)':'')+'</b><small>'+({owner:'المالك',admin:'أدمن',mod:'مشرف',member:'عضو'}[m.role]||m.role)+'</small>'+btns+'</div>'}).join('');
+ openOv('<h3>أعضاء الجروب ('+gmMembers(gid).length+')</h3>'+rows+
+  '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
+}
+function groupReqs(){
+ const gid=cur.gr;
+ const rows=gmPending(gid).map(function(k){const m=D.gm[k];
+  return '<div class="pgx-mrow"><b>'+esc(pname(m.uid))+'</b><small>طلب انضمام</small>'+
+  '<button class="pgx-btn" data-gracc="'+k+'">قبول</button><button class="pgx-btn2 pgx-danger" data-grdec="'+k+'">رفض</button></div>'}).join('');
+ openOv('<h3>طلبات الانضمام</h3>'+(rows||'<div class="pgx-empty">مفيش طلبات</div>')+
+  '<div class="pgx-orow"><button class="pgx-btn2" id="ovClose">إغلاق</button></div>');
+}
+
+/* ---------- إعادة الرسم ---------- */
+function rerender(){
+ if($('#v-page')&&!$('#v-page').hidden)renderPageDetail();
+ else if($('#v-group')&&!$('#v-group').hidden)renderGroupDetail();
+ if($('#v-pages')&&!$('#v-pages').hidden)renderPages();
+ if($('#v-groups')&&!$('#v-groups').hidden)renderGroups();
+}
+
+/* ---------- الأحداث ---------- */
+function bind(){
+ $$('nav button[data-t="pages"],.mi[data-t="pages"]').forEach(b=>b.addEventListener('click',async()=>{if(!D.loaded)await loadAll();cur.pg=null;renderPages()}));
+ $$('nav button[data-t="groups"],.mi[data-t="groups"]').forEach(b=>b.addEventListener('click',async()=>{if(!D.loaded)await loadAll();cur.gr=null;renderGroups()}));
+ const pc=$('#pgCreate');if(pc)pc.onclick=()=>pageForm(null);
+ const gc=$('#grCreate');if(gc)gc.onclick=()=>groupForm(null);
+ const ps=$('#pgSearch');if(ps)ps.oninput=e=>{cur.pq=e.target.value.trim();renderPages()};
+ const gs=$('#grSearch');if(gs)gs.oninput=e=>{cur.gq=e.target.value.trim();renderGroups()};
+ $$('#pgxTabsP button').forEach(b=>b.onclick=()=>{cur.ptab=b.dataset.pt;renderPages()});
+ $$('#pgxTabsG button').forEach(b=>b.onclick=()=>{cur.gtab=b.dataset.gt;renderGroups()});
+ document.addEventListener('click',async e=>{
+  const t=e.target;let x;
+  if(x=t.closest('[data-pgf]')){await toggleFollowPage(x.dataset.pgf)}
+  else if(x=t.closest('[data-pguf]')){await toggleFollowPage(x.dataset.pguf)}
+  else if(x=t.closest('[data-grj]')){await joinGroup(x.dataset.grj)}
+  else if(x=t.closest('[data-grlv]')){await leaveGroup(x.dataset.grlv)}
+  else if(x=t.closest('[data-like]')){await toggleLike(x.dataset.like,x.dataset.g==='1')}
+  else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1')}
+  else if(x=t.closest('[data-pdel]')){if(confirm('تحذف المنشور ده؟'))await deletePost(x.dataset.pdel,x.dataset.g==='1')}
+  else if(x=t.closest('[data-pgadm]')){const k=x.dataset.pgadm;D.pgm[k].role='admin';await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
+  else if(x=t.closest('[data-pgunadm]')){const k=x.dataset.pgunadm;D.pgm[k].role='follower';await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
+  else if(x=t.closest('[data-gracc]')){const k=x.dataset.gracc;D.gm[k].st='ok';await putDoc('gm',k,D.gm[k]);snd2('like');groupReqs();renderGroupDetail()}
+  else if(x=t.closest('[data-grdec]')){const k=x.dataset.grdec;await delDoc('gm',k);delete D.gm[k];groupReqs();renderGroupDetail()}
+  else if(x=t.closest('[data-grm]')){const k=x.dataset.grm;await delDoc('gm',k);delete D.gm[k];groupMembers();renderGroupDetail()}
+  else if(x=t.closest('#pgBack')){cur.pg=null;go('pages');renderPages()}
+  else if(x=t.closest('#grBack')){cur.gr=null;go('groups');renderGroups()}
+  else if(x=t.closest('#pgEdit')){pageForm(D.pages[cur.pg])}
+  else if(x=t.closest('#grEdit')){groupForm(D.groups[cur.gr])}
+  else if(x=t.closest('#pgAdmins')){pageAdmins()}
+  else if(x=t.closest('#grMembers')){groupMembers()}
+  else if(x=t.closest('#grReqs')){groupReqs()}
+  else if(x=t.closest('#pgDelete')){await deletePage()}
+  else if(x=t.closest('#grDelete')){await deleteGroup()}
+  else if(x=t.closest('#pfSave')){await savePage(x.dataset.pid||null)}
+  else if(x=t.closest('#gfSave')){await saveGroup(x.dataset.gid||null)}
+  else if(x=t.closest('#pfCancel,#gfCancel,#ovClose')){closeOv()}
+  else if(x=t.closest('#pgxPub')){await publish()}
+  else if(x=t.closest('#pgxImg')){pickFile(f=>{PFILE=f;$('#pgxPrev').textContent=f.name})}
+  else if(x=t.closest('[data-file]')){pickFile(f=>{if(x.dataset.file==='pfAv'||x.dataset.file==='gfAv')FAV=f;else FCV=f;const s=$('#'+x.dataset.file+'Name');if(s)s.textContent=f.name})}
+  else if(x=t.closest('.pgx-card[data-pg]')){cur.pg=x.dataset.pg;go('page');renderPageDetail()}
+  else if(x=t.closest('.pgx-card[data-gr]')){cur.gr=x.dataset.gr;go('group');renderGroupDetail()}
+ },true);
+ document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.matches('[data-grole]')){const k=t.dataset.grole;D.gm[k].role=t.value;await putDoc('gm',k,D.gm[k]);toast('اتغير الدور');groupMembers()}
+ },true);
+}
+function pickFile(cb){const i=document.createElement('input');i.type='file';i.accept='image/*,video/*';i.onchange=()=>{if(i.files&&i.files[0])cb(i.files[0])};i.click()}
+
+/* ---------- تشغيل ---------- */
+function init(){
+ const secP=$('#v-pages'),secG=$('#v-groups');
+ if(secP)secP.innerHTML='<div class="pgx-head"><h2>الصفحات</h2><button class="pgx-btn" id="pgCreate">+ إنشاء صفحة</button></div>'+
+  '<input id="pgSearch" class="pgx-search" placeholder="ابحث عن صفحة...">'+
+  '<div class="pgx-tabs" id="pgxTabsP"><button data-pt="discover" class="on">اكتشف</button><button data-pt="mine">صفحاتي</button></div>'+
+  '<div id="pgList"></div>';
+ if(secG)secG.innerHTML='<div class="pgx-head"><h2>الجروبات</h2><button class="pgx-btn" id="grCreate">+ إنشاء جروب</button></div>'+
+  '<input id="grSearch" class="pgx-search" placeholder="ابحث عن جروب...">'+
+  '<div class="pgx-tabs" id="pgxTabsG"><button data-gt="discover" class="on">اكتشف</button><button data-gt="mine">جروباتي</button></div>'+
+  '<div id="grList"></div>';
+ if(!$('#v-page')){const s=document.createElement('section');s.className='view';s.id='v-page';s.hidden=true;s.innerHTML='<div id="pgDetail"></div>';secP?secP.after(s):document.body.appendChild(s)}
+ if(!$('#v-group')){const s=document.createElement('section');s.className='view';s.id='v-group';s.hidden=true;s.innerHTML='<div id="grDetail"></div>';$('#v-page')?$('#v-page').after(s):document.body.appendChild(s)}
+ bind();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+return{loadAll:loadAll};
 })();
 
 </script>
