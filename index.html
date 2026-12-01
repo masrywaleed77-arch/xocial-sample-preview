@@ -1165,7 +1165,7 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v54</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v55</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3031,7 +3031,8 @@ let PFILE=null;
 /* ---------- أدوات ---------- */
 function murl(id){if(!id)return '';if(UC[id])return UC[id];
  sb.storage.from('media').createSignedUrl(id,3600).then(r=>{if(!r.error&&r.data&&r.data.signedUrl){UC[id]=r.data.signedUrl;rerender()}}).catch(()=>{});return ''}
-function putDoc(col,id,data){return sb.from('docs').upsert({col:col,id:id,ts:data.ts||Date.now(),data:data})}
+function putDoc(col,id,data){return sb.from('docs').upsert({col:col,id:id,uid:me.id,ts:data.ts||Date.now(),data:data})}
+async function rpcCall(name,args){if(DEMO)return{error:null};const r=await sb.rpc(name,args);if(r&&r.error)toast('مش مسموح');return r||{error:null}}
 function delDoc(col,id){return sb.from('docs').delete().eq('col',col).eq('id',id)}
 function pname(uid){if(uid===me.id)return me.name||'أنا';try{if(typeof N!=='undefined'&&N[uid]&&N[uid].name)return N[uid].name}catch(e){}return 'مستخدم'}
 function pcolor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return ['#6a4cff','#e91e63','#2d88ff','#00a884','#ff9800','#8b5cf6'][h%6]}
@@ -3144,7 +3145,8 @@ function renderGroups(){
 }
 
 /* ---------- منشورات ---------- */
-function postCard(pid,p,isGroup){
+function postCard(pid,p,isGroup,canInteract){
+ if(canInteract===undefined)canInteract=true;
  const likes=isGroup?Object.values(D.grx).filter(r=>r.pid===pid):Object.values(S.rx||{}).filter(r=>r.pid===pid);
  const cms=isGroup?Object.entries(D.gcm).filter(([,c])=>c.pid===pid):Object.entries(S.cm||{}).filter(([,c])=>c.pid===pid);
  const liked=!!(isGroup?D.grx:S.rx)[pid+'_'+kk(me.id)];
@@ -3153,14 +3155,14 @@ function postCard(pid,p,isGroup){
  else author=avHtml(pname(p.uid),null,'pgx-pav')+'<div><b>'+esc(pname(p.uid))+'</b><small>'+ago(p.ts)+'</small></div>';
  let media='';
  if(p.m&&p.m.id){const u=murl(p.m.id);if(u)media=p.m.k==='v'?'<video class="pgx-media" src="'+u+'" controls></video>':'<img class="pgx-media" src="'+u+'" alt="">'}
- const canDel=p.uid===me.id||(isGroup&&canModerate(cur.gr))||(!isGroup&&(pgMyRole(cur.pg)==='owner'||pgMyRole(cur.pg)==='admin'));
+ const canDel=p.uid===me.id||(isGroup&&canModerate(cur.gr));
  const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const c=en[1];return '<div class="pgx-cm"><b>'+esc(pname(c.uid))+':</b> '+esc(c.x)+'</div>'}).join('');
  return '<div class="pgx-post">'+author+
   (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
-  '<div class="pgx-actions"><button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">👍 '+likes.length+'</button>'+
+  '<div class="pgx-actions">'+(canInteract?'<button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">👍 '+likes.length+'</button>':'<span>👍 '+likes.length+'</span>')+
   '<span>💬 '+cms.length+'</span>'+(canDel?'<button class="pgx-del" data-pdel="'+pid+'" data-g="'+(isGroup?1:0)+'">حذف</button>':'')+'</div>'+
   '<div class="pgx-cms">'+cmHtml+'</div>'+
-  '<div class="pgx-cmrow"><input id="cmi-'+pid+'" placeholder="اكتب تعليق..."><button data-cms="'+pid+'" data-g="'+(isGroup?1:0)+'">إرسال</button></div></div>'}
+  (canInteract?'<div class="pgx-cmrow"><input id="cmi-'+pid+'" placeholder="اكتب تعليق..."><button data-cms="'+pid+'" data-g="'+(isGroup?1:0)+'">إرسال</button></div>':'')+'</div>'}
 async function toggleLike(pid,isGroup){
  const col=isGroup?'grx':'rx',store=isGroup?D.grx:S.rx,k=pid+'_'+kk(me.id);
  if(store[k]){await delDoc(col,k);delete store[k]}
@@ -3175,10 +3177,17 @@ async function sendComment(pid,isGroup){
  store[id]=d;snd2('send');rerender();
 }
 async function deletePost(pid,isGroup){
- const cms=isGroup?D.gcm:S.cm,rx=isGroup?D.grx:S.rx;
- for(const k of Object.keys(cms))if(cms[k].pid===pid){await delDoc(isGroup?'gcm':'cm',k);delete cms[k]}
- for(const k of Object.keys(rx))if(rx[k].pid===pid){await delDoc(isGroup?'grx':'rx',k);delete rx[k]}
- await delDoc(isGroup?'gp':'posts',pid);delete (isGroup?D.gp:S.posts)[pid];
+ if(isGroup&&!DEMO){const r=await sb.rpc('gp_delete',{p_id:pid});if(r&&r.error){toast('مش مسموح');return}}
+ if(DEMO||!isGroup){
+  const cms=isGroup?D.gcm:S.cm,rx=isGroup?D.grx:S.rx;
+  for(const k of Object.keys(cms))if(cms[k].pid===pid){await delDoc(isGroup?'gcm':'cm',k)}
+  for(const k of Object.keys(rx))if(rx[k].pid===pid){await delDoc(isGroup?'grx':'rx',k)}
+  await delDoc(isGroup?'gp':'posts',pid);
+ }
+ const cms2=isGroup?D.gcm:S.cm,rx2=isGroup?D.grx:S.rx;
+ for(const k of Object.keys(cms2))if(cms2[k].pid===pid)delete cms2[k];
+ for(const k of Object.keys(rx2))if(rx2[k].pid===pid)delete rx2[k];
+ delete (isGroup?D.gp:S.posts)[pid];
  toast('اتحذف المنشور');rerender();
 }
 
@@ -3227,14 +3236,18 @@ function renderGroupDetail(){
  else if(!st&&g.priv==='private')acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">طلب انضمام</button>';
  else if(!st)acts+='<button class="pgx-btn" data-grj="'+cur.gr+'">انضمام</button>';
  acts+='</div>';
+ const member=(st==='ok'||st==='owner'),canSee=member||g.priv!=='private';
  let body='';
- if(st==='ok'||st==='owner'){
+ if(member){
   body='<div class="pgx-composer"><textarea id="pgxTxt" placeholder="اكتب منشور في الجروب..."></textarea>'+
    '<div class="pgx-crow"><button id="pgxImg">📷 صورة</button><span id="pgxPrev"></span><button class="pgx-btn" id="pgxPub">نشر</button></div></div>';
+ }
+ if(canSee){
   const posts=Object.entries(D.gp).filter(([,x])=>x.gr===cur.gr).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
-  body+=posts.length?posts.map(function(en){return postCard(en[0],en[1],true)}).join(''):'<div class="pgx-empty">مفيش منشورات لسه</div>';
+  body+=(member?'':'<div class="pgx-empty">انضم للجروب عشان تشارك بالنشر والتعليق.</div>')+
+   (posts.length?posts.map(function(en){return postCard(en[0],en[1],true,member)}).join(''):'<div class="pgx-empty">مفيش منشورات لسه</div>');
  }else{
-  body='<div class="pgx-empty">'+(g.priv==='private'?'ده جروب خاص. محتواه بيظهر للأعضاء بس بعد قبول طلب الانضمام.':'انضم للجروب عشان تشوف المنشورات وتشارك.')+'</div>';
+  body='<div class="pgx-empty">ده جروب خاص. محتواه بيظهر للأعضاء بس بعد قبول طلب الانضمام.</div>';
  }
  el.innerHTML='<button class="pgx-back" id="grBack">→ رجوع</button>'+head+acts+body;
 }
@@ -3316,16 +3329,28 @@ async function saveGroup(gid){
 }
 async function deletePage(){
  if(!confirm('متأكد إنك عايز تحذف الصفحة؟ كل منشوراتها هتتحذف.'))return;
- for(const k of pgFollowers(cur.pg)){await delDoc('pgm',k);delete D.pgm[k]}
- for(const k of Object.keys(S.posts))if(S.posts[k].pg===cur.pg){await delDoc('posts',k);delete S.posts[k]}
- await delDoc('pg',cur.pg);delete D.pages[cur.pg];cur.pg=null;
+ if(!DEMO){const r=await sb.rpc('pg_delete_page',{p_pg:cur.pg});if(r&&r.error){toast('مش مسموح');return}}
+ else{
+  for(const k of pgFollowers(cur.pg)){await delDoc('pgm',k)}
+  for(const k of Object.keys(S.posts))if(S.posts[k].pg===cur.pg){await delDoc('posts',k)}
+  await delDoc('pg',cur.pg);
+ }
+ for(const k of pgFollowers(cur.pg))delete D.pgm[k];
+ for(const k of Object.keys(S.posts))if(S.posts[k].pg===cur.pg)delete S.posts[k];
+ delete D.pages[cur.pg];cur.pg=null;
  toast('اتحذفت الصفحة');go('pages');renderPages();
 }
 async function deleteGroup(){
  if(!confirm('متأكد إنك عايز تحذف الجروب؟ كل منشوراته هتتحذف.'))return;
- for(const k of Object.keys(D.gm))if(D.gm[k].gr===cur.gr){await delDoc('gm',k);delete D.gm[k]}
- for(const k of Object.keys(D.gp))if(D.gp[k].gr===cur.gr){await deletePost(k,true)}
- await delDoc('gr',cur.gr);delete D.groups[cur.gr];cur.gr=null;
+ if(!DEMO){const r=await sb.rpc('gr_delete_group',{p_gr:cur.gr});if(r&&r.error){toast('مش مسموح');return}}
+ else{
+  for(const k of Object.keys(D.gm))if(D.gm[k].gr===cur.gr){await delDoc('gm',k)}
+  for(const k of Object.keys(D.gp))if(D.gp[k].gr===cur.gr){await delDoc('gp',k)}
+  await delDoc('gr',cur.gr);
+ }
+ for(const k of Object.keys(D.gm))if(D.gm[k].gr===cur.gr)delete D.gm[k];
+ for(const k of Object.keys(D.gp))if(D.gp[k].gr===cur.gr)delete D.gp[k];
+ delete D.groups[cur.gr];cur.gr=null;
  toast('اتحذف الجروب');go('groups');renderGroups();
 }
 function pageAdmins(){
@@ -3386,11 +3411,11 @@ function bind(){
   else if(x=t.closest('[data-like]')){await toggleLike(x.dataset.like,x.dataset.g==='1')}
   else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1')}
   else if(x=t.closest('[data-pdel]')){if(confirm('تحذف المنشور ده؟'))await deletePost(x.dataset.pdel,x.dataset.g==='1')}
-  else if(x=t.closest('[data-pgadm]')){const k=x.dataset.pgadm;D.pgm[k].role='admin';await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
-  else if(x=t.closest('[data-pgunadm]')){const k=x.dataset.pgunadm;D.pgm[k].role='follower';await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
-  else if(x=t.closest('[data-gracc]')){const k=x.dataset.gracc;D.gm[k].st='ok';await putDoc('gm',k,D.gm[k]);snd2('like');groupReqs();renderGroupDetail()}
-  else if(x=t.closest('[data-grdec]')){const k=x.dataset.grdec;await delDoc('gm',k);delete D.gm[k];groupReqs();renderGroupDetail()}
-  else if(x=t.closest('[data-grm]')){const k=x.dataset.grm;await delDoc('gm',k);delete D.gm[k];groupMembers();renderGroupDetail()}
+  else if(x=t.closest('[data-pgadm]')){const k=x.dataset.pgadm;const r=await rpcCall('pg_set_role',{p_pg:cur.pg,p_member:D.pgm[k].uid,p_role:'admin'});if(r.error)return;D.pgm[k].role='admin';if(DEMO)await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
+  else if(x=t.closest('[data-pgunadm]')){const k=x.dataset.pgunadm;const r=await rpcCall('pg_set_role',{p_pg:cur.pg,p_member:D.pgm[k].uid,p_role:'follower'});if(r.error)return;D.pgm[k].role='follower';if(DEMO)await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
+  else if(x=t.closest('[data-gracc]')){const k=x.dataset.gracc;const r=await rpcCall('gr_respond',{p_gr:cur.gr,p_member:D.gm[k].uid,p_accept:true});if(r.error)return;D.gm[k].st='ok';if(DEMO)await putDoc('gm',k,D.gm[k]);snd2('like');groupReqs();renderGroupDetail()}
+  else if(x=t.closest('[data-grdec]')){const k=x.dataset.grdec;const r=await rpcCall('gr_respond',{p_gr:cur.gr,p_member:D.gm[k].uid,p_accept:false});if(r.error)return;if(DEMO)await delDoc('gm',k);delete D.gm[k];groupReqs();renderGroupDetail()}
+  else if(x=t.closest('[data-grm]')){const k=x.dataset.grm;const r=await rpcCall('gr_remove_member',{p_gr:cur.gr,p_member:D.gm[k].uid});if(r.error)return;if(DEMO)await delDoc('gm',k);delete D.gm[k];groupMembers();renderGroupDetail()}
   else if(x=t.closest('#pgBack')){cur.pg=null;go('pages');renderPages()}
   else if(x=t.closest('#grBack')){cur.gr=null;go('groups');renderGroups()}
   else if(x=t.closest('#pgEdit')){pageForm(D.pages[cur.pg])}
@@ -3411,7 +3436,7 @@ function bind(){
  },true);
  document.addEventListener('change',async e=>{
   const t=e.target;
-  if(t.matches('[data-grole]')){const k=t.dataset.grole;D.gm[k].role=t.value;await putDoc('gm',k,D.gm[k]);toast('اتغير الدور');groupMembers()}
+  if(t.matches('[data-grole]')){const k=t.dataset.grole;const r=await rpcCall('gr_set_role',{p_gr:cur.gr,p_member:D.gm[k].uid,p_role:t.value});if(r.error){groupMembers();return}D.gm[k].role=t.value;if(DEMO)await putDoc('gm',k,D.gm[k]);toast('اتغير الدور');groupMembers()}
  },true);
 }
 function pickFile(cb){const i=document.createElement('input');i.type='file';i.accept='image/*,video/*';i.onchange=()=>{if(i.files&&i.files[0])cb(i.files[0])};i.click()}
