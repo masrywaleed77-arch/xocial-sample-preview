@@ -1236,9 +1236,9 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .psub{font-size:12.5px;color:var(--pf-teal);font-weight:700;margin-top:2px}
 #v-profile .pbio2{font-size:12.5px;color:var(--pf-tx2);margin-top:6px;line-height:1.7;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #v-profile .pmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--pf-tx2)}
-#v-profile .pmeta .mi{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-#v-profile .pmeta .mi b{color:var(--pf-tx);font-weight:800}
-#v-profile .pmeta .mi[data-st]{cursor:pointer}
+#v-profile .pmeta .pmi{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#v-profile .pmeta .pmi b{color:var(--pf-tx);font-weight:800}
+#v-profile .pmeta .pmi[data-st]{cursor:pointer}
 #v-profile .pmeta a{color:var(--pf-teal);text-decoration:none}
 
 /* زراير متابعة/رسالة جنب بعض */
@@ -3889,11 +3889,11 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
   var pm=$('#pmeta');
   if(pm){
     var link=isMe?(me.link||''):((N[pu]&&N[pu].link)||'');
-    var h='<span class="mi" data-st="in"><b>'+fc2+'</b> متابِع</span><span class="mi" data-st="out"><b>'+fg2+'</b> أتابعهم</span><span class="mi"><b>'+mine.length+'</b> منشورات</span>';
-    if(link)h+='<span class="mi">🔗 <a href="'+escx(link)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+escx(link.replace(/^https?:\/\//,''))+'</a></span>';
-    if(demo)h+='<span class="mi">📍 الشرقية، مصر</span><span class="mi">🗓 انضم ٢٠٢٦</span>';
+    var h='<span class="pmi" data-st="in"><b>'+fc2+'</b> متابِع</span><span class="pmi" data-st="out"><b>'+fg2+'</b> أتابعهم</span><span class="pmi"><b>'+mine.length+'</b> منشورات</span>';
+    if(link)h+='<span class="pmi">🔗 <a href="'+escx(link)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+escx(link.replace(/^https?:\/\//,''))+'</a></span>';
+    if(demo)h+='<span class="pmi">📍 الشرقية، مصر</span><span class="pmi">🗓 انضم ٢٠٢٦</span>';
     pm.innerHTML=h;
-    pm.querySelectorAll('.mi[data-st]').forEach(function(x){x.onclick=function(){var e=$(x.dataset.st==='in'?'#flIn':'#flOut');if(e)e.click()}});
+    pm.querySelectorAll('.pmi[data-st]').forEach(function(x){x.onclick=function(){var e=$(x.dataset.st==='in'?'#flIn':'#flOut');if(e)e.click()}});
   }
 
   /* --- الشوكيس (نظرة عامة): كروت ميديا زي المرجع --- */
