@@ -2702,7 +2702,7 @@ function xboot(){
     if(!sessionStorage.getItem('xv8')){
       sessionStorage.setItem('xv8','1');
       var t=document.createElement('div');t.className='xver';
-      t.textContent='نسخة المعاينة v8 · اضغط على أي صورة تكبر';
+      t.textContent='نسخة المعاينة v75 · اضغط على أي صورة تكبر';
       document.body.appendChild(t);
       T(function(){t.classList.add('out')},3600);
       T(function(){t.remove()},4300);
@@ -2711,7 +2711,7 @@ function xboot(){
 }
 try{new MutationObserver(function(){try{xbadges()}catch(e){}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){T(xboot,400)});else T(xboot,400);
-window.XPROV='v8';
+window.XPROV='v75';
 /* الضغط على الصورة الشخصية في البروفايل يكبّرها */
 document.addEventListener('click',function(e){
   var p=e.target.closest&&e.target.closest('#pav');
