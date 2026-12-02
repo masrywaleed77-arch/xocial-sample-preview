@@ -227,6 +227,13 @@ nav button{min-width:0}
 #svwB .dtop{margin:0 12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style id="xivw-css">
+#ivw{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+#ivw[hidden]{display:none}
+#ivw img{max-width:100vw;max-height:100vh;user-select:none;-webkit-user-drag:none}
+#ivwX{position:absolute;top:12px;inset-inline-start:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;z-index:2}
+.md img{cursor:zoom-in}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1190,7 +1197,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v66</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v68</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1829,7 +1836,27 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
 })();
 </script>
-<div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="svw" hidden><div class="lgh"><button id="svwX" aria-label="إغلاق">✕</button><b>العناصر المحفوظة</b></div><div id="svwB" style="padding:12px 0"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
+<div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="svw" hidden><div class="lgh"><button id="svwX" aria-label="إغلاق">✕</button><b>العناصر المحفوظة</b></div><div id="svwB" style="padding:12px 0"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><div id="ivw" hidden><button id="ivwX" aria-label="إغلاق">✕</button><img id="ivwIm" alt=""></div>
+<script>
+(function(){
+var W=document.getElementById('ivw'),IM=document.getElementById('ivwIm');
+var s=1,tx=0,ty=0,pts={},pd=0,lm=null,lt=0;
+function ap(){IM.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'}
+function open(u){IM.src=u;s=1;tx=0;ty=0;ap();W.hidden=false;document.body.style.overflow='hidden'}
+function close(){if(W.hidden)return;W.hidden=true;IM.removeAttribute('src');document.body.style.overflow=''}
+document.getElementById('ivwX').addEventListener('click',function(e){e.stopPropagation();close()});
+W.addEventListener('click',function(e){if(e.target===W)close()});
+document.addEventListener('click',function(e){var im=e.target&&e.target.closest?e.target.closest('.md img'):null;if(im){e.preventDefault();open(im.currentSrc||im.src)}});
+W.addEventListener('dblclick',function(e){e.preventDefault();s=s>1?1:2.5;tx=0;ty=0;ap()});
+W.addEventListener('wheel',function(e){e.preventDefault();s=Math.min(5,Math.max(1,s*(e.deltaY<0?1.15:0.87)));if(s===1){tx=0;ty=0}ap()},{passive:false});
+W.addEventListener('pointerdown',function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=Object.keys(pts).map(function(k){return pts[k]});if(a.length===2)pd=Math.sqrt(Math.pow(a[0].x-a[1].x,2)+Math.pow(a[0].y-a[1].y,2));lm={x:e.clientX,y:e.clientY}});
+W.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=Object.keys(pts).map(function(k){return pts[k]});if(a.length===2){var d=Math.sqrt(Math.pow(a[0].x-a[1].x,2)+Math.pow(a[0].y-a[1].y,2));if(pd)s=Math.min(5,Math.max(1,s*d/pd));pd=d;ap()}else if(a.length===1&&s>1&&lm){tx+=e.clientX-lm.x;ty+=e.clientY-lm.y;lm={x:e.clientX,y:e.clientY};ap()}});
+function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];pd=0;var n=Date.now();if(e.type==='pointerup'&&e.target===IM){if(n-lt<300){s=s>1?1:2.5;tx=0;ty=0;ap()}lt=n}if(s===1){tx=0;ty=0;ap()}}
+W.addEventListener('pointerup',up);W.addEventListener('pointercancel',up);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+<script id="xpro-js">
 /* ============================================================
    Xocial UI v2 — عارض الصور + عارض القصص + لمسات الواجهة
    يعتمد على الدوال العامة الموجودة في التطبيق (S, me, MU, nm, grads, ago)
