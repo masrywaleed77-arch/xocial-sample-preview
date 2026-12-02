@@ -143,7 +143,7 @@ nav button.on::after{content:"";position:absolute;bottom:5px;left:50%;width:18px
 .edta{width:100%;min-height:90px;background:var(--card2);border:0;border-radius:14px;padding:10px 12px;color:var(--tx);font:inherit;outline:0}.edb{display:flex;gap:8px;margin-top:8px}
 .ph .ed,.ph .dl{width:34px;height:34px;border-radius:50%;background:var(--card2)}
 .rpb,.rpx{background:none;color:var(--bl);font-size:12px;font-weight:700;padding:0 6px}.rpl{margin-right:26px!important;background:var(--card)!important;border:1px solid var(--line)}.rpn{font-size:12px;color:var(--tx2);padding:2px 6px}
-.pinh{display:flex;justify-content:space-between;align-items:center;gap:10px}.pinh .btn{width:auto;padding:6px 14px}.flb{display:flex;gap:8px;padding:0 14px}.flb .btn{margin:6px 0}
+.pinh{display:flex;justify-content:space-between;align-items:center;gap:10px}.pinh .btn{width:auto;padding:6px 14px}.rpq{border:1px solid var(--card2);border-radius:12px;padding:10px;margin-top:6px;cursor:pointer}.rpq-h{display:flex;align-items:center;gap:6px;margin-bottom:4px}.rpq-h small{color:var(--tx2)}.flb{display:flex;gap:8px;padding:0 14px}.flb .btn{margin:6px 0}
 
 /* ===== الشكل الجديد (داكن على طريقة X) ===== */
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap');
@@ -1276,6 +1276,12 @@ article .pgx-fsrc{padding:0 0 8px}
   <div class="opts" id="privacyRow"><label>خصوصية المنشور <select id="visibility"><option value="public">عام</option><option value="followers">👥 للمتابعين</option><option value="private">أنا فقط</option></select></label><label>ينشر بعد <select id="cap"><option value="0">الآن</option><option value="3600000">ساعة</option><option value="86400000">يوم</option><option value="604800000">أسبوع</option><option value="2592000000">شهر</option><option value="31536000000">سنة</option></select></label><label>يختفي بعد <select id="exp"><option value="0">أبدًا</option><option value="3600000">ساعة</option><option value="86400000">يوم</option><option value="604800000">أسبوع</option></select></label></div>
   <button class="btn" id="publish">نشر</button>
 </div>
+<div class="sheet" id="rpSheet">
+  <b>مشاركة المنشور</b>
+  <button class="btn" id="rpDo" style="margin:10px 0 6px">🔁 إعادة نشر على بروفايلك</button>
+  <button class="btn g" id="rpExt" style="margin:0 0 6px">مشاركة خارجية برابط</button>
+  <button class="btn g" id="rpCancel">إلغاء</button>
+</div>
 
 <script>
 const SUPA_URL='https://zrztpsecsdvcmgkbygeu.supabase.co',SUPA_KEY='sb_publishable_28bD3Cskc7i6OumNHFeIAg_i8TQy6x7';
@@ -1305,7 +1311,18 @@ let AC=null,MUTE=localStorage.getItem('xmute')==='1';
 const NOTES={like:[[880,.07],[1320,.12]],send:[[520,.06],[780,.09]],recv:[[660,.09],[990,.09],[1320,.14]],post:[[392,.08],[523,.08],[784,.16]],share:[[700,.06],[520,.06],[880,.12]]};
 const PUTSND={rx:'like',cm:'send',ms:'send',posts:'post'};
 function snd(k){if(MUTE)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();let t=AC.currentTime;(NOTES[k]||[]).forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('.shr');if(!b)return;const id=b.closest('article').dataset.id,pt=S.posts[id]||{},u=location.origin+location.pathname+'#post='+id;snd('share');if(navigator.share)navigator.share({title:'Xocial',text:(pt.x||'').slice(0,100),url:u}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}});
+let RPS=null;
+function openShare(id){RPS=id;$('#rpSheet').classList.add('show');$('#ov').classList.add('show')}
+window.XRepost=openShare;
+function doRepost(id){const o=S.posts[id];if(!o)return toast('المنشور غير متاح');const orig=o.rp&&S.posts[o.rp]?o.rp:id,oo=S.posts[orig];
+ if(oo.visibility&&oo.visibility!=='public')return toast('مينفعش إعادة نشر منشور مش عام');
+ if(BLK.has(oo.uid))return toast('المنشور غير متاح');
+ if(Object.values(S.posts).some(q=>q.rp===orig&&q.uid===me.id))return toast('أنت شاركت المنشور ده قبل كده');
+ put('posts',rid(),{uid:me.id,ts:Date.now(),x:'',rp:orig,visibility:'public'});snd('share');toast('🔁 اتنشر على بروفايلك')}
+document.addEventListener('click',e=>{const b=e.target.closest('.shr');if(!b)return;const id=b.closest('article').dataset.id;snd('share');openShare(id)});
+$('#rpDo').onclick=()=>{const id=RPS;closeAll();if(id)doRepost(id)};
+$('#rpCancel').onclick=closeAll;
+$('#rpExt').onclick=()=>{const id=RPS;closeAll();if(!id)return;const pt=S.posts[id]||{},u=location.origin+location.pathname+'#post='+id;if(navigator.share)navigator.share({title:'Xocial',text:(pt.x||'').slice(0,100),url:u}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}};
 document.addEventListener('click',e=>{const b=e.target.closest('#sndBtn');if(!b)return;MUTE=!MUTE;localStorage.setItem('xmute',MUTE?'1':'0');b.textContent=MUTE?'صوت مغلق':'صوت'});
 let LM=Date.now();setInterval(()=>{if(typeof me==='undefined'||!me)return;let m=LM;Object.values(S.ms||{}).forEach(x=>{if(x.to===me.id&&x.ts>LM){m=Math.max(m,x.ts);snd('recv')}});LM=m},2500);
 
@@ -1541,12 +1558,13 @@ async function load(c){const x=await sb.from('docs').select('id,data').eq('col',
 function sub(c){load(c);sb.channel('r-'+c).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'col=eq.'+c},()=>{clearTimeout(RF[c]);RF[c]=setTimeout(()=>load(c),300)}).subscribe()}
 async function loadPeople(){const x=await profs(q=>q.neq('id',me.id).limit(200));PEOPLE=x.data||[];PEOPLE.forEach(p=>N[p.id]=p);draw()}
 const media=m=>{if(!m)return '';const u=MU(m.id);if(!u)return '<div class="md" style="padding:24px;text-align:center;color:var(--tx2)">جاري تحميل الوسائط…</div>';return `<div class="md">${m.k==='a'?`<audio controls preload="metadata" src="${esc(u)}"></audio>`:m.k==='v'?`<video controls playsinline preload="metadata" src="${esc(u)}"></video>`:`<img loading="lazy" alt="" src="${esc(u)}">`}</div>`};
-const vis=p=>{const n=Date.now();return !BLK.has(p.uid)&&!(p.exp&&p.exp<n)&&(p.ts<=n||p.uid===me.id)&&(p.uid===me.id||!p.visibility||p.visibility==='public'||(p.visibility==='followers'&&fwState(p.uid)==='ok'))};
+const vis=p=>{const n=Date.now();return !BLK.has(p.uid)&&!(p.rp&&S.posts[p.rp]&&BLK.has(S.posts[p.rp].uid))&&!(p.exp&&p.exp<n)&&(p.ts<=n||p.uid===me.id)&&(p.uid===me.id||!p.visibility||p.visibility==='public'||(p.visibility==='followers'&&fwState(p.uid)==='ok'))};
 const QS=['إيه أحلى أكلة في بيتكم؟','لو معاك أجازة أسبوع، هتسافر فين؟','إيه أحلى ذكرى من أيام المدرسة؟','إيه الحاجة اللي بتفرحك بسرعة؟','لو تتعلم مهارة واحدة بكرة، هتبقى إيه؟','مين الشخص اللي أثّر فيك أكتر؟','إيه أحلى نصيحة سمعتها؟','شاي ولا قهوة؟ وليه؟','إيه الفيلم أو الكتاب اللي غيّر نظرتك؟','إيه أول حاجة هتعملها لو كسبت مليون؟','إيه عادة صغيرة بتحسن يومك؟','لو ترجع بالزمن، هتروح أنهي سنة؟','إيه أغرب هواية عندك؟','إيه اللي بتتمناه للسنة الجاية؟'];
 function post(p,id){
+ const rpq=p.rp?(S.posts[p.rp]?`<div class="rpq" data-npost="${esc(p.rp)}"><div class="rpq-h">${S.posts[p.rp].pg&&window.__pgName&&window.__pgName(S.posts[p.rp].pg)?`<b>${esc(window.__pgName(S.posts[p.rp].pg))}</b><small>صفحة</small>`:`<span class="ulink" data-uid="${esc(S.posts[p.rp].uid)}">${av(S.posts[p.rp].uid,'xs')}</span><b class="ulink" data-uid="${esc(S.posts[p.rp].uid)}">${esc(nm(S.posts[p.rp].uid))}</b>`}<small>${ago(S.posts[p.rp].ts)}</small></div><div class="txt">${esc(S.posts[p.rp].x)}</div>${media(S.posts[p.rp].m)}</div>`:'<div class="rpq" style="color:var(--tx2)">المنشور الأصلي اتحذف</div>'):'';
  const rs=Object.values(S.rx).filter(r=>r.pid===id),ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),cs=ce.map(x=>x[1]),my=S.rx[id+'_'+kk(me.id)],top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]),cmHtml=top.map(([cid,c])=>`<p><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b></span> ${esc(c.x)} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button></p>`+ce.filter(([,r])=>r.rp===cid).map(([,r])=>`<p class="rpl"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b></span> ${esc(r.x)}</p>`).join('')).join(''),rpTo=RP[id]&&S.cm[RP[id]];
- return `<article class="card" data-id="${esc(id)}"><div class="ph"><span class="ulink" data-uid="${esc(p.uid)}">${av(p.uid)}</span><div><b class="ulink" data-uid="${esc(p.uid)}">${esc(nm(p.uid))}</b><small>${p.ts>Date.now()?'<svg class="si s20"><use href="#i-lock"/></svg> كبسولة تُفتح '+new Date(p.ts).toLocaleDateString('ar-EG'):ago(p.ts)+' · '+(p.visibility==='private'?'<svg class="si s20"><use href="#i-lock"/></svg> خاص':p.visibility==='followers'?'<svg class="si s20"><use href="#i-users"/></svg> للمتابعين':'<svg class="si s20"><use href="#i-globe"/></svg> عام')}${p.exp?' · <svg class="si s20"><use href="#i-clock"/></svg> مؤقت':''}${p.edited?' · <svg class="si s20"><use href="#i-pencil"/></svg> معدّل':''}</small></div>${p.uid!==me.id?'<span style="margin-right:auto"><button class="rpt" aria-label="إبلاغ" title="إبلاغ">⚑</button></span>':''}${p.uid===me.id?'<span style="margin-right:auto;display:flex;gap:4px"><button class="ed" aria-label="تعديل"><svg class="si s20"><use href="#i-pencil"/></svg></button><button class="dl" aria-label="حذف"><svg class="si s20"><use href="#i-trash"/></svg></button></span>':''}</div>
-${EDIT===id?`<div class="txt"><textarea class="edta">${esc(p.x)}</textarea><div class="edb"><button class="btn edok">حفظ</button><button class="btn g edno">إلغاء</button></div></div>`:`<div class="txt">${esc(p.x)}</div>`}${media(p.m)}
+ return `<article class="card" data-id="${esc(id)}"><div class="ph"><span class="ulink" data-uid="${esc(p.uid)}">${av(p.uid)}</span><div><b class="ulink" data-uid="${esc(p.uid)}">${esc(nm(p.uid))}</b><small>${p.rp?'🔁 أعاد النشر · ':''}${p.ts>Date.now()?'<svg class="si s20"><use href="#i-lock"/></svg> كبسولة تُفتح '+new Date(p.ts).toLocaleDateString('ar-EG'):ago(p.ts)+' · '+(p.visibility==='private'?'<svg class="si s20"><use href="#i-lock"/></svg> خاص':p.visibility==='followers'?'<svg class="si s20"><use href="#i-users"/></svg> للمتابعين':'<svg class="si s20"><use href="#i-globe"/></svg> عام')}${p.exp?' · <svg class="si s20"><use href="#i-clock"/></svg> مؤقت':''}${p.edited?' · <svg class="si s20"><use href="#i-pencil"/></svg> معدّل':''}</small></div>${p.uid!==me.id?'<span style="margin-right:auto"><button class="rpt" aria-label="إبلاغ" title="إبلاغ">⚑</button></span>':''}${p.uid===me.id?'<span style="margin-right:auto;display:flex;gap:4px">'+(p.rp?'':'<button class="ed" aria-label="تعديل"><svg class="si s20"><use href="#i-pencil"/></svg></button>')+'<button class="dl" aria-label="حذف"><svg class="si s20"><use href="#i-trash"/></svg></button></span>':''}</div>
+${p.rp?rpq:(EDIT===id?`<div class="txt"><textarea class="edta">${esc(p.x)}</textarea><div class="edb"><button class="btn edok">حفظ</button><button class="btn g edno">إلغاء</button></div></div>`:`<div class="txt">${esc(p.x)}</div>`+media(p.m))}
 <div class="rxs" hidden>${E.map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>
 <div class="act"><button class="lk ${my?'on':''}">${my?`<span class="emo">${my.e}</span>`:'<svg class="si s20"><use href="#i-thumb"/></svg>'}<span>${my?'تفاعلت':'تفاعل'}</span>${rs.length?`<b class="n">${rs.length}</b>`:''}</button><button class="cmb"><svg class="si s20"><use href="#i-comment"/></svg><span>تعليق</span>${cs.length?`<b class="n">${cs.length}</b>`:''}</button><button class="shr"><svg class="si s20"><use href="#i-share"/></svg><span>مشاركة</span></button>${p.x.length>80||cs.length>1?'<button class="sm"><svg class="si s20"><use href="#i-spark"/></svg><span>لخّص</span></button>':''}</div>${SUM[id]?`<div class="sumb">✨ ${esc(SUM[id])}</div>`:''}
 <div class="cm" ${OPEN.has(id)?'':'hidden'}>${cmHtml}${rpTo?`<div class="rpn">↩ ردًّا على ${esc(nm(rpTo.uid))} <button class="rpx">× إلغاء</button></div>`:''}<div class="cmr"><input placeholder="${rpTo?'اكتب ردّك...':'اكتب تعليقًا...'}"><button class="cs">إرسال</button></div></div></article>`}
@@ -1648,7 +1666,7 @@ $('#sv').onclick=e=>{if(!e.target.closest('video')){$('#sv').hidden=true;$('#sv'
 function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs')ls('seenN',Date.now());if(t==='friends')loadPeople();draw()}
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 $('#v-reels').innerHTML=[0,1,2].map(i=>`<div class="reel" style="background:${grads[i]}">ريلز قريبًا</div>`).join('');
-const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#ov').classList.remove('show')};
+const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#rpSheet').classList.remove('show');$('#ov').classList.remove('show')};
 function openSheet(m){mode=m;closeAll();$('#privacyRow').hidden=m==='story';$('#sheetT').textContent=m==='story'?'إنشاء قصة (تختفي بعد ٢٤ ساعة)':'إنشاء منشور';$('#sheet').classList.add('show');$('#ov').classList.add('show');setTimeout(()=>$('#newTxt').focus(),250)}
 $('#menuBtn').onclick=()=>{$('#drawer').classList.add('show');$('#ov').classList.add('show')};
 $('#ov').onclick=closeAll;
@@ -3168,7 +3186,7 @@ function postCard(pid,p,isGroup,canInteract){
  return '<div class="pgx-post">'+author+
   (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
   '<div class="pgx-actions">'+(canInteract?'<button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">👍 '+likes.length+'</button>':'<span>👍 '+likes.length+'</span>')+
-  '<span>💬 '+cms.length+'</span>'+(canDel?'<button class="pgx-del" data-pdel="'+pid+'" data-g="'+(isGroup?1:0)+'">حذف</button>':'')+'</div>'+
+  '<span>💬 '+cms.length+'</span>'+(!isGroup&&canInteract?'<button data-rpshare="'+pid+'">🔁 مشاركة</button>':'')+(canDel?'<button class="pgx-del" data-pdel="'+pid+'" data-g="'+(isGroup?1:0)+'">حذف</button>':'')+'</div>'+
   '<div class="pgx-cms">'+cmHtml+'</div>'+
   (canInteract?'<div class="pgx-cmrow"><input id="cmi-'+pid+'" placeholder="اكتب تعليق..."><button data-cms="'+pid+'" data-g="'+(isGroup?1:0)+'">إرسال</button></div>':'')+'</div>'}
 async function toggleLike(pid,isGroup){
@@ -3516,11 +3534,13 @@ const _rr=rerender;rerender=function(){_rr();try{feedAugment()}catch(e){}};
 document.addEventListener('click',async e=>{const t=e.target;let x;
  if(x=t.closest('[data-pgopen]')){if(!D.loaded)await loadAll();cur.pg=x.getAttribute('data-pgopen');go('page');renderPageDetail()}
  else if(x=t.closest('[data-gropen]')){if(!D.loaded)await loadAll();cur.gr=x.getAttribute('data-gropen');go('group');renderGroupDetail()}
+ else if(x=t.closest('[data-rpshare]')){if(window.XRepost)window.XRepost(x.getAttribute('data-rpshare'))}
  else if(x=t.closest('[data-uopen]')){if(typeof openUser==='function')openUser(x.getAttribute('data-uopen'))}
 },true);
 
 /* ---------- تشغيل ---------- */
 function init(){
+ window.__pgName=function(pid){const p=D.pages[pid];return p?p.name:null};
  const secP=$('#v-pages'),secG=$('#v-groups');
  if(secP)secP.innerHTML='<div class="pgx-head"><h2>الصفحات</h2><button class="pgx-btn" id="pgCreate">+ إنشاء صفحة</button></div>'+
   '<input id="pgSearch" class="pgx-search" placeholder="ابحث عن صفحة...">'+
