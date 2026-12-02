@@ -208,7 +208,19 @@ nav button{min-width:0}
 .md audio{width:100%;min-width:200px}
 
 #lg{position:fixed;inset:0;z-index:75;background:var(--bg);overflow:auto;padding:0 0 40px}#lg .lgh{position:sticky;top:0;display:flex;gap:10px;align-items:center;padding:14px;background:var(--card);border-bottom:1px solid var(--line);font-size:18px}#lg .lgh button{font-size:20px;padding:4px 10px}#lgB{padding:14px 18px;line-height:1.9;font-size:15px;max-width:520px;margin:auto}#lgB h3{margin:16px 0 4px;font-size:16px}.lgn{background:var(--card2);padding:10px 12px;border-radius:12px;color:var(--tx2);font-size:14px}.rpov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}.rpbx{background:var(--card);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px;display:flex;flex-direction:column;gap:8px}.rpbx label{padding:6px 0;font-size:15px}.rpbx textarea{min-height:70px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:8px;font:inherit}.rpbt{display:flex;gap:8px}.pmd{color:#ef4444}.rpt{font-size:16px;opacity:.6;padding:4px 8px}#chMsgs{min-height:0}#chLock{margin:8px 12px;padding:10px 12px;border-radius:12px;background:var(--card2);color:var(--tx2);font-size:14px;text-align:center;line-height:1.7}#chMsgs>.mg{flex:none;overflow-wrap:anywhere}.mg audio{max-width:100%}
-.chin{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;flex:none}.chin input{min-width:0!important}#chThread{min-width:0;max-width:100%;overflow-x:hidden}#chMsgs{overflow-x:hidden}.chin{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}.chin input#chInp{width:100%;min-width:0;box-sizing:border-box}.chin button,.chin label{white-space:nowrap}</style>
+.chin{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;flex:none}.chin input{min-width:0!important}#chThread{min-width:0;max-width:100%;overflow-x:hidden}#chMsgs{overflow-x:hidden}.chin{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px}.chin input#chInp{width:100%;min-width:0;box-sizing:border-box}.chin button,.chin label{white-space:nowrap}
+#dsh{position:fixed;inset:0;z-index:75;background:var(--bg);overflow:auto;padding:0 0 40px}
+#dsh .lgh{position:sticky;top:0;display:flex;gap:10px;align-items:center;padding:14px;background:var(--card);border-bottom:1px solid var(--line);font-size:18px}
+#dsh .lgh button{font-size:20px;padding:4px 10px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.dstat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center}
+.dstat b{display:block;font-size:24px;margin-bottom:4px}
+.dstat span{color:var(--tx2);font-size:13px}
+.dtop{margin:0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.dtop b{display:block;margin-bottom:6px}
+.dtop .dtopx{font-size:14px;margin-bottom:6px;word-break:break-word}
+.dtop small{color:var(--tx2)}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1173,7 +1185,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v57</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v60</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1430,6 +1442,27 @@ privacy:['سياسة الخصوصية',`<p class="lgn">⚠️ مسودة بلغ�
 <h3>٦. الأطفال</h3><p>المنصة مش موجّهة لأقل من ١٣ سنة.</p>
 <h3>٧. الأمان</h3><p>بنحاول نحمي بياناتك بإعدادات أمان على قاعدة البيانات، لكن مفيش نظام آمن ١٠٠٪.</p>
 <h3>٨. التواصل</h3><p>[بريد الدعم: يُضاف قبل الإطلاق].</p>`]};
+
+async function openDash(){closeAll();const o=$('#dsh'),b=$('#dshB');o.hidden=false;b.innerHTML='<p class="lgn" style="margin:12px">جاري تحميل الأرقام...</p>';
+const myIds=Object.entries(S.posts).filter(([,p])=>p.uid===me.id&&!p.pg).map(([id])=>id);
+let flw='—',np='—',nrx='—',ncm='—',src='';
+if(typeof DEMO!=='undefined'&&DEMO){flw=Object.values(S.fw).filter(f=>f.b===me.id&&f.st!=='pending').length;np=myIds.length;nrx=Object.values(S.rx).filter(r=>myIds.includes(r.pid)&&r.uid!==me.id).length;ncm=Object.values(S.cm).filter(c=>myIds.includes(c.pid)&&c.uid!==me.id).length;src='أرقام تجريبية من بيانات العرض.'}
+else{try{
+ const p=await sb.from('docs').select('id',{count:'exact',head:true}).eq('col','posts').eq('data->>uid',me.id).is('data->>pg',null);if(!p.error)np=p.count;
+ const f=await sb.from('docs').select('id',{count:'exact',head:true}).eq('col','fw').eq('data->>b',me.id).or('data->>st.is.null,data->>st.neq.pending');if(!f.error)flw=f.count;
+ const idr=await sb.from('docs').select('id').eq('col','posts').eq('data->>uid',me.id).is('data->>pg',null).limit(500);const ids=(idr.data||[]).map(x=>x.id);
+ if(ids.length){
+  const r=await sb.from('docs').select('id',{count:'exact',head:true}).eq('col','rx').in('data->>pid',ids).neq('data->>uid',me.id);if(!r.error)nrx=r.count;
+  const c=await sb.from('docs').select('id',{count:'exact',head:true}).eq('col','cm').in('data->>pid',ids).neq('data->>uid',me.id);if(!c.error)ncm=c.count;
+ }else{nrx=0;ncm=0}
+ src='الأرقام مباشرة من السيرفر.'}catch(e){src='تعذر جلب أرقام السيرفر.'}}
+const sc={};myIds.forEach(id=>{sc[id]=0});
+Object.values(S.rx).forEach(r=>{if(sc[r.pid]!=null&&r.uid!==me.id)sc[r.pid]++});
+Object.values(S.cm).forEach(c=>{if(sc[c.pid]!=null&&c.uid!==me.id)sc[c.pid]++});
+const top=myIds.map(id=>[id,sc[id]]).sort((a,b)=>b[1]-a[1])[0];
+const topH=top&&S.posts[top[0]]&&top[1]>0?'<div class="dtop" data-npost="'+esc(top[0])+'"><b>أكثر منشور تفاعلًا</b><div class="dtopx">'+esc((S.posts[top[0]].x||'').slice(0,80)||'منشور بوسائط')+'</div><small>'+top[1]+' تفاعل وتعليق (من المنشورات المحمّلة)</small></div>':'';
+b.innerHTML='<div class="dgrid"><div class="dstat"><b>'+flw+'</b><span>متابع</span></div><div class="dstat"><b>'+np+'</b><span>منشور</span></div><div class="dstat"><b>'+nrx+'</b><span>تفاعل على منشوراتك</span></div><div class="dstat"><b>'+ncm+'</b><span>تعليق على منشوراتك</span></div></div>'+topH+'<p class="lgn" style="margin:12px">'+src+'</p>'}
+
 function openLegal(k){LGK=k;const b=$('#lgB'),t=$('#lgT');$('#lg').hidden=false;if(k==='blocked'){t.textContent='المحظورين';const l=[...BLK];b.innerHTML=l.length?l.map(u=>'<div class="row"><span>'+av(u)+'</span><div><b>'+esc(nm(u))+'</b></div><button class="btn g" data-ub="'+esc(u)+'">إلغاء الحظر</button></div>').join(''):'<p class="lgn">محدش محظور.</p>';return}const d=LG[k];if(!d)return;t.textContent=d[0];b.innerHTML=d[1]}
 const fwState=u=>{const d=S.fw[fwKey(u)];return !d?'none':(d.st==='pending'?'pending':'ok')};
 const fwStateB=u=>{const d=S.fw[kk(u)+'_'+kk(me.id)];return !d?'none':(d.st==='pending'?'pending':'ok')},isFriend=u=>u===me.id||fwState(u)==='ok'||fwStateB(u)==='ok';
@@ -1554,7 +1587,7 @@ function initCalls(){
  setInterval(()=>{$('#callA').hidden=$('#callV').hidden=$('#chThread').hidden||!cur},500)}
 $('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:1.91,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
 document.addEventListener('click',e=>{const t=e.target;let b;
- if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost,cmid=b.dataset.ncomment;openPostFromNotif(id,cmid)}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
+ if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost,cmid=b.dataset.ncomment;$('#dsh').hidden=true;openPostFromNotif(id,cmid)}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
  else if(t.closest('#stPriv'))setPrivate(!me.private);else if(t.closest('#inviteBtn')||t.closest('#inviteBtn2')||t.closest('#stInvite')){closeAll();shareApp()}});
 function put(c,id,d){const prev=S[c][id];S[c][id]=d;draw();sb.from('docs').upsert({col:c,id,ts:d.ts||Date.now(),data:d}).then(x=>{if(x.error){prev?S[c][id]=prev:delete S[c][id];draw();toast('تعذّر الحفظ: '+x.error.message)}else PUTSND[c]&&snd(PUTSND[c])})}
 function del(c,id){const prev=S[c][id];delete S[c][id];draw();sb.from('docs').delete().eq('col',c).eq('id',id).select().then(x=>{if(x.error||!(x.data&&x.data.length)){if(prev)S[c][id]=prev;draw();toast('تعذّر الحذف')}})}
@@ -1696,13 +1729,13 @@ $('#publish').onclick=async()=>{const v=$('#newTxt').value.trim();if(!v&&!FILE)r
  if(mode==='story'){d.g=Math.random()*4|0;put('st',rid(),d)}else put('posts',rid(),d);
  $('#newTxt').value='';FILE=null;$('#prev').textContent='';$('#cap').value='0';$('#exp').value='0';$('#visibility').value='public';$('#undoAi').hidden=true;b.disabled=false;b.textContent='نشر';closeAll();go('home')};
 $('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');closeAll()};
-['#dash','#dash2','#saved','#logout'].forEach(s=>$(s).onclick=closeAll);
+['#saved','#logout'].forEach(s=>$(s).onclick=closeAll);$('#dash').onclick=openDash;$('#dash2').onclick=openDash;
 $('#msgBtn').onclick=()=>{ls('seenM',Date.now());$('#chat').hidden=false;$('#chList').hidden=false;$('#chThread').hidden=true;$('#chTitle').textContent='الرسائل';loadPeople();draw()};
 $('#chBack').onclick=()=>{if(!$('#chThread').hidden){$('#chThread').hidden=true;$('#chList').hidden=false;$('#chTitle').textContent='الرسائل';chPaint()}else $('#chat').hidden=true};
 $('#chSend').onclick=sendMsg;
 setTimeout(()=>{var s=document.getElementById("splash");if(s){s.classList.add("off");setTimeout(()=>s.remove(),600)}},1400);
 
-document.addEventListener('click',e=>{const t=e.target;let x;if(x=t.closest('[data-lg]')){e.preventDefault();openLegal(x.dataset.lg)}else if(x=t.closest('[data-ub]'))unblockUser(x.dataset.ub);else if(t.closest('#lgX'))$('#lg').hidden=true;else if(t.closest('#omore')){if(VU)profMenu(VU)}else if((x=t.closest('.rpt'))){const a=x.closest('[data-id]');if(a&&S.posts[a.dataset.id])reportDlg('post',a.dataset.id,S.posts[a.dataset.id].uid)}});
+document.addEventListener('click',e=>{const t=e.target;let x;if(x=t.closest('[data-lg]')){e.preventDefault();openLegal(x.dataset.lg)}else if(x=t.closest('[data-ub]'))unblockUser(x.dataset.ub);else if(t.closest('#lgX'))$('#lg').hidden=true;else if(t.closest('#dshX'))$('#dsh').hidden=true;else if(t.closest('#omore')){if(VU)profMenu(VU)}else if((x=t.closest('.rpt'))){const a=x.closest('[data-id]');if(a&&S.posts[a.dataset.id])reportDlg('post',a.dataset.id,S.posts[a.dataset.id].uid)}});
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}try{if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 
 /* ===== الوضع المحلي التجريبي: بيانات وهمية، من غير أي اتصال بـ Supabase ===== */
@@ -1774,7 +1807,7 @@ try{
  C.forEach(sub);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
 })();
 </script>
-<div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
+<div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
 /* ============================================================
    Xocial UI v2 — عارض الصور + عارض القصص + لمسات الواجهة
    يعتمد على الدوال العامة الموجودة في التطبيق (S, me, MU, nm, grads, ago)
