@@ -1190,7 +1190,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v62</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v63</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1725,7 +1725,7 @@ function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 $('#v-reels').innerHTML=[0,1,2].map(i=>`<div class="reel" style="background:${grads[i]}">ريلز قريبًا</div>`).join('');
 const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#rpSheet').classList.remove('show');$('#ov').classList.remove('show')};
-function openSheet(m){mode=m;closeAll();$('#privacyRow').hidden=m==='story';$('#sheetT').textContent=m==='story'?'إنشاء قصة (تختفي بعد ٢٤ ساعة)':'إنشاء منشور';$('#sheet').classList.add('show');$('#ov').classList.add('show');setTimeout(()=>$('#newTxt').focus(),250)}
+function openSheet(m){mode=m;closeAll();$('#privacyRow').hidden=m==='story';if(m!=='story')$('#visibility').value=me.private?'followers':'public';$('#sheetT').textContent=m==='story'?'إنشاء قصة (تختفي بعد ٢٤ ساعة)':'إنشاء منشور';$('#sheet').classList.add('show');$('#ov').classList.add('show');setTimeout(()=>$('#newTxt').focus(),250)}
 $('#menuBtn').onclick=()=>{$('#drawer').classList.add('show');$('#ov').classList.add('show')};
 $('#ov').onclick=closeAll;
 $('#composeBtn').onclick=$('#plusBtn').onclick=()=>openSheet('post');
@@ -1814,7 +1814,8 @@ try{
 }catch(e){}
 (async()=>{
  if(SUPA_URL.startsWith('PASTE')){$('#login').hidden=false;$('#gbtn').hidden=true;$('#lmsg').textContent='لم يتم إعداد Supabase بعد. اتبع ملف README.';return}
- sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){const np=prompt('اكتب كلمة المرور الجديدة (٦ حروف على الأقل):');if(np&&np.length>=6)sb.auth.updateUser({password:np}).then(r=>toast(r.error?authErr(r.error):'تم تغيير كلمة المرور'));else toast('ما اتغيّرتش كلمة المرور')}});
+ function showReset(){if(document.getElementById('rstOv'))return;const o=document.createElement('div');o.className='rpov';o.id='rstOv';o.innerHTML='<div class="rpbx"><b>كلمة مرور جديدة</b><small>اكتب كلمة المرور الجديدة لحسابك (٦ حروف أو أكثر).</small><input type="password" id="rst1" placeholder="كلمة المرور الجديدة" style="border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:10px;font:inherit"><input type="password" id="rst2" placeholder="تأكيد كلمة المرور" style="border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:10px;font:inherit"><div class="rpbt"><button class="btn primary" id="rstGo">حفظ</button><button class="btn g" id="rstNo">إلغاء</button></div></div>';document.body.appendChild(o);o.querySelector('#rstNo').onclick=()=>{o.remove();toast('ما اتغيّرتش كلمة المرور')};o.querySelector('#rstGo').onclick=()=>{const a=o.querySelector('#rst1').value,b=o.querySelector('#rst2').value;if(a.length<6)return toast('٦ حروف على الأقل');if(a!==b)return toast('الكلمتين مش متطابقين');o.querySelector('#rstGo').disabled=true;sb.auth.updateUser({password:a}).then(r=>{o.remove();toast(r.error?authErr(r.error):'تم تغيير كلمة المرور')})}}
+sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')showReset()});
  $('#gbtn').onclick=()=>{try{sessionStorage.setItem('xpost',location.hash)}catch(e){}sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})};
  const{data:{session}}=await sb.auth.getSession();
  if(!session){$('#login').hidden=false;return}
