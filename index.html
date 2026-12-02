@@ -227,13 +227,6 @@ nav button{min-width:0}
 #svwB .dtop{margin:0 12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<style id="xivw-css">
-#ivw{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
-#ivw[hidden]{display:none}
-#ivw img{max-width:100vw;max-height:100vh;user-select:none;-webkit-user-drag:none}
-#ivwX{position:absolute;top:12px;inset-inline-start:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;z-index:2}
-.md img{cursor:zoom-in}
-</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1836,27 +1829,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
 })();
 </script>
-<div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="svw" hidden><div class="lgh"><button id="svwX" aria-label="إغلاق">✕</button><b>العناصر المحفوظة</b></div><div id="svwB" style="padding:12px 0"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><div id="ivw" hidden><button id="ivwX" aria-label="إغلاق">✕</button><img id="ivwIm" alt=""></div>
-<script>
-(function(){
-var W=document.getElementById('ivw'),IM=document.getElementById('ivwIm');
-var s=1,tx=0,ty=0,pts={},pd=0,lm=null,lt=0;
-function ap(){IM.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'}
-function open(u){IM.src=u;s=1;tx=0;ty=0;ap();W.hidden=false;document.body.style.overflow='hidden'}
-function close(){if(W.hidden)return;W.hidden=true;IM.removeAttribute('src');document.body.style.overflow=''}
-document.getElementById('ivwX').addEventListener('click',function(e){e.stopPropagation();close()});
-W.addEventListener('click',function(e){if(e.target===W)close()});
-document.addEventListener('click',function(e){var im=e.target&&e.target.closest?e.target.closest('.md img'):null;if(im){e.preventDefault();open(im.currentSrc||im.src)}});
-W.addEventListener('dblclick',function(e){e.preventDefault();s=s>1?1:2.5;tx=0;ty=0;ap()});
-W.addEventListener('wheel',function(e){e.preventDefault();s=Math.min(5,Math.max(1,s*(e.deltaY<0?1.15:0.87)));if(s===1){tx=0;ty=0}ap()},{passive:false});
-W.addEventListener('pointerdown',function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=Object.keys(pts).map(function(k){return pts[k]});if(a.length===2)pd=Math.sqrt(Math.pow(a[0].x-a[1].x,2)+Math.pow(a[0].y-a[1].y,2));lm={x:e.clientX,y:e.clientY}});
-W.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=Object.keys(pts).map(function(k){return pts[k]});if(a.length===2){var d=Math.sqrt(Math.pow(a[0].x-a[1].x,2)+Math.pow(a[0].y-a[1].y,2));if(pd)s=Math.min(5,Math.max(1,s*d/pd));pd=d;ap()}else if(a.length===1&&s>1&&lm){tx+=e.clientX-lm.x;ty+=e.clientY-lm.y;lm={x:e.clientX,y:e.clientY};ap()}});
-function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];pd=0;var n=Date.now();if(e.type==='pointerup'&&e.target===IM){if(n-lt<300){s=s>1?1:2.5;tx=0;ty=0;ap()}lt=n}if(s===1){tx=0;ty=0;ap()}}
-W.addEventListener('pointerup',up);W.addEventListener('pointercancel',up);
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-})();
-</script>
-<script id="xpro-js">
+<div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="svw" hidden><div class="lgh"><button id="svwX" aria-label="إغلاق">✕</button><b>العناصر المحفوظة</b></div><div id="svwB" style="padding:12px 0"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
 /* ============================================================
    Xocial UI v2 — عارض الصور + عارض القصص + لمسات الواجهة
    يعتمد على الدوال العامة الموجودة في التطبيق (S, me, MU, nm, grads, ago)
@@ -2058,7 +2031,7 @@ function imgsOfAlbum(){
 document.addEventListener('click',function(e){
   var _t=e.target;if(!_t||!_t.closest)return;
   var _xv=document.getElementById('xv');if(_xv&&!_xv.hidden)return;
-  var im=_t.closest('.md img');
+  var im=_t.closest('.md img,img.pgx-media');
   if(!im){var _b=_t.closest('.md');if(_b)im=_b.querySelector('img')}
   if(im){
     var a=im.closest('article');
@@ -3179,6 +3152,7 @@ async function loadAll(){
 async function seed(){
  if(Object.keys(D.pages).length||Object.keys(D.groups).length)return;
  const now=Date.now(),H=36e5;
+ UC['demoimg1']='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyNTYzZWIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjMwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+2LXZiNix2Kkg2KrYrNix2YrYqNmK2Kk8L3RleHQ+PHRleHQgeD0iNDAwIiB5PSIyOTAiIGZpbGw9IiNkYmVhZmUiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7Yp9i22LrYtyDYudmE2YrZh9inINiq2YPYqNixPC90ZXh0Pjwvc3ZnPg==';
  const a='00000000-0000-4000-8000-0000000000a1',b='00000000-0000-4000-8000-0000000000b2';
  const rows=[
   ['pg','pg1',{uid:a,name:'مطبخ سارة',desc:'وصفات بيتي سهلة وسريعة كل يوم 🍲',cat:'مطعم',ts:now-40*H}],
@@ -3202,6 +3176,7 @@ async function seed(){
   ['gm','gr3_'+kk(a),{gr:'gr3',uid:a,role:'member',st:'ok',ts:now-20*H}],
   ['gp','gp1',{uid:a,gr:'gr1',x:'حد عنده ترشيح لكهربائي كويس في الزقازيق؟',ts:now-7*H}],
   ['gp','gp2',{uid:b,gr:'gr1',x:'مبارك التعادل النهارده ⚽',ts:now-4*H}],
+  ['gp','gp3',{uid:me.id,gr:'gr1',x:'بوست تجريبي بصورة، دوس على الصورة تكبر 👇',m:{k:'i',id:'demoimg1'},ts:now-1*H}],
   ['gcm','gc1',{pid:'gp1',uid:me.id,x:'أبعتلك رقم واحد ممتاز',ts:now-6*H}],
   ['grx','gp1_'+kk(me.id),{pid:'gp1',uid:me.id,e:'👍',ts:now-6*H}]
  ];
