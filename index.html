@@ -1190,7 +1190,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v63</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v64</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1826,7 +1826,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.textContent='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال بـ Supabase.'}
  as={upload:async b=>{const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
  $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
- C.forEach(sub);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
+ ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
 })();
 </script>
 <div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="svw" hidden><div class="lgh"><button id="svwX" aria-label="إغلاق">✕</button><b>العناصر المحفوظة</b></div><div id="svwB" style="padding:12px 0"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
