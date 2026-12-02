@@ -1190,7 +1190,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v65</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v66</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2312,7 +2312,7 @@ function decorate(){
     var label=raw.replace(/^[^\p{L}\p{N}]+/u,'').trim()||raw;
     var name='dots';
     Object.keys(ICO).forEach(function(c){if(b.classList.contains(c))name=ICO[c]});
-    b.innerHTML=ic(name)+'<span>'+label+'</span>';
+    b.innerHTML=ic(name);var sp=document.createElement('span');sp.textContent=label;b.appendChild(sp);
   });
   /* اسم القصة تحت الدائرة: تغليفه في span لقصّه لو طويل */
   qq('#stories .st[data-s]').forEach(function(t){
@@ -2329,7 +2329,7 @@ function decorate(){
     if(!raw||b.dataset.xb===raw)return;
     b.dataset.xb=raw;
     var label=raw.replace(/^[^\p{L}\p{N}＋]+/u,'').trim()||raw;
-    if(label!==raw)b.innerHTML='<span>'+label+'</span>';
+    if(label!==raw){b.innerHTML='';var sp2=document.createElement('span');sp2.textContent=label;b.appendChild(sp2)}
   });
 }
 
@@ -2891,7 +2891,7 @@ window.XV=xvOpen; /* للاختبار */
   function openPlace(id){
     var p=null;for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)p=PLACES[i];
     if(!p)return;
-    var d=placePage(),c=catOf(p.k),src=SRC[p.s]||null;if(p.u)src=null;else if(p.su&&src)src={n:src.n,u:p.su};
+    var d=placePage(),c=catOf(p.k),src=SRC[p.s]||null;if(p.u)src=null;else if(p.su&&src&&/^https:\/\//.test(p.su))src={n:src.n,u:p.su};
     var tel=p.ph?(/^19\d{3}$/.test(p.ph)?'tel:'+p.ph:'tel:+2'+p.ph.replace(/^0?/,'0')):null;
     var wn=p.wa||p.ph;var wa=wn&&/^0?1\d{9}$/.test(wn)?'https://wa.me/2'+wn.replace(/^0?/,'0')+'?text='+encodeURIComponent('السلام عليكم، وصلت ليكم من Xocial بخصوص '+p.n):null;
     var ct=cityOf(p.c).t;var nav='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+ct+' الشرقية');
