@@ -1181,92 +1181,139 @@ article .pgx-fsrc{padding:0 0 8px}
 .pgx-memline{font-size:12px;color:var(--tx2);padding:2px 4px 6px}
 .pgx-ulink{cursor:pointer}
 
-/* ===== v69: تصميم البروفايل الجديد (مرجع بصري: دارك teal/purple) — نطاق #v-profile فقط ===== */
+/* ===== v70: تصميم البروفايل مطابق للمرجع عنصر بعنصر — نطاق #v-profile فقط ===== */
 #v-profile{
-  --pf-bg:#081314;--pf-card:#0f201d;--pf-card2:#0b1a18;--pf-line:rgba(94,234,212,.14);
-  --pf-teal:#2dd4bf;--pf-purple:#8b5cf6;--pf-tx:#e8fffa;--pf-tx2:#83aaa2;
-  background:linear-gradient(180deg,#081314 0%,#0b1a18 45%,#081314 100%);
+  --pf-bg:#07181c;--pf-card:rgba(20,42,44,.72);--pf-card2:#0c2226;--pf-line:rgba(94,234,212,.16);
+  --pf-teal:#2dd4bf;--pf-purple:#8b5cf6;--pf-tx:#e8fffa;--pf-tx2:#7fa89f;
+  background:linear-gradient(180deg,#07181c 0%,#0a1e22 45%,#07181c 100%);
   color:var(--pf-tx);
   min-height:100vh;
   padding-bottom:24px;
 }
-/* الغلاف */
+/* الغلاف (صورة) */
 #v-profile .cover{
-  position:relative;overflow:visible;
+  position:relative;overflow:hidden;
   width:100%;box-sizing:border-box;
-  aspect-ratio:16/6.4;min-height:120px;max-height:180px;
-  border-radius:0 0 26px 26px;
+  height:158px;border-radius:0 0 22px 22px;
   background:
     radial-gradient(130% 160% at 8% -25%,rgba(45,212,191,.35),transparent 55%),
     radial-gradient(110% 150% at 95% -10%,rgba(139,92,246,.45),transparent 60%),
     linear-gradient(155deg,#0b3b36 0%,#115e59 42%,#5b21b6 100%);
   background-size:cover;background-position:center;
-  box-shadow:inset 0 -56px 70px -38px rgba(0,0,0,.75),0 10px 34px rgba(0,0,0,.35);
+  box-shadow:inset 0 -60px 70px -40px rgba(0,0,0,.8);
 }
-/* الصورة بالإطار المضيء */
-#v-profile .cover .av.big{
-  position:absolute;left:50%;bottom:-46px;margin-left:-46px;
-  width:92px;height:92px;font-size:34px;
+/* الكارت الزجاجي فوق الغلاف */
+#v-profile .glass{
+  position:relative;margin:-58px 14px 0;padding:52px 14px 14px;
+  background:var(--pf-card);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--pf-line);border-radius:22px;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+  text-align:center;
+}
+#v-profile .avwrap{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:92px;height:92px}
+#v-profile .avwrap .av.big{
+  width:92px;height:92px;font-size:34px;border-radius:50%;
   border:3px solid var(--pf-teal);
-  border-radius:50%;
   box-shadow:
     0 0 0 3px rgba(139,92,246,.45),
     0 0 22px rgba(45,212,191,.55),
     0 0 58px rgba(139,92,246,.35),
     0 12px 28px rgba(0,0,0,.5);
   animation:pfring 3.2s ease-in-out infinite;
-  z-index:2;
 }
 @keyframes pfring{
   0%,100%{box-shadow:0 0 0 3px rgba(139,92,246,.45),0 0 22px rgba(45,212,191,.55),0 0 58px rgba(139,92,246,.35),0 12px 28px rgba(0,0,0,.5)}
   50%{box-shadow:0 0 0 3px rgba(45,212,191,.55),0 0 30px rgba(45,212,191,.75),0 0 74px rgba(139,92,246,.5),0 12px 28px rgba(0,0,0,.5)}
 }
-#v-profile #avBtn{left:calc(50% + 24px)!important;bottom:-50px!important;width:30px!important;height:30px!important;border:3px solid var(--pf-bg)!important;background:var(--pf-teal)!important;color:#052e2b!important}
-#v-profile #avBtn .si{width:16px;height:16px}
+#v-profile .online{
+  position:absolute;bottom:4px;inset-inline-end:4px;width:15px;height:15px;border-radius:50%;
+  background:#34d399;border:3px solid #0a1e22;box-shadow:0 0 10px rgba(52,211,153,.8);
+}
+#v-profile #avBtn{position:absolute;bottom:-4px;inset-inline-start:-6px;width:28px;height:28px;border-radius:50%;border:3px solid #0a1e22;background:var(--pf-teal);color:#052e2b;display:flex;align-items:center;justify-content:center;padding:0}
+#v-profile #avBtn .si{width:15px;height:15px}
+#v-profile .glass h2{font-size:21px;font-weight:800;color:var(--pf-tx);margin:0;letter-spacing:-.2px}
+#v-profile .psub{font-size:12.5px;color:var(--pf-teal);font-weight:700;margin-top:2px}
+#v-profile .pbio2{font-size:12.5px;color:var(--pf-tx2);margin-top:6px;line-height:1.7;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#v-profile .pmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--pf-tx2)}
+#v-profile .pmeta .mi{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#v-profile .pmeta .mi b{color:var(--pf-tx);font-weight:800}
+#v-profile .pmeta .mi[data-st]{cursor:pointer}
+#v-profile .pmeta a{color:var(--pf-teal);text-decoration:none}
 
-/* الاسم والبيانات */
-#v-profile .pf{text-align:center;padding:56px 14px 0}
-#v-profile .pf h2{font-size:21px;font-weight:800;color:var(--pf-tx);letter-spacing:-.2px;margin:0}
-#v-profile #pstat{color:var(--pf-tx2);font-size:12.5px;margin:6px 0 0}
-#v-profile .pstats{background:var(--pf-card);border:1px solid var(--pf-line);border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
-#v-profile .pstats .st-i{color:var(--pf-tx)}
-#v-profile .pstats .st-i b{color:var(--pf-teal)}
-#v-profile .pstats .st-i small{color:var(--pf-tx2)}
-#v-profile .pstats .st-i+.st-i{border-inline-start:1px solid var(--pf-line)}
-#v-profile .pact .btn.primary,#v-profile .pact .primary{background:linear-gradient(135deg,var(--pf-teal),#14b8a6)!important;color:#04201d!important;box-shadow:0 4px 18px rgba(45,212,191,.35)}
-#v-profile .pact .ghost,#v-profile .pact .btn.ghost,#v-profile .pact2 .btn{background:var(--pf-card)!important;border:1px solid var(--pf-line)!important;color:var(--pf-tx)!important;box-shadow:none!important}
-#v-profile .plink{color:var(--pf-tx2)}
-#v-profile #followBtns button{background:var(--pf-card);border:1px solid var(--pf-line);color:var(--pf-tx)}
+/* زراير متابعة/رسالة جنب بعض */
+#v-profile .pbtns{display:flex;justify-content:center;gap:10px;margin-top:12px}
+#v-profile .pbtns #ofl{display:flex;gap:10px;flex:1 1 auto;justify-content:center}
+#v-profile .pbtns #ofl[hidden]{display:none!important}
+#v-profile .btn2{
+  border:0;border-radius:12px;padding:0 22px;min-height:42px;font:inherit;font-weight:800;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+}
+#v-profile .btn2.fol{background:linear-gradient(135deg,var(--pf-teal),#14b8a6);color:#04201d;box-shadow:0 4px 18px rgba(45,212,191,.35);flex:0 1 150px}
+#v-profile .btn2.msg{background:linear-gradient(135deg,var(--pf-purple),#7c3aed);color:#fff;box-shadow:0 4px 18px rgba(139,92,246,.35);flex:0 1 150px}
+#v-profile .btn2.dots{background:var(--pf-card2);border:1px solid var(--pf-line);color:var(--pf-tx);padding:0 12px;font-size:18px;flex:none}
+#v-profile #editMe.btn2{width:100%;max-width:340px;margin:0 auto}
 
-/* التبويبات */
+/* التبويبات: نص بخط سفلي زي المرجع */
 #v-profile .ptabs{
-  display:flex;margin:16px 10px 0;gap:4px;
-  background:var(--pf-card2);border:1px solid var(--pf-line);border-radius:14px;padding:4px;
-  position:sticky;top:6px;z-index:6;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  display:flex;margin:14px 6px 0;padding:0 4px;gap:2px;
+  background:transparent;border-bottom:1px solid var(--pf-line);
+  position:sticky;top:0;z-index:6;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
 }
 #v-profile .ptabs::-webkit-scrollbar{display:none}
 #v-profile .ptabs button{
-  flex:1 1 auto;min-width:fit-content;background:none;border:0;border-radius:10px;
-  padding:9px 12px;color:var(--pf-tx2);font-weight:700;font-size:12.5px;white-space:nowrap;
-  border-bottom:0;
+  flex:1 1 auto;min-width:fit-content;background:none;border:0;
+  padding:11px 10px 9px;color:var(--pf-tx2);font:inherit;font-weight:700;font-size:12.5px;white-space:nowrap;
+  border-bottom:2px solid transparent;cursor:pointer;
 }
-#v-profile .ptabs button.on{
-  background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(139,92,246,.18));
-  color:var(--pf-teal);box-shadow:inset 0 0 0 1px rgba(45,212,191,.35);
-}
+#v-profile .ptabs button.on{color:var(--pf-tx);border-bottom-color:var(--pf-teal)}
 
-/* الأقسام القابلة للطي */
+/* سكشن العرض داخل نظرة عامة */
+#v-profile .sec{margin:14px 10px 0}
+#v-profile .sech{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
+#v-profile .sech b{font-size:12.5px;font-weight:800;color:var(--pf-tx2);letter-spacing:1px}
+#v-profile .snav{display:flex;gap:6px}
+#v-profile .snav button{
+  width:26px;height:26px;border-radius:8px;border:1px solid var(--pf-line);background:var(--pf-card2);
+  color:var(--pf-tx2);font-size:14px;line-height:1;cursor:pointer;
+}
+#v-profile .shwrap{
+  display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);gap:10px;
+  overflow-x:auto;overflow-y:hidden;padding-bottom:6px;scrollbar-width:none;
+}
+#v-profile .shwrap::-webkit-scrollbar{display:none}
+#v-profile .shc{
+  width:172px;background:var(--pf-card2);border:1px solid var(--pf-line);border-radius:16px;overflow:hidden;
+  cursor:pointer;transition:transform .15s;
+}
+#v-profile .shc:active{transform:scale(.98)}
+#v-profile .shth{position:relative;aspect-ratio:16/10;background:#0a1a1d center/cover}
+#v-profile .shth .shmenu{
+  position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;border-radius:8px;border:0;
+  background:rgba(7,24,28,.65);color:var(--pf-tx);font-size:14px;line-height:1;cursor:pointer;
+}
+#v-profile .shau{display:flex;align-items:center;gap:6px;padding:7px 9px 0}
+#v-profile .shau .avxs{width:20px;height:20px;border-radius:50%;background-size:cover;background-position:center;flex:none}
+#v-profile .shau b{font-size:11px;color:var(--pf-tx);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-profile .shau span{margin-inline-start:auto;color:var(--pf-tx2);font-size:13px;line-height:1}
+#v-profile .sht{font-size:12.5px;font-weight:800;color:var(--pf-tx);padding:5px 9px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-profile .shcap{font-size:11px;color:var(--pf-tx2);padding:2px 9px 0;line-height:1.6;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.4em}
+#v-profile .shct{display:flex;align-items:center;gap:10px;padding:7px 9px 8px;font-size:10.5px;color:var(--pf-tx2)}
+#v-profile .shct .sv{margin-inline-start:auto;color:var(--pf-teal)}
+
+/* الأقسام القابلة للطي — صفوف كاملة بشيفرون زي المرجع */
 #v-profile .pcol{
-  margin:12px 10px 0;background:var(--pf-card);border:1px solid var(--pf-line);border-radius:16px;overflow:hidden;
+  margin:10px 10px 0;background:var(--pf-card2);border:1px solid var(--pf-line);border-radius:14px;overflow:hidden;
 }
 #v-profile .pcol>summary{
-  cursor:pointer;list-style:none;padding:13px 16px;font-weight:800;font-size:13px;color:var(--pf-tx);
-  display:flex;align-items:center;justify-content:space-between;user-select:none;
+  cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;font-size:12.5px;color:var(--pf-tx);
+  letter-spacing:.4px;display:flex;align-items:center;justify-content:space-between;user-select:none;
 }
 #v-profile .pcol>summary::-webkit-details-marker{display:none}
 #v-profile .pcol>summary::after{
   content:'';width:8px;height:8px;border-inline-end:2px solid var(--pf-teal);border-bottom:2px solid var(--pf-teal);
-  transform:rotate(45deg);transition:transform .2s;flex:none;margin-inline-start:8px;
+  transform:rotate(45deg);transition:transform .2s;flex:none;
 }
 #v-profile .pcol:not([open])>summary::after{transform:rotate(-45deg)}
 #v-profile .pcol .pabout{padding:2px 16px 14px;color:var(--pf-tx2);font-size:13px;line-height:1.9}
@@ -1274,29 +1321,42 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .pabout .row{border-bottom:1px solid var(--pf-line)}
 #v-profile .pabout .row span:last-child{color:var(--pf-tx)}
 #v-profile .pabio{color:var(--pf-tx2)}
+#v-profile .plinks2{padding:4px 10px 12px}
+#v-profile .plinks2 .lrow{
+  display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;font-size:13px;font-weight:700;color:var(--pf-tx);
+  background:none;border:0;width:100%;text-align:start;cursor:pointer;font:inherit;
+}
+#v-profile .plinks2 .lrow:active{background:rgba(45,212,191,.08)}
+#v-profile .plinks2 .lrow .si{width:18px;height:18px;color:var(--pf-teal);flex:none}
+#v-profile .plinks2 .lrow a{color:var(--pf-teal);text-decoration:none;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-profile .pconns{display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 14px}
+#v-profile .pconns .cn{display:flex;align-items:center;gap:7px;background:var(--pf-card);border:1px solid var(--pf-line);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer}
+[dir=rtl] #v-profile .pconns .cn{padding:5px 6px 5px 12px}
+#v-profile .pconns .cn .avxs{width:24px;height:24px;border-radius:50%;background-size:cover;background-position:center}
+#v-profile .pconns .cn b{font-size:12px;color:var(--pf-tx)}
+#v-profile .pconns .none,#v-profile .plinks2 .none{color:var(--pf-tx2);font-size:12px;padding:8px}
 
 /* كروت المنشورات داخل البروفايل */
-#v-profile .card{background:var(--pf-card);border:1px solid var(--pf-line);color:var(--pf-tx)}
+#v-profile .card{background:var(--pf-card2);border:1px solid var(--pf-line);color:var(--pf-tx)}
 #v-profile .card small{color:var(--pf-tx2)}
 #v-profile .card .txt{color:var(--pf-tx)}
 #v-profile .card .act button{color:var(--pf-tx2)}
-#v-profile .card .cm input{background:var(--pf-card2);border:1px solid var(--pf-line);color:var(--pf-tx)}
+#v-profile .card .cm input{background:#0a1a1d;border:1px solid var(--pf-line);color:var(--pf-tx)}
 #v-profile #mineT{padding:0 16px 8px;color:var(--pf-tx2);font-size:12px;font-weight:700}
-#v-profile #mine{padding:0 10px 12px}
+#v-profile #mine{padding:0 6px 12px}
 
-/* تبويب العرض (Showcase) */
+/* تبويب العرض الكامل */
 #v-profile .showh{padding:16px 16px 8px;font-weight:800;font-size:14px;color:var(--pf-tx);display:flex;align-items:baseline;gap:8px}
 #v-profile .showh small{color:var(--pf-tx2);font-weight:600;font-size:11.5px}
 #v-profile .alb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 10px 14px}
 #v-profile .alb>div{
   aspect-ratio:1;border-radius:14px;background:var(--pf-card2) center/cover;
   border:1px solid var(--pf-line);display:flex;align-items:center;justify-content:center;
-  color:var(--pf-teal);font-size:22px;cursor:pointer;transition:transform .15s,box-shadow .15s;
+  color:var(--pf-teal);font-size:22px;cursor:pointer;transition:box-shadow .15s;
 }
-#v-profile .alb>div:active{transform:scale(.97)}
 #v-profile .alb>div:hover{box-shadow:0 0 0 1px var(--pf-teal),0 6px 18px rgba(45,212,191,.25)}
 
-/* تبويب الإحصاءات */
+/* الإحصاءات */
 #v-profile .insg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 10px 6px}
 #v-profile .insc{
   background:linear-gradient(160deg,var(--pf-card),var(--pf-card2));
@@ -1307,21 +1367,25 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .insc small{color:var(--pf-tx2);font-size:11.5px;font-weight:600}
 #v-profile .insnote{padding:6px 16px 16px;color:var(--pf-tx2);font-size:11.5px;text-align:center}
 
-/* تبويب الأصداء */
+/* الأصداء والمجموعات */
 #v-profile #echos{padding:12px 10px}
-
-/* تبويب المجموعات */
 #v-profile #colls{padding:12px 10px}
 #v-profile .colh{display:flex;align-items:baseline;justify-content:space-between;padding:4px 6px 10px;font-weight:800;font-size:14px;color:var(--pf-tx)}
 #v-profile .colh small{color:var(--pf-tx2);font-weight:600;font-size:11.5px}
 #v-profile .colg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-#v-profile .coli{background:var(--pf-card);border:1px solid var(--pf-line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s}
+#v-profile .coli{background:var(--pf-card2);border:1px solid var(--pf-line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s}
 #v-profile .coli:active{transform:scale(.98)}
-#v-profile .colimg{aspect-ratio:16/9;background:var(--pf-card2) center/cover;display:flex;align-items:center;justify-content:center}
+#v-profile .colimg{aspect-ratio:16/9;background:#0a1a1d center/cover;display:flex;align-items:center;justify-content:center}
 #v-profile .colimg.txt{color:var(--pf-tx2);font-size:11.5px;padding:10px;line-height:1.6;text-align:center}
 #v-profile .colb{padding:8px 10px;font-size:12px;color:var(--pf-tx);font-weight:600;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* الوضع الفاتح: نفضل داكن هنا عمدا زي المرجع */
+/* عناصر قديمة منخفضة الأهمية جوه التصميم الجديد */
+#v-profile .pact2{margin:10px auto 0;width:100%;max-width:340px}
+#v-profile .pact2 .btn{background:var(--pf-card2)!important;border:1px solid var(--pf-line)!important;color:var(--pf-tx)!important;box-shadow:none!important}
+#v-profile .plinks{margin-top:6px}
+#v-profile .plink{color:var(--pf-tx2);background:none;border:0;font:inherit;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:7px 10px}
+#v-profile .plink .si{width:16px;height:16px}
+#v-profile .pstats{display:none!important}
 
 </style>
 </head>
@@ -1332,7 +1396,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v69</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v70</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1357,22 +1421,31 @@ article .pgx-fsrc{padding:0 0 8px}
 <section class="view" id="v-friends" hidden></section>
 <section class="view" id="v-notifs" hidden></section>
 <section class="view" id="v-profile" hidden>
-  <div class="cover"><button class="btn g" id="pback" hidden>→ رجوع</button><div class="av big" id="pav"></div><button id="cvBtn" aria-label="تغيير الغلاف" hidden><svg class="si"><use href="#i-image"/></svg></button><input type="file" id="cvFile" accept="image/jpeg,image/png,image/webp" hidden><button id="avBtn" aria-label="تغيير الصورة"><svg class="si"><use href="#i-camera"/></svg></button><input type="file" id="avFile" accept="image/jpeg,image/png,image/webp" hidden></div>
-  <div class="pf"><h2 id="pname"></h2><p id="pstat" hidden></p>
-    <div class="pstats" id="pstats"></div>
-    <div class="pact">
-      <div id="ofl" hidden><button class="btn primary" id="ofw" data-u="">متابعة</button><button class="btn ghost" id="omsg"><svg class="si s20"><use href="#i-send"/></svg> رسالة</button><button class="btn ghost" id="omore" aria-label="المزيد" style="font-size:20px;padding:0 14px">⋮</button></div>
-      <button class="btn primary" id="editMe" hidden><svg class="si s20"><use href="#i-pencil"/></svg> تعديل الملف</button>
+  <div class="pf2">
+    <div class="cover"><button class="btn g" id="pback" hidden>→ رجوع</button><button id="cvBtn" aria-label="تغيير الغلاف" hidden><svg class="si"><use href="#i-image"/></svg></button><input type="file" id="cvFile" accept="image/jpeg,image/png,image/webp" hidden></div>
+    <div class="glass">
+      <div class="avwrap"><div class="av big" id="pav"></div><span class="online" id="pOnl" hidden></span><button id="avBtn" aria-label="تغيير الصورة"><svg class="si"><use href="#i-camera"/></svg></button><input type="file" id="avFile" accept="image/jpeg,image/png,image/webp" hidden></div>
+      <h2 id="pname"></h2>
+      <div class="psub" id="psub" hidden></div>
+      <div class="pbio2" id="pbio2" hidden></div>
+      <div class="pmeta" id="pmeta"></div>
+      <p id="pstat" hidden></p>
+      <div class="pstats" id="pstats" hidden></div>
+      <div class="pbtns">
+        <div id="ofl" hidden><button class="btn2 fol" id="ofw" data-u="">متابعة</button><button class="btn2 msg" id="omsg"><svg class="si s20"><use href="#i-send"/></svg> رسالة</button><button class="btn2 dots" id="omore" aria-label="المزيد">⋮</button></div>
+        <button class="btn2 fol" id="editMe" hidden><svg class="si s20"><use href="#i-pencil"/></svg> تعديل الملف</button>
+      </div>
+      <div class="pact2"><button class="btn" id="addStory" hidden><svg class="si s20"><use href="#i-plus"/></svg> إضافة إلى القصة</button></div>
+      <div class="plinks"><button class="plink" id="dash" hidden><svg class="si s20"><use href="#i-chart"/></svg> لوحة المعلومات</button></div>
+      <div id="followBtns" hidden><button id="flIn">المتابِعون</button><button id="flOut">أتابعهم</button></div>
     </div>
-    <div class="pact2">
-      <button class="btn" id="addStory" hidden><svg class="si s20"><use href="#i-plus"/></svg> إضافة إلى القصة</button>
-    </div>
-    <div class="plinks"><button class="plink" id="dash" hidden><svg class="si s20"><use href="#i-chart"/></svg> لوحة المعلومات</button></div>
-    <div id="followBtns" hidden><button id="flIn">المتابِعون</button><button id="flOut">أتابعهم</button></div>
   </div>
   <div class="ptabs" id="ptabs"><button data-pt="ov" class="on">نظرة عامة</button><button data-pt="show">العرض</button><button data-pt="ins">إحصاءات</button><button data-pt="echo">أصداء</button><button data-pt="coll">مجموعات</button></div>
   <div id="pane-ov">
-    <details class="pcol" open><summary>عنه</summary><div class="pabout" id="pabout"></div></details>
+    <div class="sec"><div class="sech"><b>العرض</b><span class="snav"><button type="button" data-sh="1" aria-label="التالي">‹</button><button type="button" data-sh="-1" aria-label="السابق">›</button></span></div><div class="shwrap" id="showcase"></div></div>
+    <details class="pcol"><summary>عنه</summary><div class="pabout" id="pabout"></div></details>
+    <details class="pcol"><summary>روابط سريعة</summary><div class="plinks2" id="plinks2"></div></details>
+    <details class="pcol"><summary>المتابعون</summary><div class="pconns" id="pconns"></div></details>
     <details class="pcol" open><summary>المنشورات</summary><div id="mineT" hidden></div><div id="mine"></div></details>
   </div>
   <div id="pane-show" hidden><div class="showh">العرض<small>صور وفيديوهات من منشوراته</small></div><div id="album" class="alb"></div></div>
@@ -3782,38 +3855,140 @@ return{loadAll:loadAll};
 
 </script>
 <script id="profx-js">
-/* ===== v69: منطق تبويبات البروفايل الجديدة (نظرة عامة/العرض/إحصاءات/أصداء/مجموعات) ===== */
+/* ===== v70: منطق البروفايل الجديد (هيدر زجاجي + ميتا + شوكيس + أقسام) ===== */
 (function(){
 function escx(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function cardStat(b,l){return '<div class="insc"><b>'+b+'</b><small>'+l+'</small></div>'}
+function isDemo(){try{return typeof DEMO!=='undefined'&&DEMO}catch(e){return false}}
 window.profxRender=function(pu,isMe,mine,fc,fg){
  try{
   var $=function(s){return document.querySelector(s)};
-  var ins=$('#ins'),ech=$('#echos'),col=$('#colls');
-  if(!ins||!ech||!col)return;
-  var myIds={};mine.forEach(function(m){myIds[m[0]]=1});
-  var rxCount=Object.values(S.rx||{}).filter(function(r){return myIds[r.pid]}).length;
-  var cmCount=Object.values(S.cm||{}).filter(function(c){return myIds[c.pid]}).length;
+  var demo=isDemo();
   var fo=Object.values(S.fw||{});
   var fc2=isMe?fc:fo.filter(function(f){return f.b===pu&&f.st!=='pending'}).length;
   var fg2=isMe?fg:fo.filter(function(f){return f.a===pu&&f.st!=='pending'}).length;
-  var echoList=mine.filter(function(m){return m[1].rp});
-  var svCount=Object.values(S.saves||{}).filter(function(s){return s.uid===pu}).length;
-  ins.innerHTML='<div class="insg">'+cardStat(fc2,'متابِع')+cardStat(fg2,'أتابعهم')+cardStat(mine.length,'منشورات')+cardStat(rxCount,'تفاعل')+cardStat(cmCount,'تعليق')+(isMe?cardStat(svCount,'عنصر محفوظ'):'')+'</div><div class="insnote">الأرقام بتتجمع مباشرة من نشاط الحساب، من غير أي تتبع إضافي.</div>';
-  ech.innerHTML=echoList.length?echoList.map(function(m){return post(m[1],m[0])}).join(''):'<div class="card" style="color:var(--pf-tx2,#888);text-align:center;padding:18px">لا توجد أصداء بعد — المنشورات اللي '+(isMe?'هتعيد نشرها':'هو يعيد نشره')+' هتظهر هنا.</div>';
-  if(!isMe){
-   col.innerHTML='<div class="card" style="color:var(--pf-tx2,#888);text-align:center;padding:18px">المجموعات خاصة بصاحب الحساب.</div>';
-  }else{
-   var sv=Object.entries(S.saves||{}).filter(function(x){return x[1].uid===me.id}).sort(function(a,b){return b[1].ts-a[1].ts});
-   if(!sv.length){col.innerHTML='<div class="card" style="color:var(--pf-tx2,#888);text-align:center;padding:18px">لسه مفيش عناصر محفوظة — احفظ أي منشور وهيظهر هنا.</div>'}
-   else{
-    col.innerHTML='<div class="colh">المحفوظات<small>'+sv.length+' عنصر</small></div><div class="colg">'+sv.map(function(x){
-     var p=S.posts[x[1].pid];
-     if(!p)return '<div class="coli"><div class="colimg txt">منشور غير متاح</div><div class="colb">—</div></div>';
-     var img=(p.m&&p.m.k==='i'&&typeof MU==='function')?MU(p.m.id):'';
-     return '<div class="coli" data-npost="'+escx(x[1].pid)+'">'+(img?'<div class="colimg" style="background-image:url(\''+img+'\')"></div>':'<div class="colimg txt">'+escx((p.x||'').slice(0,60)||'منشور بوسائط')+'</div>')+'<div class="colb">'+escx((p.x||'').slice(0,42)||'منشور بوسائط')+'</div></div>';
-    }).join('')+'</div>';
-   }
+
+  /* --- النقطة الخضراء (أونلاين): بيانات تجريبية فقط --- */
+  var onl=$('#pOnl');if(onl)onl.hidden=!demo;
+
+  /* --- السطر التعريفي الصغير + البايو --- */
+  var sub=$('#psub');
+  if(sub){
+    var subt=isMe?(me.subtitle||''):((N[pu]&&N[pu].subtitle)||'');
+    if(!subt&&demo)subt='عضو اكسوشيال';
+    sub.hidden=!subt;sub.textContent=subt||'';
+  }
+  var bio=$('#pbio2');
+  if(bio){
+    var b=isMe?(me.bio||''):((N[pu]&&N[pu].bio)||'');
+    if(!b&&demo)b='بايو تجريبي للمعاينة بس.';
+    bio.hidden=!b;bio.textContent=b||'';
+  }
+
+  /* --- صف الميتا: متابعين + رابط (+ مكان/انضمام تجريبيين في الديمو بس) --- */
+  var pm=$('#pmeta');
+  if(pm){
+    var link=isMe?(me.link||''):((N[pu]&&N[pu].link)||'');
+    var h='<span class="mi" data-st="in"><b>'+fc2+'</b> متابِع</span><span class="mi" data-st="out"><b>'+fg2+'</b> أتابعهم</span><span class="mi"><b>'+mine.length+'</b> منشورات</span>';
+    if(link)h+='<span class="mi">🔗 <a href="'+escx(link)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+escx(link.replace(/^https?:\/\//,''))+'</a></span>';
+    if(demo)h+='<span class="mi">📍 الشرقية، مصر</span><span class="mi">🗓 انضم ٢٠٢٦</span>';
+    pm.innerHTML=h;
+    pm.querySelectorAll('.mi[data-st]').forEach(function(x){x.onclick=function(){var e=$(x.dataset.st==='in'?'#flIn':'#flOut');if(e)e.click()}});
+  }
+
+  /* --- الشوكيس (نظرة عامة): كروت ميديا زي المرجع --- */
+  var sh=$('#showcase');
+  if(sh){
+    var mediaPosts=mine.filter(function(m){return m[1].m&&!m[1].rp});
+    if(!mediaPosts.length){sh.innerHTML='<div class="card" style="color:var(--pf-tx2);text-align:center;padding:16px;grid-row:span 2">لا توجد وسائط بعد</div>'}
+    else sh.innerHTML=mediaPosts.map(function(m){
+      var p=m[1],id=m[0];
+      var img=(p.m.k==='i'&&typeof MU==='function')?MU(p.m.id):'';
+      var rx=Object.values(S.rx||{}).filter(function(r){return r.pid===id}).length;
+      var cm=Object.values(S.cm||{}).filter(function(c){return c.pid===id}).length;
+      var t=(p.x||'').split('\n')[0].slice(0,38)||'منشور بوسائط';
+      var cap=(p.x||'').slice(t.length).trim().slice(0,70)||(p.m&&p.m.k==='v'?'فيديو':'صورة من المنشور');
+      var avh=(typeof av==='function')?av(p.uid,'xs'):'';
+      var views=demo?(3+id.length*7):null;
+      return '<div class="shc" data-npost="'+escx(id)+'">'+
+        '<div class="shth" style="'+(img?'background-image:url(\''+img+'\')':'')+'"><button class="shmenu" data-npost="'+escx(id)+'">⋮</button></div>'+
+        '<div class="shau">'+avh+'<b>'+escx(nm(p.uid))+'</b><span>⋮</span></div>'+
+        '<div class="sht">'+escx(t)+'</div>'+
+        '<div class="shcap">'+escx(cap)+'</div>'+
+        '<div class="shct">'+(views!==null?'<span>👁 '+views+'</span>':'')+'<span>❤ '+rx+'</span><span>💬 '+cm+'</span><span class="sv">🔖</span></div>'+
+      '</div>';
+    }).join('');
+  }
+
+  /* --- روابط سريعة --- */
+  var pl=$('#plinks2');
+  if(pl){
+    var link2=isMe?(me.link||''):((N[pu]&&N[pu].link)||'');
+    var rows='';
+    if(link2)rows+='<button class="lrow" data-go="'+escx(link2)+'">🔗 <a href="'+escx(link2)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+escx(link2.replace(/^https?:\/\//,''))+'</a></button>';
+    if(isMe)rows+='<button class="lrow" data-act="story"><svg class="si"><use href="#i-plus"/></svg> إضافة إلى القصة</button><button class="lrow" data-act="dash"><svg class="si"><use href="#i-chart"/></svg> لوحة معلومات منشئي المحتوى</button><button class="lrow" data-act="saved"><svg class="si"><use href="#i-share"/></svg> العناصر المحفوظة</button>';
+    if(demo&&!link2)rows+='<div class="none">xocial.com/u/demo (رابط تجريبي)</div>';
+    pl.innerHTML=rows||'<div class="none">لا توجد روابط بعد</div>';
+    pl.querySelectorAll('.lrow[data-act]').forEach(function(x){x.onclick=function(){
+      var a=x.dataset.act;
+      if(a==='dash'){var d=$('#dash');if(d){d.hidden=false;d.click()}else if(typeof openDash==='function')openDash()}
+      else if(a==='story'){var s=$('#addStory');if(s){s.hidden=false;s.click()}}
+      else if(a==='saved'){if(typeof openSaved==='function')openSaved()}
+    }});
+  }
+
+  /* --- المتابعون (connects) --- */
+  var pc=$('#pconns');
+  if(pc){
+    var ins2=fo.filter(function(f){return f.b===pu&&f.st!=='pending'}).slice(0,8);
+    if(!ins2.length)pc.innerHTML='<div class="none">لا يوجد متابعون ظاهرون بعد</div>';
+    else pc.innerHTML=ins2.map(function(f){
+      var u=f.a;
+      var avh=(typeof av==='function')?av(u,'xs'):'';
+      return '<span class="cn" data-u="'+escx(u)+'">'+avh+'<b>'+escx(nm(u))+'</b></span>';
+    }).join('');
+    pc.querySelectorAll('.cn').forEach(function(x){x.onclick=function(){if(typeof openUser==='function')openUser(x.dataset.u)}});
+  }
+
+  /* --- سهمَي تمرير الشوكيس --- */
+  document.querySelectorAll('#v-profile .snav button').forEach(function(b){
+    if(b._w)return;b._w=1;
+    b.onclick=function(e){e.preventDefault();var w=$('#showcase');if(!w)return;var d=b.dataset.sh==='1'?1:-1;w.scrollBy({left:-1*d*200*(document.dir==='rtl'?-1:1),behavior:'smooth'})};
+  });
+
+  /* --- إحصاءات --- */
+  var ins=$('#ins');
+  if(ins){
+    var myIds={};mine.forEach(function(m){myIds[m[0]]=1});
+    var rxCount=Object.values(S.rx||{}).filter(function(r){return myIds[r.pid]}).length;
+    var cmCount=Object.values(S.cm||{}).filter(function(c){return myIds[c.pid]}).length;
+    var svCount=Object.values(S.saves||{}).filter(function(s){return s.uid===pu}).length;
+    ins.innerHTML='<div class="insg">'+cardStat(fc2,'متابِع')+cardStat(fg2,'أتابعهم')+cardStat(mine.length,'منشورات')+cardStat(rxCount,'تفاعل')+cardStat(cmCount,'تعليق')+(isMe?cardStat(svCount,'عنصر محفوظ'):'')+'</div><div class="insnote">الأرقام بتتجمع مباشرة من نشاط الحساب، من غير أي تتبع إضافي.</div>';
+  }
+
+  /* --- أصداء --- */
+  var ech=$('#echos');
+  if(ech){
+    var echoList=mine.filter(function(m){return m[1].rp});
+    ech.innerHTML=echoList.length?echoList.map(function(m){return post(m[1],m[0])}).join(''):'<div class="card" style="color:var(--pf-tx2);text-align:center;padding:18px">لا توجد أصداء بعد — المنشورات اللي '+(isMe?'هتعيد نشرها':'هو يعيد نشره')+' هتظهر هنا.</div>';
+  }
+
+  /* --- مجموعات --- */
+  var col=$('#colls');
+  if(col){
+    if(!isMe){col.innerHTML='<div class="card" style="color:var(--pf-tx2);text-align:center;padding:18px">المجموعات خاصة بصاحب الحساب.</div>'}
+    else{
+      var sv=Object.entries(S.saves||{}).filter(function(x){return x[1].uid===me.id}).sort(function(a,b){return b[1].ts-a[1].ts});
+      if(!sv.length){col.innerHTML='<div class="card" style="color:var(--pf-tx2);text-align:center;padding:18px">لسه مفيش عناصر محفوظة — احفظ أي منشور وهيظهر هنا.</div>'}
+      else{
+        col.innerHTML='<div class="colh">المحفوظات<small>'+sv.length+' عنصر</small></div><div class="colg">'+sv.map(function(x){
+          var p=S.posts[x[1].pid];
+          if(!p)return '<div class="coli"><div class="colimg txt">منشور غير متاح</div><div class="colb">—</div></div>';
+          var img=(p.m&&p.m.k==='i'&&typeof MU==='function')?MU(p.m.id):'';
+          return '<div class="coli" data-npost="'+escx(x[1].pid)+'">'+(img?'<div class="colimg" style="background-image:url(\''+img+'\')"></div>':'<div class="colimg txt">'+escx((p.x||'').slice(0,60)||'منشور بوسائط')+'</div>')+'<div class="colb">'+escx((p.x||'').slice(0,42)||'منشور بوسائط')+'</div></div>';
+        }).join('')+'</div>';
+      }
+    }
   }
  }catch(e){}
 };
