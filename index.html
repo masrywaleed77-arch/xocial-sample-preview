@@ -220,6 +220,11 @@ nav button{min-width:0}
 .dtop b{display:block;margin-bottom:6px}
 .dtop .dtopx{font-size:14px;margin-bottom:6px;word-break:break-word}
 .dtop small{color:var(--tx2)}
+
+#svw{position:fixed;inset:0;z-index:75;background:var(--bg);overflow:auto;padding:0 0 40px}
+#svw .lgh{position:sticky;top:0;display:flex;gap:10px;align-items:center;padding:14px;background:var(--card);border-bottom:1px solid var(--line);font-size:18px}
+#svw .lgh button{font-size:20px;padding:4px 10px}
+#svwB .dtop{margin:0 12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1185,7 +1190,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v60</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v61</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1263,7 +1268,7 @@ article .pgx-fsrc{padding:0 0 8px}
   <button class="mi" data-t="friends"><em><svg class="si s20"><use href="#i-spark"/></svg></em>استكشف</button>
   <button class="mi" id="dash2"><em><svg class="si s20"><use href="#i-chart"/></svg></em>لوحة معلومات منشئي المحتوى</button>
   <button class="mi"><em><svg class="si s20"><use href="#i-spark"/></svg></em>الذكاء الاصطناعي (غير متاح حاليًا)</button>
-  <button class="mi" id="saved" hidden><em><svg class="si s20"><use href="#i-bookmark"/></svg></em>العناصر المحفوظة (قريبًا)</button>
+  <button class="mi" id="saved"><em><svg class="si s20"><use href="#i-bookmark"/></svg></em>العناصر المحفوظة</button>
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-clock"/></svg></em>الذكريات (قريبًا)</button>
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-help"/></svg></em>المساعدة والدعم (قريبًا)</button>
   <button class="mi" id="theme"><em><svg class="si s20"><use href="#i-moon"/></svg></em>الوضع الليلي / النهاري</button>
@@ -1291,6 +1296,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div class="sheet" id="rpSheet">
   <b>مشاركة المنشور</b>
   <button class="btn" id="rpDo" style="margin:10px 0 6px">🔁 إعادة نشر على بروفايلك</button>
+  <button class="btn g" id="rpSave" style="margin:0 0 6px">حفظ في العناصر المحفوظة</button>
   <button class="btn g" id="rpExt" style="margin:0 0 6px">مشاركة خارجية برابط</button>
   <button class="btn g" id="rpCancel">إلغاء</button>
 </div>
@@ -1303,7 +1309,7 @@ let sb=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const grads=['linear-gradient(160deg,#ff9a5a,#ff4d79)','linear-gradient(160deg,#4facfe,#00c6a7)','linear-gradient(160deg,#a18cd1,#fbc2eb)','linear-gradient(160deg,#f6d365,#fda085)'];
-const E=['👍','❤️','😂','😮','😢','😡'],C=['posts','rx','cm','ms','st','fw','qa','sv'],LIM={posts:100,rx:500,cm:500,ms:500,st:50,fw:500,qa:500,sv:500};
+const E=['👍','❤️','😂','😮','😢','😡'],C=['posts','rx','cm','ms','st','fw','qa','sv','saves'],LIM={posts:100,rx:500,cm:500,ms:500,st:50,fw:500,qa:500,sv:500,saves:500};
 const S={};C.forEach(c=>S[c]={});
 let FEED='all',as=null,FILE=null,db=null,user=null,me={id:'local',name:'أنا',color:'#6a4cff',bio:'',link:'',coverLocal:''},N={},PEOPLE=[],cur='',mode='post';
 const OPEN=new Set();
@@ -1330,7 +1336,7 @@ async function openPostFromNotif(id,cmid){if(!S.posts[id]){try{const r=await sb.
  if(cmid&&!S.cm[cmid]){try{const r=await sb.from('docs').select('id,data').eq('col','cm').eq('id',cmid).limit(1);if(r.data&&r.data[0])S.cm[cmid]=r.data[0].data}catch(e){}cmGone=!S.cm[cmid]}
  PIN=id;if(cmid)OPEN.add(id);need([S.posts[id].uid]);go('home');
  if(cmid){if(cmGone)toast('التعليق اتحذف أو غير متاح');else setTimeout(()=>{const el=document.querySelector('#pin [data-cid="'+CSS.escape(cmid)+'"]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('cmhi');setTimeout(()=>el.classList.remove('cmhi'),2500)}},400)}}
-function openShare(id){RPS=id;$('#rpSheet').classList.add('show');$('#ov').classList.add('show')}
+function openShare(id){RPS=id;$('#rpSave').textContent=isSaved(id)?'محفوظ ✓ · إلغاء الحفظ':'حفظ في العناصر المحفوظة';$('#rpSheet').classList.add('show');$('#ov').classList.add('show')}
 window.XRepost=openShare;
 function doRepost(id){const o=S.posts[id];if(!o)return toast('المنشور غير متاح');const orig=o.rp&&S.posts[o.rp]?o.rp:id,oo=S.posts[orig];
  if(oo.visibility&&oo.visibility!=='public')return toast('مينفعش إعادة نشر منشور مش عام');
@@ -1442,6 +1448,15 @@ privacy:['سياسة الخصوصية',`<p class="lgn">⚠️ مسودة بلغ�
 <h3>٦. الأطفال</h3><p>المنصة مش موجّهة لأقل من ١٣ سنة.</p>
 <h3>٧. الأمان</h3><p>بنحاول نحمي بياناتك بإعدادات أمان على قاعدة البيانات، لكن مفيش نظام آمن ١٠٠٪.</p>
 <h3>٨. التواصل</h3><p>[بريد الدعم: يُضاف قبل الإطلاق].</p>`]};
+
+
+const svKey=id=>kk(me.id)+'_'+id,isSaved=id=>!!S.saves[svKey(id)];
+function svToggle(id){if(!id)return;closeAll();const k=svKey(id);if(S.saves[k]){del('saves',k);toast('اتشال من العناصر المحفوظة')}else{put('saves',k,{pid:id,uid:me.id,ts:Date.now()});toast('اتحفظ في العناصر المحفوظة')}}
+async function openSaved(){closeAll();const o=$('#svw'),b=$('#svwB');o.hidden=false;b.innerHTML='<p class="lgn" style="margin:12px">جاري التحميل...</p>';
+const rows=Object.entries(S.saves).filter(([,v])=>v.uid===me.id).sort((a,b)=>b[1].ts-a[1].ts);
+if(!rows.length){b.innerHTML='<p class="lgn" style="margin:12px">مفيش عناصر محفوظة لسه. من زرار "مشاركة" تحت أي منشور اختار "حفظ في العناصر المحفوظة".</p>';return}
+if(!(typeof DEMO!=='undefined'&&DEMO)){for(const[,v]of rows){if(!S.posts[v.pid]){try{const r=await sb.from('docs').select('id,data').eq('col','posts').eq('id',v.pid).limit(1);if(r.data&&r.data[0])S.posts[v.pid]=r.data[0].data}catch(e){}}}}
+b.innerHTML=rows.map(([k,v])=>{const p=S.posts[v.pid];const t=p?esc((p.x||'').slice(0,80)||'منشور بوسائط'):'المنشور اتحذف أو غير متاح';const who=p?esc(nm(p.uid))+' · ':'';return '<div class="dtop" '+(p?'data-npost="'+esc(v.pid)+'"':'')+' style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div style="flex:1;min-width:0"><div class="dtopx">'+t+'</div><small>'+who+'اتحفظ '+ago(v.ts)+'</small></div><button class="btn g" data-unsv="'+esc(k)+'" style="flex:none">إزالة</button></div>'}).join('')}
 
 async function openDash(){closeAll();const o=$('#dsh'),b=$('#dshB');o.hidden=false;b.innerHTML='<p class="lgn" style="margin:12px">جاري تحميل الأرقام...</p>';
 const myIds=Object.entries(S.posts).filter(([,p])=>p.uid===me.id&&!p.pg).map(([id])=>id);
@@ -1587,7 +1602,7 @@ function initCalls(){
  setInterval(()=>{$('#callA').hidden=$('#callV').hidden=$('#chThread').hidden||!cur},500)}
 $('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:1.91,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
 document.addEventListener('click',e=>{const t=e.target;let b;
- if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost,cmid=b.dataset.ncomment;$('#dsh').hidden=true;openPostFromNotif(id,cmid)}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
+ if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost,cmid=b.dataset.ncomment;$('#dsh').hidden=true;$('#svw').hidden=true;openPostFromNotif(id,cmid)}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
  else if(t.closest('#stPriv'))setPrivate(!me.private);else if(t.closest('#inviteBtn')||t.closest('#inviteBtn2')||t.closest('#stInvite')){closeAll();shareApp()}});
 function put(c,id,d){const prev=S[c][id];S[c][id]=d;draw();sb.from('docs').upsert({col:c,id,ts:d.ts||Date.now(),data:d}).then(x=>{if(x.error){prev?S[c][id]=prev:delete S[c][id];draw();toast('تعذّر الحفظ: '+x.error.message)}else PUTSND[c]&&snd(PUTSND[c])})}
 function del(c,id){const prev=S[c][id];delete S[c][id];draw();sb.from('docs').delete().eq('col',c).eq('id',id).select().then(x=>{if(x.error||!(x.data&&x.data.length)){if(prev)S[c][id]=prev;draw();toast('تعذّر الحذف')}})}
@@ -1729,13 +1744,13 @@ $('#publish').onclick=async()=>{const v=$('#newTxt').value.trim();if(!v&&!FILE)r
  if(mode==='story'){d.g=Math.random()*4|0;put('st',rid(),d)}else put('posts',rid(),d);
  $('#newTxt').value='';FILE=null;$('#prev').textContent='';$('#cap').value='0';$('#exp').value='0';$('#visibility').value='public';$('#undoAi').hidden=true;b.disabled=false;b.textContent='نشر';closeAll();go('home')};
 $('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');closeAll()};
-['#saved','#logout'].forEach(s=>$(s).onclick=closeAll);$('#dash').onclick=openDash;$('#dash2').onclick=openDash;
+$('#logout').onclick=closeAll;$('#dash').onclick=openDash;$('#dash2').onclick=openDash;$('#saved').onclick=openSaved;$('#rpSave').onclick=()=>svToggle(RPS);
 $('#msgBtn').onclick=()=>{ls('seenM',Date.now());$('#chat').hidden=false;$('#chList').hidden=false;$('#chThread').hidden=true;$('#chTitle').textContent='الرسائل';loadPeople();draw()};
 $('#chBack').onclick=()=>{if(!$('#chThread').hidden){$('#chThread').hidden=true;$('#chList').hidden=false;$('#chTitle').textContent='الرسائل';chPaint()}else $('#chat').hidden=true};
 $('#chSend').onclick=sendMsg;
 setTimeout(()=>{var s=document.getElementById("splash");if(s){s.classList.add("off");setTimeout(()=>s.remove(),600)}},1400);
 
-document.addEventListener('click',e=>{const t=e.target;let x;if(x=t.closest('[data-lg]')){e.preventDefault();openLegal(x.dataset.lg)}else if(x=t.closest('[data-ub]'))unblockUser(x.dataset.ub);else if(t.closest('#lgX'))$('#lg').hidden=true;else if(t.closest('#dshX'))$('#dsh').hidden=true;else if(t.closest('#omore')){if(VU)profMenu(VU)}else if((x=t.closest('.rpt'))){const a=x.closest('[data-id]');if(a&&S.posts[a.dataset.id])reportDlg('post',a.dataset.id,S.posts[a.dataset.id].uid)}});
+document.addEventListener('click',e=>{const t=e.target;let x;if(x=t.closest('[data-lg]')){e.preventDefault();openLegal(x.dataset.lg)}else if(x=t.closest('[data-ub]'))unblockUser(x.dataset.ub);else if(t.closest('#lgX'))$('#lg').hidden=true;else if(t.closest('#dshX'))$('#dsh').hidden=true;else if(t.closest('#svwX'))$('#svw').hidden=true;else if(t.closest('[data-unsv]')){del('saves',t.closest('[data-unsv]').dataset.unsv);toast('اتشال من العناصر المحفوظة');openSaved()}else if(t.closest('#omore')){if(VU)profMenu(VU)}else if((x=t.closest('.rpt'))){const a=x.closest('[data-id]');if(a&&S.posts[a.dataset.id])reportDlg('post',a.dataset.id,S.posts[a.dataset.id].uid)}});
 if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}try{if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
 
 /* ===== الوضع المحلي التجريبي: بيانات وهمية، من غير أي اتصال بـ Supabase ===== */
@@ -1757,6 +1772,7 @@ function demoClient(){
  add('ms','m5',{from:U.b,to:U.me,x:'أهلًا! شفت البروفايل بتاعك 👋',ts:now-30*60000});
  add('fw',kk(U.b)+'_'+kk(U.me),{a:U.b,b:U.me,ts:now-2*H,st:'pending'});add('fw',kk(U.me)+'_'+kk(U.c),{a:U.me,b:U.c,ts:now-3*H,st:'ok',ats:now-H});
  add('st','s0',{uid:U.me,ts:now-2*H,x:'قصة تجريبية من حسابي ✨',g:2});
+ add('saves',kk(U.me)+'_p2',{pid:'p2',uid:U.me,ts:now-40*60000});
  add('sv','s0_'+kk(U.b),{sid:'s0',uid:U.b,ts:now-90*60000});add('sv','s0_'+kk(U.c),{sid:'s0',uid:U.c,ts:now-80*60000});add('sv','s0_'+kk(U.a),{sid:'s0',uid:U.a,ts:now-70*60000});
  add('rx','s0_'+kk(U.a),{pid:'s0',uid:U.a,e:'❤️',ts:now-65*60000});
  class Q{constructor(t){this.t=t;this.f=[];this.op='select';this.pl=null;this.lim=1e9}
@@ -1807,7 +1823,7 @@ try{
  C.forEach(sub);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
 })();
 </script>
-<div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
+<div id="dsh" hidden><div class="lgh"><button id="dshX" aria-label="إغلاق">✕</button><b>لوحة المعلومات</b></div><div id="dshB"></div></div><div id="svw" hidden><div class="lgh"><button id="svwX" aria-label="إغلاق">✕</button><b>العناصر المحفوظة</b></div><div id="svwB" style="padding:12px 0"></div></div><div id="lg" hidden><div class="lgh"><button id="lgX" aria-label="إغلاق">✕</button><b id="lgT"></b></div><div id="lgB"></div></div><script id="xpro-js">
 /* ============================================================
    Xocial UI v2 — عارض الصور + عارض القصص + لمسات الواجهة
    يعتمد على الدوال العامة الموجودة في التطبيق (S, me, MU, nm, grads, ago)
