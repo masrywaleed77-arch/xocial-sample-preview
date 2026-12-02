@@ -1181,7 +1181,7 @@ article .pgx-fsrc{padding:0 0 8px}
 .pgx-memline{font-size:12px;color:var(--tx2);padding:2px 4px 6px}
 .pgx-ulink{cursor:pointer}
 
-/* ===== v72: نفس تصميم v71 بالظبط (نفس الأحجام والمسافات) بس أهدأ للعين: ألوان مكتّمة، توهج أخف، سطوح أغمق وأقل شفافية، حدود أخف ===== */
+/* ===== v73: نفس v72 (نفس الألوان الهادية والأحجام) — تايبوغرافي مريح: أوزان عادية للنصوص، الغامق للاسم وعناوين الأقسام بس، تباعد أسطر ~1.7، مسافات أوسع بين الصفوف ===== */
 #v-profile{
   --pf-bg:#07181c;--pf-teal:#4db6a6;--pf-purple:#8f7bd8;--pf-tx:#eef4f2;--pf-tx2:#93aca4;
   --pf-glass:linear-gradient(180deg,rgba(14,22,27,.78),rgba(8,13,18,.86));
@@ -1229,20 +1229,20 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile #avBtn{position:absolute;bottom:0;inset-inline-start:-2px;width:28px;height:28px;border-radius:50%;border:3px solid #0a1e22;background:var(--pf-teal);color:#052e2b;display:flex;align-items:center;justify-content:center;padding:0}
 #v-profile #avBtn .si{width:15px;height:15px}
 #v-profile .glass h2{font-size:19px;font-weight:800;color:#fff;margin:0;letter-spacing:.2px}
-#v-profile .psub{font-size:11.5px;color:var(--pf-teal);font-weight:700;margin-top:2px}
-#v-profile .pbio2{font-size:11.5px;color:var(--pf-tx2);margin-top:5px;line-height:1.65;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-#v-profile .pmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 12px;margin-top:7px;font-size:10.5px;color:var(--pf-tx2)}
+#v-profile .psub{font-size:11.5px;color:var(--pf-teal);font-weight:500;margin-top:3px;letter-spacing:.2px}
+#v-profile .pbio2{font-size:11.5px;color:var(--pf-tx2);margin-top:6px;line-height:1.7;font-weight:400;word-spacing:.5px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#v-profile .pmeta{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin-top:9px;font-size:10.5px;font-weight:400;color:var(--pf-tx2)}
 #v-profile .pmeta .pmi{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-#v-profile .pmeta .pmi b{color:var(--pf-tx);font-weight:800}
+#v-profile .pmeta .pmi b{color:var(--pf-tx);font-weight:500}
 #v-profile .pmeta .pmi[data-st]{cursor:pointer}
 #v-profile .pmeta a{color:var(--pf-teal);text-decoration:none}
 
 /* زراير متابعة/رسالة جنب بعض — متابعة تركواز مصمت، رسالة بنفسجي مفرّغ زي المرجع */
-#v-profile .pbtns{display:flex;justify-content:center;gap:9px;margin-top:11px}
+#v-profile .pbtns{display:flex;justify-content:center;gap:10px;margin-top:12px}
 #v-profile .pbtns #ofl{display:flex;gap:9px;flex:1 1 auto;justify-content:center}
 #v-profile .pbtns #ofl[hidden]{display:none!important}
 #v-profile .btn2{
-  border:0;border-radius:11px;padding:0 20px;min-height:38px;font:inherit;font-weight:800;font-size:13px;
+  border:0;border-radius:11px;padding:0 20px;min-height:38px;font:inherit;font-weight:600;font-size:13px;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
 }
 #v-profile .btn2.fol{background:linear-gradient(135deg,var(--pf-teal),#3da494);color:#04201d;box-shadow:0 4px 12px rgba(77,182,166,.18);flex:0 1 140px}
@@ -1260,13 +1260,13 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .ptabs::-webkit-scrollbar{display:none}
 #v-profile .ptabs button{
   flex:1 1 auto;min-width:fit-content;background:none;border:0;
-  padding:10px 9px 8px;color:var(--pf-tx2);font:inherit;font-weight:700;font-size:11.5px;white-space:nowrap;
+  padding:12px 9px 10px;color:var(--pf-tx2);font:inherit;font-weight:500;font-size:11.5px;white-space:nowrap;
   border-bottom:2px solid transparent;cursor:pointer;
 }
-#v-profile .ptabs button.on{color:var(--pf-teal);border-bottom-color:var(--pf-teal)}
+#v-profile .ptabs button.on{color:var(--pf-teal);border-bottom-color:var(--pf-teal);font-weight:600}
 
 /* سكشن العرض: شبكة 3 أعمدة، كروت زجاجية صغيرة طولية، الصف التاني باهت */
-#v-profile .sec{margin:12px 10px 0}
+#v-profile .sec{margin:14px 10px 0}
 #v-profile .sech{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px}
 #v-profile .sech b{font-size:11.5px;font-weight:800;color:var(--pf-tx2);letter-spacing:1px}
 #v-profile .snav{display:flex;gap:5px}
@@ -1275,7 +1275,7 @@ article .pgx-fsrc{padding:0 0 8px}
   color:var(--pf-tx2);font-size:13px;line-height:1;cursor:pointer;
 }
 #v-profile .shwrap{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
 }
 #v-profile .shc{
   background:var(--pf-glass2);
@@ -1293,21 +1293,21 @@ article .pgx-fsrc{padding:0 0 8px}
 }
 #v-profile .shau{display:flex;align-items:center;gap:5px;padding:6px 8px 0}
 #v-profile .shau .avxs{width:16px;height:16px;border-radius:50%;background-size:cover;background-position:center;flex:none}
-#v-profile .shau b{font-size:9.5px;color:var(--pf-tx);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-profile .shau b{font-size:9.5px;color:var(--pf-tx);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #v-profile .shau span{margin-inline-start:auto;color:var(--pf-tx2);font-size:12px;line-height:1}
-#v-profile .sht{font-size:11px;font-weight:800;color:var(--pf-tx);padding:4px 8px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#v-profile .shcap{font-size:9.5px;color:var(--pf-tx2);padding:2px 8px 0;line-height:1.55;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
-#v-profile .shct{display:flex;align-items:center;gap:8px;padding:5px 8px 7px;font-size:9px;color:var(--pf-tx2)}
+#v-profile .sht{font-size:11px;font-weight:600;color:var(--pf-tx);padding:5px 8px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-profile .shcap{font-size:9.5px;color:var(--pf-tx2);padding:3px 8px 0;line-height:1.7;font-weight:400;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
+#v-profile .shct{display:flex;align-items:center;gap:9px;padding:6px 8px 8px;font-size:9px;font-weight:400;color:var(--pf-tx2)}
 #v-profile .shct .sv{margin-inline-start:auto;color:var(--pf-teal)}
 
 /* الأقسام القابلة للطي — صفوف زجاجية مدمجة بشيفرون */
 #v-profile .pcol{
-  margin:8px 10px 0;background:var(--pf-glass2);
+  margin:10px 10px 0;background:var(--pf-glass2);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid var(--pf-brd);border-radius:13px;overflow:hidden;
 }
 #v-profile .pcol>summary{
-  cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;font-size:12px;color:var(--pf-tx);
+  cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;font-size:12px;color:var(--pf-tx);
   letter-spacing:.4px;display:flex;align-items:center;justify-content:space-between;user-select:none;
 }
 #v-profile .pcol>summary::-webkit-details-marker{display:none}
@@ -1316,24 +1316,24 @@ article .pgx-fsrc{padding:0 0 8px}
   transform:rotate(45deg);transition:transform .2s;flex:none;
 }
 #v-profile .pcol:not([open])>summary::after{transform:rotate(-45deg)}
-#v-profile .pcol .pabout{padding:2px 14px 12px;color:var(--pf-tx2);font-size:12.5px;line-height:1.85}
-#v-profile .pabout b{color:var(--pf-tx)}
+#v-profile .pcol .pabout{padding:2px 16px 14px;color:var(--pf-tx2);font-size:12.5px;line-height:1.8;font-weight:400;word-spacing:.5px}
+#v-profile .pabout b{color:var(--pf-tx);font-weight:600}
 #v-profile .pabout .row{border-bottom:1px solid rgba(255,255,255,.05)}
 #v-profile .pabout .row span:last-child{color:var(--pf-tx)}
 #v-profile .pabio{color:var(--pf-tx2)}
 #v-profile .plinks2{padding:4px 8px 10px}
 #v-profile .plinks2 .lrow{
-  display:flex;align-items:center;gap:9px;padding:9px 7px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--pf-tx);
+  display:flex;align-items:center;gap:9px;padding:11px 8px;border-radius:9px;font-size:12.5px;font-weight:500;color:var(--pf-tx);
   background:none;border:0;width:100%;text-align:start;cursor:pointer;font:inherit;
 }
 #v-profile .plinks2 .lrow:active{background:rgba(77,182,166,.08)}
 #v-profile .plinks2 .lrow .si{width:17px;height:17px;color:var(--pf-teal);flex:none}
 #v-profile .plinks2 .lrow a{color:var(--pf-teal);text-decoration:none;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#v-profile .pconns{display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px 12px}
+#v-profile .pconns{display:flex;flex-wrap:wrap;gap:9px;padding:5px 14px 14px}
 #v-profile .pconns .cn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--pf-brd);border-radius:999px;padding:4px 11px 4px 5px;cursor:pointer}
 [dir=rtl] #v-profile .pconns .cn{padding:4px 5px 4px 11px}
 #v-profile .pconns .cn .avxs{width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center}
-#v-profile .pconns .cn b{font-size:11.5px;color:var(--pf-tx)}
+#v-profile .pconns .cn b{font-size:11.5px;font-weight:500;color:var(--pf-tx)}
 #v-profile .pconns .none,#v-profile .plinks2 .none{color:var(--pf-tx2);font-size:11.5px;padding:7px}
 
 /* كروت المنشورات داخل البروفايل */
@@ -1342,12 +1342,12 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .card .txt{color:var(--pf-tx)}
 #v-profile .card .act button{color:var(--pf-tx2)}
 #v-profile .card .cm input{background:rgba(6,15,18,.7);border:1px solid var(--pf-brd);color:var(--pf-tx)}
-#v-profile #mineT{padding:0 16px 8px;color:var(--pf-tx2);font-size:11.5px;font-weight:700}
+#v-profile #mineT{padding:0 16px 9px;color:var(--pf-tx2);font-size:11.5px;font-weight:500}
 #v-profile #mine{padding:0 6px 12px}
 
 /* تبويب العرض الكامل */
 #v-profile .showh{padding:14px 16px 6px;font-weight:800;font-size:13.5px;color:var(--pf-tx);display:flex;align-items:center;gap:8px}
-#v-profile .showh small{color:var(--pf-tx2);font-weight:600;font-size:11px}
+#v-profile .showh small{color:var(--pf-tx2);font-weight:400;font-size:11px}
 #v-profile .alb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 10px 14px}
 #v-profile .alb>div{
   aspect-ratio:1;border-radius:13px;background:var(--pf-glass2) center/cover;
@@ -1357,34 +1357,34 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .alb>div:hover{box-shadow:0 0 0 1px var(--pf-teal),0 6px 16px rgba(77,182,166,.18)}
 
 /* الإحصاءات */
-#v-profile .insg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 10px 6px}
+#v-profile .insg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 10px 8px}
 #v-profile .insc{
   background:var(--pf-glass2);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border:1px solid var(--pf-brd);border-radius:15px;padding:14px 6px;text-align:center;
+  border:1px solid var(--pf-brd);border-radius:15px;padding:16px 8px;text-align:center;
   display:flex;flex-direction:column;gap:3px;
 }
-#v-profile .insc b{font-size:19px;font-weight:800;color:var(--pf-teal);font-variant-numeric:tabular-nums}
-#v-profile .insc small{color:var(--pf-tx2);font-size:11px;font-weight:600}
-#v-profile .insnote{padding:6px 16px 14px;color:var(--pf-tx2);font-size:11px;text-align:center}
+#v-profile .insc b{font-size:19px;font-weight:700;color:var(--pf-teal);font-variant-numeric:tabular-nums}
+#v-profile .insc small{color:var(--pf-tx2);font-size:11px;font-weight:400}
+#v-profile .insnote{padding:8px 16px 16px;color:var(--pf-tx2);font-size:11px;font-weight:400;line-height:1.7;text-align:center}
 
 /* الأصداء والمجموعات */
 #v-profile #echos{padding:12px 10px}
 #v-profile #colls{padding:12px 10px}
 #v-profile .colh{display:flex;align-items:baseline;justify-content:space-between;padding:4px 6px 10px;font-weight:800;font-size:13.5px;color:var(--pf-tx)}
-#v-profile .colh small{color:var(--pf-tx2);font-weight:600;font-size:11px}
+#v-profile .colh small{color:var(--pf-tx2);font-weight:400;font-size:11px}
 #v-profile .colg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 #v-profile .coli{background:var(--pf-glass2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--pf-brd);border-radius:13px;overflow:hidden;cursor:pointer;transition:transform .15s}
 #v-profile .coli:active{transform:scale(.98)}
 #v-profile .colimg{aspect-ratio:16/9;background:#0a1a1d center/cover;display:flex;align-items:center;justify-content:center}
-#v-profile .colimg.txt{color:var(--pf-tx2);font-size:11px;padding:10px;line-height:1.6;text-align:center}
-#v-profile .colb{padding:7px 10px;font-size:11.5px;color:var(--pf-tx);font-weight:600;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-profile .colimg.txt{color:var(--pf-tx2);font-size:11px;padding:12px;line-height:1.7;font-weight:400;text-align:center}
+#v-profile .colb{padding:8px 10px;font-size:11.5px;color:var(--pf-tx);font-weight:500;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* عناصر قديمة منخفضة الأهمية جوه التصميم الجديد */
 #v-profile .pact2{margin:10px auto 0;width:100%;max-width:330px}
 #v-profile .pact2 .btn{background:rgba(255,255,255,.04)!important;border:1px solid var(--pf-brd)!important;color:var(--pf-tx)!important;box-shadow:none!important}
 #v-profile .plinks{margin-top:6px}
-#v-profile .plink{color:var(--pf-tx2);background:none;border:0;font:inherit;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:6px 9px}
+#v-profile .plink{color:var(--pf-tx2);background:none;border:0;font:inherit;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px;padding:8px 9px}
 #v-profile .plink .si{width:16px;height:16px}
 #v-profile .pstats{display:none!important}
 
@@ -1427,7 +1427,7 @@ nav button.on::after{background:linear-gradient(90deg,#4db6a6,#8f7bd8)!important
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v72</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v73</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
