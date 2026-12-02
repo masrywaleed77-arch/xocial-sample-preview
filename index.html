@@ -1321,7 +1321,7 @@ function doRepost(id){const o=S.posts[id];if(!o)return toast('المنشور غ�
  put('posts',rid(),{uid:me.id,ts:Date.now(),x:'',rp:orig,visibility:'public'});snd('share');toast('🔁 اتنشر على بروفايلك')}
 document.addEventListener('click',e=>{const b=e.target.closest('.shr');if(!b)return;const id=b.closest('article').dataset.id;snd('share');openShare(id)});
 $('#rpDo').onclick=()=>{const id=RPS;closeAll();if(id)doRepost(id)};
-$('#rpCancel').onclick=closeAll;
+$('#rpCancel').onclick=()=>closeAll();
 $('#rpExt').onclick=()=>{const id=RPS;closeAll();if(!id)return;const pt=S.posts[id]||{},u=location.origin+location.pathname+'#post='+id;if(navigator.share)navigator.share({title:'Xocial',text:(pt.x||'').slice(0,100),url:u}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(u);toast('تم نسخ الرابط')}};
 document.addEventListener('click',e=>{const b=e.target.closest('#sndBtn');if(!b)return;MUTE=!MUTE;localStorage.setItem('xmute',MUTE?'1':'0');b.textContent=MUTE?'صوت مغلق':'صوت'});
 let LM=Date.now();setInterval(()=>{if(typeof me==='undefined'||!me)return;let m=LM;Object.values(S.ms||{}).forEach(x=>{if(x.to===me.id&&x.ts>LM){m=Math.max(m,x.ts);snd('recv')}});LM=m},2500);
