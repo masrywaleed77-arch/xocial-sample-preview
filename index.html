@@ -1434,6 +1434,14 @@ nav button.on::after{background:linear-gradient(90deg,#4db6a6,#8f7bd8)!important
 nav button small{font-weight:500}
 nav button.on small{font-weight:600}
 
+/* ===== v74: صور المنشورات full-bleed زي فيسبوك — حافة لحافة جوه الكارت، طبيعية لحد 4:5، الكابشن فوق ===== */
+article.card{overflow:hidden}
+article.card>.md{margin:8px -16px 8px;border-radius:0;background:#05070b}
+article.card>.md::after{border-radius:0}
+article.card>.md img,article.card>.md video{width:100%;height:auto;max-height:min(74vh,120vw);object-fit:cover;display:block}
+article.card .ph{margin-bottom:8px}
+article.card .txt{margin-bottom:8px}
+
 </style>
 </head>
 <body>
@@ -1443,7 +1451,7 @@ nav button.on small{font-weight:600}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v73</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v74</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
