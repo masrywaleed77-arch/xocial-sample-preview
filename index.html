@@ -1173,7 +1173,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v56</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v57</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1531,7 +1531,7 @@ function initCalls(){
  setInterval(()=>{$('#callA').hidden=$('#callV').hidden=$('#chThread').hidden||!cur},500)}
 $('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:1.91,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
 document.addEventListener('click',e=>{const t=e.target;let b;
- if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
+ if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost;if(S.posts[id]){PIN=id;need([S.posts[id].uid]);go('home')}else toast('المنشور غير متاح أو اتحذف')}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
  else if(t.closest('#stPriv'))setPrivate(!me.private);else if(t.closest('#inviteBtn')||t.closest('#inviteBtn2')||t.closest('#stInvite')){closeAll();shareApp()}});
 function put(c,id,d){const prev=S[c][id];S[c][id]=d;draw();sb.from('docs').upsert({col:c,id,ts:d.ts||Date.now(),data:d}).then(x=>{if(x.error){prev?S[c][id]=prev:delete S[c][id];draw();toast('تعذّر الحفظ: '+x.error.message)}else PUTSND[c]&&snd(PUTSND[c])})}
 function del(c,id){const prev=S[c][id];delete S[c][id];draw();sb.from('docs').delete().eq('col',c).eq('id',id).select().then(x=>{if(x.error||!(x.data&&x.data.length)){if(prev)S[c][id]=prev;draw();toast('تعذّر الحذف')}})}
@@ -1573,13 +1573,13 @@ function paint(force){
  if(isMe){let ab='';if(me.bio)ab+='<div class="pabio">'+esc(me.bio)+'</div>';if(me.link)ab+='<a class="pabio plink" href="'+esc(me.link)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+esc(me.link)+'</a>';if(ab){const bb=$('#pabout').querySelector('b');if(bb)bb.insertAdjacentHTML('afterend',ab);else $('#pabout').insertAdjacentHTML('afterbegin',ab)}}
  if(!isMe){const b=$('#ofw');b.dataset.u=pu;b.textContent=fbLabel(pu);b.classList.toggle('g',fwState(pu)!=='none')}
  const nts=[];
- Object.values(S.rx).forEach(r=>{const p=S.posts[r.pid];if(p&&p.uid===me.id&&r.uid!==me.id)nts.push({k:'rx',ts:r.ts,u:r.uid,t:`تفاعل ${r.e} مع منشورك`})});
- Object.values(S.cm).forEach(c=>{const p=S.posts[c.pid];if(p&&p.uid===me.id&&c.uid!==me.id)nts.push({k:'cm',ts:c.ts,u:c.uid,t:`علّق: ${c.x.slice(0,40)}`})});
+ Object.values(S.rx).forEach(r=>{const p=S.posts[r.pid];if(p&&p.uid===me.id&&r.uid!==me.id)nts.push({k:'rx',ts:r.ts,u:r.uid,pid:r.pid,t:`تفاعل ${r.e} مع منشورك`})});
+ Object.values(S.cm).forEach(c=>{const p=S.posts[c.pid];if(p&&p.uid===me.id&&c.uid!==me.id)nts.push({k:'cm',ts:c.ts,u:c.uid,pid:c.pid,t:`علّق: ${c.x.slice(0,40)}`})});
   reqs().forEach(([id,f])=>nts.push({k:'fr',id,ts:f.ts,u:f.a,t:'عايز يتابعك'}));
  Object.values(S.fw).forEach(f=>{if(f.a===me.id&&f.st==='ok'&&f.ats)nts.push({k:'fa',ts:f.ats,u:f.b,t:'قبل طلب متابعتك ✅'})});
  nts.sort((a,b)=>b.ts-a.ts);
  const nv=nts.filter(n=>NF==='all'||n.k===NF||(NF==='fr'&&n.k==='fa')),nc=k=>k==='all'?nts.length:nts.filter(n=>k==='fr'?(n.k==='fr'||n.k==='fa'):n.k===k).length;
-  $('#v-notifs').innerHTML='<div class="card"><b>الإشعارات</b></div><div class="ntabs">'+[['all','الكل'],['rx','الإعجابات'],['cm','التعليقات'],['fr','الطلبات']].map(([k,l])=>`<button data-nf="${k}" class="${NF===k?'on':''}">${l}${nc(k)?` (${nc(k)})`:''}</button>`).join('')+'</div>'+(nv.map(n=>`<div class="row"><span class="ulink" data-uid="${esc(n.u)}">${av(n.u)}</span><div><b>${esc(nm(n.u))}</b> ${esc(n.t)}<small>${ago(n.ts)}</small></div>${n.k==='fr'?`<span class="rqb"><button class="btn rqa" data-id="${esc(n.id)}">قبول</button><button class="btn g rqd" data-id="${esc(n.id)}">رفض</button></span>`:''}</div>`).join('')||'<div class="card" style="color:var(--tx2)">لا توجد إشعارات'+(NF==='all'?'':' في هذا القسم')+'</div>');
+  $('#v-notifs').innerHTML='<div class="card"><b>الإشعارات</b></div><div class="ntabs">'+[['all','الكل'],['rx','الإعجابات'],['cm','التعليقات'],['fr','الطلبات']].map(([k,l])=>`<button data-nf="${k}" class="${NF===k?'on':''}">${l}${nc(k)?` (${nc(k)})`:''}</button>`).join('')+'</div>'+(nv.map(n=>`<div class="row"${n.pid?` data-npost="${esc(n.pid)}" style="cursor:pointer"`:''}><span class="ulink" data-uid="${esc(n.u)}">${av(n.u)}</span><div><b>${esc(nm(n.u))}</b> ${esc(n.t)}<small>${ago(n.ts)}</small></div>${n.k==='fr'?`<span class="rqb"><button class="btn rqa" data-id="${esc(n.id)}">قبول</button><button class="btn g rqd" data-id="${esc(n.id)}">رفض</button></span>`:''}</div>`).join('')||'<div class="card" style="color:var(--tx2)">لا توجد إشعارات'+(NF==='all'?'':' في هذا القسم')+'</div>');
  bd($('#bellBtn i'),nts.filter(n=>n.ts>ls('seenN')).length);
  bd($('#msgBtn i'),Object.values(S.ms).filter(m=>m.to===me.id&&m.ts>ls('seenM')).length);
  $('#v-friends').innerHTML='<div class="card inv"><b><svg class="si s20"><use href="#i-mega"/></svg> اقترح Xocial لأصحابك</b><p>ادعُ أصدقاءك عشان يلاقوك ويتابعوك.</p><button class="btn" id="inviteBtn2">دعوة صديق</button></div><div class="card"><b>أشخاص قد تعرفهم</b></div>'+(PEOPLE.slice().sort((a,b)=>(fwState(a.id)==='none'?0:1)-(fwState(b.id)==='none'?0:1)).map(p=>rowFollow(p.id)).join('')||'<div class="card" style="color:var(--tx2)">لا يوجد مستخدمون آخرون بعد. شارك الرابط مع أصحابك ليظهروا هنا.</div>');
