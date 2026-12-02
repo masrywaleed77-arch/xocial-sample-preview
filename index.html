@@ -1190,7 +1190,7 @@ article .pgx-fsrc{padding:0 0 8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v64</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v65</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1740,7 +1740,7 @@ $('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  if(f.type&&f.type.indexOf('video')===0){FILE=f;$('#prev').textContent=f.name;return}
  if(window.XEditor){XEditor.open([f],{title:'تعديل صورة المنشور',onDone:function(list){FILE=list[0];var p=$('#prev');p.textContent='صورة معدّلة';p.style.color='var(--bl)';var o=$('#prevImg');if(o){try{URL.revokeObjectURL(o.src)}catch(e){}o.remove()}var im=document.createElement('img');im.id='prevImg';im.alt='معاينة الصورة';im.src=URL.createObjectURL(FILE);im.style.cssText='display:block;max-width:100%;max-height:220px;border-radius:12px;margin:8px 0;object-fit:cover';p.parentNode.insertBefore(im,p.nextSibling)}});return}
  FILE=f;$('#prev').textContent=f.name};
-const shrink=f=>new Promise(res=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.82)};im.onerror=()=>res(f);im.src=u});
+const shrink=f=>new Promise(res=>{if(f.type==='image/gif')return res(f);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.82)};im.onerror=()=>res(f);im.src=u});
 $('#publish').onclick=async()=>{const v=$('#newTxt').value.trim();if(!v&&!FILE)return;
  const b=$('#publish');b.disabled=true;let m=null;
  if(FILE){try{b.textContent='جاري الرفع...';const vid=FILE.type.startsWith('video'),blob=vid?FILE:await shrink(FILE),r=await as.upload(blob);m={id:r.id,k:vid?'v':'i'}}catch(e){toast('فشل رفع الملف: '+((e&&(e.code||e.message))||''));b.disabled=false;b.textContent='نشر';return}}
