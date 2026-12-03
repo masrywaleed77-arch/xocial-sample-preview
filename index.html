@@ -245,7 +245,7 @@ nav button{min-width:0}
   --ring:0 0 0 3px rgba(37,99,235,.20);
   --f:"IBM Plex Sans Arabic",Tajawal,system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
 }
-:root[data-theme="light"]{--bg:#f3f5fa;--card:#fff;--card2:#eef1f8;--tx:#0b1220;--tx2:#5b6577;--line:#e2e7f1}
+:root[data-theme="light"]{--bg:#f3f5fa;--card:#fff;--card2:#eef1f8;--tx:#0b1220;--tx2:#5b6577;--line:#e2e7f1;--vi:#7c3aed;--sh:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.10);--sh2:0 18px 50px rgba(15,23,42,.16);--ring:0 0 0 3px rgba(37,99,235,.22);color-scheme:light}
 :root[data-theme="dark"]{--bg:#070910;--card:#0f131b;--card2:#171c26;--tx:#e9eef8;--tx2:#94a0b6;--line:#1e2430;--sh:0 1px 2px rgba(0,0,0,.6),0 10px 28px rgba(0,0,0,.36);--sh2:0 18px 50px rgba(0,0,0,.6);--ring:0 0 0 3px rgba(79,124,255,.28)}
 
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -486,6 +486,7 @@ nav button:active{transform:scale(.94)}
   animation:toastIn .24s cubic-bezier(.2,.8,.2,1);
 }
 :root[data-theme="dark"] #toast{background:#1b2230}
+:root[data-theme="light"] #toast{background:#fff;color:#0f172a;border:1px solid var(--line)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* ---------- الحركة والحالات ---------- */
@@ -710,6 +711,13 @@ header .xprev{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.0
 #xv .xvi{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.08)}
 #xv .xvi input{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 14px;color:#fff;font:inherit;font-size:14px}
 #xv .xvs{background:linear-gradient(135deg,#4db6a6,#8f7bd8);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}
+
+/* v85.15 — شريط تفعيل الإشعارات */
+.pushbar{margin:10px 12px;padding:12px 14px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(77,182,166,.06);display:flex;align-items:center;gap:10px}
+.pushbar .pb-t{flex:1;display:flex;flex-direction:column;gap:3px}
+.pushbar .pb-t b{font-size:14px}
+.pushbar .pb-t small{color:var(--tx2);font-size:12px;line-height:1.7}
+.pushbar .btn{flex-shrink:0}
 
 /* ===== عائلة أيقونات واحدة: شبكة 24، سماكة 1.75، نهايات دائرية، outline فقط ===== */
 .si{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;pointer-events:none;margin:0}
@@ -1466,6 +1474,21 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile #mine{padding-inline:0}
 #v-profile article.card{margin:12px 0;border-radius:0;border:0;border-bottom:1px solid var(--pf-brd);background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 
+/* v85.16: وضع نهاري — المتغيرات متسكوبة على #v-profile فلازم التجاوز بنفس السكوب */
+html[data-theme="light"] #v-profile{
+  --pf-bg:#eef4f3;--pf-teal:#0d9488;--pf-purple:#7c6cd9;--pf-tx:#0f1f1c;--pf-tx2:#5b6f6a;
+  --pf-glass:linear-gradient(180deg,rgba(255,255,255,.88),rgba(247,250,250,.92));
+  --pf-glass2:rgba(255,255,255,.78);
+  --pf-brd:rgba(15,23,42,.09);
+  background:linear-gradient(180deg,#eef4f3 0%,#e3eeec 45%,#eef4f3 100%);
+}
+html[data-theme="light"] #v-profile .cover{box-shadow:inset 0 -70px 70px -40px rgba(0,0,0,.45)}
+html[data-theme="light"] #v-profile .glass{box-shadow:0 14px 36px rgba(15,23,42,.14)}
+html[data-theme="light"] #v-profile .glass h2{color:var(--pf-tx)}
+html[data-theme="light"] #v-profile .ptabs{background:rgba(255,255,255,.82)}
+html[data-theme="light"] #v-profile .online{border-color:#fff}
+html[data-theme="light"] #v-profile #avBtn{border-color:#fff}
+
 /* ===== v73: مقياس خط واضح على مستوى التطبيق + سطوح هادية — v72: طبقة زجاج على مستوى التطبيق — نفس فكرة v71 بس أهدأ: سطوح أغمق وأقل شفافية، خلفيات خافتة ===== */
 /* خلفية خفيفة جدًا ورا الكروت */
 body{
@@ -1477,23 +1500,23 @@ body{
 }
 /* الهيدر العلوي */
 header{
-  background:rgba(8,15,19,.85)!important;
+  background:var(--gx-head)!important;
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid var(--gx-brd2);
 }
 /* الناف السفلي */
 nav{
-  background:rgba(9,17,21,.88)!important;
+  background:var(--gx-nav)!important;
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  border-top:1px solid rgba(255,255,255,.07)!important;
+  border-top:1px solid var(--gx-brd)!important;
 }
 nav button.on::after{background:linear-gradient(90deg,#4db6a6,#8f7bd8)!important}
 /* كروت الفيد والستوريز */
 .card,.stories{
-  background:rgba(13,21,26,.78)!important;
+  background:var(--gx-card)!important;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.07)!important;
-  box-shadow:0 6px 18px rgba(0,0,0,.28)!important;
+  border:1px solid var(--gx-brd)!important;
+  box-shadow:var(--gx-sh)!important;
 }
 
 /* ===== مقياس الخط (v73): اسم/عنوان قسم/عنوان كارت/نص/كابشن — لكل مستوى وزن وحجم مختلف ===== */
@@ -1519,6 +1542,11 @@ article.card>.md::after{border-radius:0}
 article.card>.md img,article.card>.md video{width:100%;height:auto;max-height:min(74vh,120vw);object-fit:cover;display:block}
 article.card .ph{margin-bottom:8px}
 article.card .txt{margin-bottom:8px}
+
+/* ===== v85.16: وضع نهاري — سطوح الزجاج كمتغيرات ===== */
+:root[data-theme="dark"]{--gx-head:rgba(8,15,19,.85);--gx-nav:rgba(9,17,21,.88);--gx-card:rgba(13,21,26,.78);--gx-brd:rgba(255,255,255,.07);--gx-brd2:rgba(255,255,255,.06);--gx-sh:0 6px 18px rgba(0,0,0,.28)}
+:root[data-theme="light"]{--gx-head:rgba(255,255,255,.88);--gx-nav:rgba(255,255,255,.92);--gx-card:rgba(255,255,255,.85);--gx-brd:rgba(15,23,42,.09);--gx-brd2:rgba(15,23,42,.07);--gx-sh:0 6px 18px rgba(15,23,42,.10)}
+html[data-theme="light"] body{background:radial-gradient(120% 90% at 100% -10%,rgba(143,123,216,.10),transparent 55%),radial-gradient(130% 100% at -20% -5%,rgba(77,182,166,.08),transparent 55%),var(--bg)!important}
 
 /* ===== v76: التصميم الجديد على باقي التطبيق (ريلز/أماكن/صفحات/جروبات/رسائل/إشعارات/بحث/إعدادات/قائمة/منشور/دخول) =====
    نفس لغة v71-v75: سطوح زجاج هادئة + لون أساسي muted (تيل #4db6a6 / بنفسجي #8f7bd8) + مقياس خط واضح */
@@ -1763,16 +1791,56 @@ nav button:active,.st:active{transform:scale(.88)}
 /* v80: notification sections */
 .nsec{padding:10px 16px 4px;font-size:13px;font-weight:700;color:var(--tx2)}
 
+/* v85.16: الوضع النهاري — نص التبويب/الفلتر النشط غامق على التint الفاتح */
+:root[data-theme="light"] .chips button.on,:root[data-theme="light"] .ntabs button.on,:root[data-theme="light"] .dirchips button.on,:root[data-theme="light"] .pgx-tabs button.on{color:#0f766e!important}
+
+/* ===== v85.16: الوضع النهاري — كل السطوح الزجاجية الداكنة لها مقابل فاتح (الملف الأخير في الحزمة) ===== */
+:root[data-theme="light"] .row,:root[data-theme="light"] .dircard,:root[data-theme="light"] .dirempty,:root[data-theme="light"] .dirnote,:root[data-theme="light"] .dircity,:root[data-theme="light"] .rv,:root[data-theme="light"] .diradd,
+:root[data-theme="light"] .pgx-card,:root[data-theme="light"] .pgx-post,:root[data-theme="light"] .pgx-composer,:root[data-theme="light"] .pgx-search,
+:root[data-theme="light"] #pp .pp-row,:root[data-theme="light"] #pp .pp-hours,:root[data-theme="light"] #pp .pp-rev,:root[data-theme="light"] .pp-pendbox,
+:root[data-theme="light"] .chx-menu,:root[data-theme="light"] .rpov .rpbx{
+  background:rgba(255,255,255,.85)!important;border-color:rgba(15,23,42,.08)!important;box-shadow:0 4px 14px rgba(15,23,42,.08)!important;
+}
+:root[data-theme="light"] #pp .pp-pill:not(.op){background:rgba(255,255,255,.85)!important;border-color:rgba(15,23,42,.08)!important}
+:root[data-theme="light"] .btn.g{background:rgba(15,23,42,.05)!important;border-color:rgba(15,23,42,.10)!important}
+:root[data-theme="light"] .ntabs button,:root[data-theme="light"] .opts select,:root[data-theme="light"] .chips button{background:rgba(15,23,42,.05)!important;border-color:rgba(15,23,42,.09)!important}
+:root[data-theme="light"] .dirsort{background:rgba(255,255,255,.78)!important;border-color:rgba(15,23,42,.09)!important}
+:root[data-theme="light"] .dirsort button.on{background:rgba(15,23,42,.08)!important}
+:root[data-theme="light"] .cm p,:root[data-theme="light"] .chin input,:root[data-theme="light"] #chSearch input,:root[data-theme="light"] .cm input,:root[data-theme="light"] .sheet textarea,:root[data-theme="light"] .pgx-cmrow input{
+  background:rgba(15,23,42,.05)!important;border-color:rgba(15,23,42,.10)!important;
+}
+:root[data-theme="light"] .dirsearch input,:root[data-theme="light"] .fl input,:root[data-theme="light"] .fl select,:root[data-theme="light"] .fl textarea,:root[data-theme="light"] .rvform textarea,:root[data-theme="light"] .pgx-ovbox input,:root[data-theme="light"] .pgx-ovbox textarea,:root[data-theme="light"] .pgx-ovbox select{
+  background:rgba(15,23,42,.045)!important;border-color:rgba(15,23,42,.10)!important;
+}
+:root[data-theme="light"] .sheet,:root[data-theme="light"] .chx-sheet,:root[data-theme="light"] .chx-menu{
+  background:rgba(255,255,255,.95)!important;border-color:rgba(15,23,42,.10)!important;box-shadow:0 -10px 32px rgba(15,23,42,.18)!important;
+}
+:root[data-theme="light"] .drawer{background:rgba(255,255,255,.95)!important;border-inline-start-color:rgba(15,23,42,.08)}
+:root[data-theme="light"] .sc span{background:rgba(15,23,42,.05)!important;border-color:rgba(15,23,42,.09)!important;box-shadow:0 4px 12px rgba(15,23,42,.07)}
+:root[data-theme="light"] .mi:active{background:rgba(15,23,42,.06)}
+:root[data-theme="light"] .mg{background:rgba(15,23,42,.06)!important;border-color:rgba(15,23,42,.07)}
+
+/* v85.17: النهاري — الأماكن (نصوص فاتحة/كهرمانية كانت للداكن بس) */
+:root[data-theme="light"] .pp-pendbox{color:#92400e!important;background:rgba(245,158,11,.14)!important;border-color:rgba(217,119,6,.45)!important}
+:root[data-theme="light"] #pp .pp-pill.op{color:#047857}
+:root[data-theme="light"] .dcmeta .st,:root[data-theme="light"] #pp .pp-pill .st,:root[data-theme="light"] .rvavg i,:root[data-theme="light"] #pp .pp-rev .rst{color:#d97706}
+:root[data-theme="light"] .rvs span{color:#cbd5e1}
+:root[data-theme="light"] .rvs span.on{color:#d97706}
+:root[data-theme="light"] .fl em{color:#dc2626}
+:root[data-theme="light"] .ap-ok{color:#047857}
+:root[data-theme="light"] .dirchips button{color:var(--tx)}
+:root[data-theme="light"] .dirchips button.on{color:#0f766e!important}
+
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.7 12 3.5l8.5 7.2V20a1 1 0 0 1-1 1h-4.6v-6.6H9.1V21H4.5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.8"/><path d="M5.5 4.5h11.7l-2 4 2 4H5.5z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20.2c0-3.4 2.8-5.8 6.2-5.8s6.2 2.4 6.2 5.8"/><circle cx="17.2" cy="9.2" r="2.4"/><path d="M17.2 14.4c2.6 0 4.4 1.9 4.4 4.4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6c0-3.9 3.4-6.6 7.6-6.6s7.6 2.7 7.6 6.6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="m16.2 16.2 4 4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.6 10.6 14"/><path d="M21 3.6 14.2 21l-3.6-7-7-3.6z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.6a6 6 0 1 0-12 0c0 5.6-2 7.4-2 7.4h16s-2-1.8-2-7.4"/><path d="M10.3 19.6a2 2 0 0 0 3.4 0"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><circle cx="9" cy="9.8" r="1.7"/><path d="m20.6 16.4-4.4-4.4-8.6 7.6"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M21 18.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.4a2 2 0 0 1 2-2h3.2L10 4.6h4l1.8 2.8H19a2 2 0 0 1 2 2z"/><circle cx="12" cy="13.4" r="3.6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5.2 6.6 9H3.4v6h3.2l4.4 3.8z"/><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20.2 5 16 15.6 5.4l3 3L8 19.2z"/><path d="m14.4 6.6 3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.4 6.8h15.2"/><path d="M9.4 6.8V4.2h5.2v2.6"/><path d="M6.4 6.8 7.4 20h9.2l1-13.2"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M9.2 6.6 4 11.8l5.2 5.2"/><path d="M4 11.8h9.2a6.4 6.4 0 0 1 6.4 6.4v.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.6" width="14.4" height="9.8" rx="2.4"/><path d="M8.2 10.6V7.8a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8"/><path d="M12 3.5c2.4 2.4 3.6 5.4 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.4-3.6-8.5S9.6 5.9 12 3.5z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 6.6"/></symbol><symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.4 11.8a7.6 7.6 0 0 1-7.6 7.6c-1.3 0-2.6-.3-3.7-.9L4.4 20l1.6-4.2a7.6 7.6 0 1 1 14.4-4z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4.4h5.6V10"/><path d="M19.6 4.4 11.4 12.6"/><path d="M18 14.4V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19V7.8a1.4 1.4 0 0 1 1.4-1.4h4.4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M11.4 3.4 13.2 9l5.6 1.8-5.6 1.8-1.8 5.6-1.8-5.6L4 10.8 9.6 9z"/><path d="M18.8 15.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z"/></symbol><symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7.6 20.4V10l3.8-6.4 1.5 1.2c.6.5.9 1.3.7 2.1l-.9 3.3h5.2a2 2 0 0 1 2 2.4l-1.3 6.6a2 2 0 0 1-2 1.6z"/><path d="M7.6 10.2H4.4v10.2h3.2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 20h15"/><path d="M8 20v-6"/><path d="M12 20V8"/><path d="M16 20v-9"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14"/><path d="M16 5v14"/><path d="M3 12h18"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17.1h.01"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.5 8.5 0 1 0 20 14.3z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.2M12 18.4v2.2M3.4 12h2.2M18.4 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 9.8v4.4l3.4.6 8.1 4.2V5L7.4 9.2z"/><path d="M15.5 8.4a4 4 0 0 1 0 7.2"/><path d="M7.4 14.8V19"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.9 9.7 4.2l1 3-1.9 1.4a10.4 10.4 0 0 0 5.6 5.6l1.4-1.9 3 1 .3 2.5a2 2 0 0 1-2.1 2.2A13.6 13.6 0 0 1 4.9 6a2 2 0 0 1 2.3-2.1z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M18.4 8.6 10 17a3.2 3.2 0 0 1-4.5-4.5l8.2-8.2a2.2 2.2 0 0 1 3.1 3.1l-8.1 8.1a1.1 1.1 0 0 1-1.6-1.6l7.4-7.4"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.6" width="5.6" height="10" rx="2.8"/><path d="M5.9 11.6a6.1 6.1 0 0 0 12.2 0"/><path d="M12 17.7V20.5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.7 12 3.5l8.5 7.2V20a1 1 0 0 1-1 1h-4.6v-6.6H9.1V21H4.5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.8"/><path d="M5.5 4.5h11.7l-2 4 2 4H5.5z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20.2c0-3.4 2.8-5.8 6.2-5.8s6.2 2.4 6.2 5.8"/><circle cx="17.2" cy="9.2" r="2.4"/><path d="M17.2 14.4c2.6 0 4.4 1.9 4.4 4.4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6c0-3.9 3.4-6.6 7.6-6.6s7.6 2.7 7.6 6.6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="m16.2 16.2 4 4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.6 10.6 14"/><path d="M21 3.6 14.2 21l-3.6-7-7-3.6z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.6a6 6 0 1 0-12 0c0 5.6-2 7.4-2 7.4h16s-2-1.8-2-7.4"/><path d="M10.3 19.6a2 2 0 0 0 3.4 0"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><circle cx="9" cy="9.8" r="1.7"/><path d="m20.6 16.4-4.4-4.4-8.6 7.6"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M21 18.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.4a2 2 0 0 1 2-2h3.2L10 4.6h4l1.8 2.8H19a2 2 0 0 1 2 2z"/><circle cx="12" cy="13.4" r="3.6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5.2 6.6 9H3.4v6h3.2l4.4 3.8z"/><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20.2 5 16 15.6 5.4l3 3L8 19.2z"/><path d="m14.4 6.6 3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.4 6.8h15.2"/><path d="M9.4 6.8V4.2h5.2v2.6"/><path d="M6.4 6.8 7.4 20h9.2l1-13.2"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M9.2 6.6 4 11.8l5.2 5.2"/><path d="M4 11.8h9.2a6.4 6.4 0 0 1 6.4 6.4v.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.6" width="14.4" height="9.8" rx="2.4"/><path d="M8.2 10.6V7.8a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8"/><path d="M12 3.5c2.4 2.4 3.6 5.4 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.4-3.6-8.5S9.6 5.9 12 3.5z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 6.6"/></symbol><symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.4 11.8a7.6 7.6 0 0 1-7.6 7.6c-1.3 0-2.6-.3-3.7-.9L4.4 20l1.6-4.2a7.6 7.6 0 1 1 14.4-4z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4.4h5.6V10"/><path d="M19.6 4.4 11.4 12.6"/><path d="M18 14.4V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19V7.8a1.4 1.4 0 0 1 1.4-1.4h4.4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M11.4 3.4 13.2 9l5.6 1.8-5.6 1.8-1.8 5.6-1.8-5.6L4 10.8 9.6 9z"/><path d="M18.8 15.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z"/></symbol><symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7.6 20.4V10l3.8-6.4 1.5 1.2c.6.5.9 1.3.7 2.1l-.9 3.3h5.2a2 2 0 0 1 2 2.4l-1.3 6.6a2 2 0 0 1-2 1.6z"/><path d="M7.6 10.2H4.4v10.2h3.2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 20h15"/><path d="M8 20v-6"/><path d="M12 20V8"/><path d="M16 20v-9"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14"/><path d="M16 5v14"/><path d="M3 12h18"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17.1h.01"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.5 8.5 0 1 0 20 14.3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.2M12 18.4v2.2M3.4 12h2.2M18.4 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 9.8v4.4l3.4.6 8.1 4.2V5L7.4 9.2z"/><path d="M15.5 8.4a4 4 0 0 1 0 7.2"/><path d="M7.4 14.8V19"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.9 9.7 4.2l1 3-1.9 1.4a10.4 10.4 0 0 0 5.6 5.6l1.4-1.9 3 1 .3 2.5a2 2 0 0 1-2.1 2.2A13.6 13.6 0 0 1 4.9 6a2 2 0 0 1 2.3-2.1z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M18.4 8.6 10 17a3.2 3.2 0 0 1-4.5-4.5l8.2-8.2a2.2 2.2 0 0 1 3.1 3.1l-8.1 8.1a1.1 1.1 0 0 1-1.6-1.6l7.4-7.4"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.6" width="5.6" height="10" rx="2.8"/><path d="M5.9 11.6a6.1 6.1 0 0 0 12.2 0"/><path d="M12 17.7V20.5"/></symbol></svg>
 
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1e40af"/></linearGradient><linearGradient id="gy" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><g id="xlogo"><path d="M8 6h24l60 88H68z" fill="url(#gx)"/><path d="M92 6H70L48 38l12 17z" fill="url(#gy)"/><path d="M8 94h22l20-29-12-17z" fill="url(#gy)"/></g></defs></svg>
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v87.1 · إصلاح الصورة فقط · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.17</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1998,7 +2066,8 @@ function paintCmSheet(){const id=CMPOST;if(!id||!S.posts[id])return;const list=$
 function openCmSheet(id){closeAll();CMPOST=id;paintCmSheet();$('#cmSheet').classList.add('show');$('#ov').classList.add('show')}
 function sendCm(id,v){OPEN.add(id);const d={pid:id,uid:me.id,x:v,ts:Date.now()};if(RP[id]&&S.cm[RP[id]])d.rp=RP[id];delete RP[id];put('cm',rid(),d)}
 function setTheme(v){try{localStorage.setItem('xtheme',v)}catch(e){}document.documentElement.dataset.theme=v==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v}
-try{setTheme('dark')}catch(e){}
+function themeMi(){const l=document.documentElement.dataset.theme==='light',b=$('#theme');if(b)b.innerHTML='<em><svg class="si s20"><use href="#i-'+(l?'moon':'sun')+'"></use></svg></em>'+(l?'الوضع الليلي':'الوضع النهاري')}
+try{setTheme(localStorage.getItem('xtheme')||'dark');themeMi()}catch(e){}
 async function openPermalink(){let m='';try{m=sessionStorage.getItem('xpost')||'';sessionStorage.removeItem('xpost')}catch(e){}m=m||location.hash;const x=/^#post=([\w-]{1,120})$/.exec(m);if(!x)return;const id=x[1];if(!S.posts[id]){const r=await sb.from('docs').select('id,data').eq('col','posts').eq('id',id).limit(1);if(r.data&&r.data[0])S.posts[id]=r.data[0].data}if(!S.posts[id]){toast('المنشور غير متاح أو اتحذف');return}PIN=id;need([S.posts[id].uid]);go('home')}
 const rowFollow=(id,extra='')=>`<div class="row"><span class="ulink" data-uid="${esc(id)}">${av(id)}</span><div><b>${esc(nm(id))}</b>${N[id]&&N[id].private?' 🔒':''}</div>${fbBtn(id)}${extra}</div>`;
 let SRQT=0,SRD=null;
@@ -2022,7 +2091,7 @@ document.addEventListener('click',e=>{const t=e.target,a=t.closest('article'),id
  else if(t.closest('.rpb')&&id){RP[id]=t.closest('.rpb').dataset.c;OPEN.add(id);draw();const x=[...document.querySelectorAll('article')].find(n=>n.dataset.id===id);x&&x.querySelector('.cm input')&&x.querySelector('.cm input').focus()}
  else if(t.closest('.rpx')&&id){delete RP[id];draw()}
  else if(t.closest('#unpin')){PIN=null;try{history.replaceState(null,'',location.pathname)}catch(e){}draw()}
- else if(t.closest('[data-th]')){const th=t.closest('[data-th]').dataset.th;if(th==='dark'){setTheme('dark')}else toast('الوضع النهاري لسه تحت التصميم — التطبيق ليلي دلوقتي')}
+ else if(t.closest('[data-th]')){const th=t.closest('[data-th]').dataset.th;setTheme(th);themeMi();toast(th==='auto'?'المظهر تلقائي حسب جهازك':th==='light'?'الوضع النهاري شغال':'الوضع الليلي شغال')}
  else if(t.closest('#stSnd')){MUTE=!MUTE;try{localStorage.setItem('xmute',MUTE?'1':'0')}catch(e){}t.closest('#stSnd').textContent=MUTE?'الأصوات متوقفة':'الأصوات مفعّلة';$('#sndBtn').textContent=MUTE?'🔇':'🔊'}
  else if(t.closest('#stLogout')){$('#logout').click()}});
 $('#srchBtn').onclick=()=>openPg('بحث','search');$('#setBtn').onclick=()=>openPg('الإعدادات','set');
@@ -2406,7 +2475,7 @@ $('#publish').onclick=async()=>{const v=$('#newTxt').value.trim();if(!v&&!FILE)r
  const n=Date.now(),cp=mode==='story'?0:+$('#cap').value,ex=mode==='story'?86400000:+$('#exp').value,d={uid:me.id,ts:n+cp,x:v};if(mode==='post')d.visibility=$('#visibility').value;if(ex)d.exp=n+cp+ex;if(m)d.m=m;if(cp)toast('🔒 اتحفظت وهتظهر للناس بعد المدة');
  if(mode==='story'){d.g=Math.random()*4|0;put('st',rid(),d)}else put('posts',rid(),d);
  $('#newTxt').value='';FILE=null;$('#prev').textContent='';$('#cap').value='0';$('#exp').value='0';$('#visibility').value='public';$('#undoAi').hidden=true;b.disabled=false;b.textContent='نشر';closeAll();go('home')};
-$('#theme').onclick=()=>{setTheme('dark');closeAll();toast('الوضع النهاري لسه تحت التصميم — التطبيق ليلي دلوقتي')};
+$('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');themeMi();closeAll()};
 $('#logout').onclick=closeAll;$('#dash').onclick=openDash;$('#dash2').onclick=openDash;$('#saved').onclick=openSaved;$('#rpSave').onclick=()=>svToggle(RPS);
 $('#msgBtn').onclick=()=>{ls('seenM',Date.now());$('#chat').hidden=false;$('#chList').hidden=false;$('#chThread').hidden=true;$('#chTitle').textContent='الرسائل';loadPeople();draw()};
 $('#chBack').onclick=()=>{if(!$('#chThread').hidden){$('#chThread').hidden=true;$('#chList').hidden=false;$('#chTitle').textContent='الرسائل';chPaint()}else $('#chat').hidden=true};
@@ -2414,7 +2483,7 @@ $('#chSend').onclick=sendMsg;
 setTimeout(()=>{var s=document.getElementById("splash");if(s){s.classList.add("off");setTimeout(()=>s.remove(),600)}},1400);
 
 document.addEventListener('click',e=>{const t=e.target;let x;if(x=t.closest('[data-lg]')){e.preventDefault();openLegal(x.dataset.lg)}else if(x=t.closest('[data-ub]'))unblockUser(x.dataset.ub);else if(t.closest('#lgX'))$('#lg').hidden=true;else if(t.closest('#dshX'))$('#dsh').hidden=true;else if(t.closest('#svwX'))$('#svw').hidden=true;else if(t.closest('[data-unsv]')){del('saves',t.closest('[data-unsv]').dataset.unsv);toast('اتشال من العناصر المحفوظة');openSaved()}else if(t.closest('#omore')){if(VU)profMenu(VU)}else if((x=t.closest('.rpt'))){const a=x.closest('[data-id]');if(a&&S.posts[a.dataset.id])reportDlg('post',a.dataset.id,S.posts[a.dataset.id].uid)}});
-if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});}try{if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(function(r){r.update&&r.update()}).catch(()=>{})});
 
 /* ===== الوضع المحلي التجريبي: بيانات وهمية، من غير أي اتصال بـ Supabase ===== */
 const DEMO=!/^https?:$/.test(location.protocol)||location.hash==='#demo';
@@ -3169,6 +3238,63 @@ document.addEventListener('click',function(e){
   }catch(x){}
 },true);
 window.XV=xvOpen; /* للاختبار */
+})();
+
+/* ============================================================
+   Push — الخطوة 1 (واجهة فقط): إذن + تسجيل SW + حالة صادقة
+   ============================================================ */
+(function(){
+  var VAPID_PK=''; /* الخطوة 3: المفتاح العام يتحط هنا بعد الموافقة */
+  function $(s){return document.querySelector(s)}
+  function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}
+  function standalone(){return window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+  function state(){
+    if(!('serviceWorker' in navigator)||!('PushManager' in window))return 'unsup';
+    if(isIOS()&&!standalone())return 'ios-install';
+    if(typeof Notification==='undefined')return 'unsup';
+    return Notification.permission; /* default | granted | denied */
+  }
+  function paint(){
+    var v=$('#v-notifs');if(!v)return;
+    var b=$('#pushBar');
+    if(!b){
+      b=document.createElement('div');b.id='pushBar';b.className='pushbar';
+      v.insertBefore(b,v.firstChild);
+    }
+    var st=state();
+    if(st==='unsup'){if(!b.hidden)b.hidden=true;return}
+    if(b.dataset.st===st&&!b.hidden)return; /* ممنوع إعادة الرسم بدون تغيير — بيعمل حلقة mutations */
+    b.dataset.st=st;b.hidden=false;
+    if(st==='ios-install'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات</b><small>على آيفون: ضيف التطبيق للشاشة الرئيسية الأول (مشاركة ← Add to Home Screen) وبعدين فعّل الإشعارات من هنا</small></div>';return}
+    if(st==='denied'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات مقفولة</b><small>فعّلها من إعدادات المتصفح للموقع ده لو حابب توصلك</small></div>';return}
+    if(st==='granted'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات مفعّلة على جهازك ✅</b><small>الاستقبال الفعلي هيكتمل بعد تجهيز السيرفر (خطوة جاية)</small></div>';return}
+    b.innerHTML='<div class="pb-t"><b>🔔 فعّل الإشعارات</b><small>توصلك رسايلك وتفاعلاتك حتى والتطبيق مقفول</small></div><button class="btn primary" id="pushGo">تفعيل</button>';
+    var go=b.querySelector('#pushGo');
+    if(go)go.onclick=function(){enable(go)};
+  }
+  async function enable(btn){
+    try{
+      btn.disabled=true;btn.textContent='...';
+      var p=await Notification.requestPermission();
+      if(p!=='granted'){paint();return}
+      var reg=await navigator.serviceWorker.register('sw.js');
+      await navigator.serviceWorker.ready;
+      if(VAPID_PK){
+        try{
+          var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:VAPID_PK});
+          window._pushSub=sub;
+        }catch(se){}
+      }
+      if(window.toast)toast('الإشعارات اتفعّلت ✅');
+      paint();
+    }catch(e){paint()}
+  }
+  var mo=new MutationObserver(function(){
+    var v=$('#v-notifs');
+    if(v&&!v.hidden)paint();
+  });
+  try{mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(paint,600)});else setTimeout(paint,600);
 })();
 
 </script>
