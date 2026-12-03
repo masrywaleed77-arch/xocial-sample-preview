@@ -1593,6 +1593,67 @@ nav button.on{color:#4db6a6!important;background:color-mix(in srgb,#4db6a6 10%,t
 /* زر الصورة في الكومبوزر */
 .compose #imgBtn{color:#4db6a6!important}
 
+/* ==================== v77 · طبقة الحركة واللمسات (دراسة فيديو فيسبوك) ==================== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.3,.4,1)}
+
+/* 1) التنقل بين التبويبات: ظهور ناعم سريع */
+@keyframes vIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view:not([hidden]){animation:vIn .24s var(--ease)}
+
+/* 2) الشاشات المدفوعة (شات/صفحة/مكان): تدخل من الطرف الأمامي (RTL: من الشمال) زي فيسبوك */
+@keyframes pushIn{from{transform:translateX(-14%);opacity:.3}to{transform:none;opacity:1}}
+#chat:not([hidden]),#pg:not([hidden]),#pp:not([hidden]),#ap:not([hidden]),#pgxOv.show .pgx-ovbox{animation:pushIn .28s var(--ease)}
+
+/* 3) الشيتات: صعود بحركة زنبركية */
+.sheet{transition:transform .38s var(--spring)!important}
+
+/* 4) الهيدر يختفي مع النزول ويرجع مع الطلوع (سلوك فيسبوك) */
+header{transition:transform .3s var(--ease)}
+body.hdhide header{transform:translateY(-110%)}
+
+/* 5) الريلز: ملء الشاشة بسناب عمودي + شريط تفاعل جانبي زي فيسبوك */
+#v-reels{padding:0!important;height:calc(100dvh - 124px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:0}
+#v-reels::-webkit-scrollbar{display:none}
+#v-reels .reel{
+  height:100%!important;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;
+  border-radius:0!important;margin:0 0 2px!important;border:0!important;
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));text-align:right;
+}
+.rl-rail{position:absolute;inset-inline-end:10px;bottom:90px;display:flex;flex-direction:column;gap:16px;z-index:2}
+.rl-rail button{background:none;border:0;color:#fff;font-size:26px;display:flex;flex-direction:column;align-items:center;gap:3px;text-shadow:0 1px 6px rgba(0,0,0,.6);cursor:pointer;transition:transform .15s var(--ease)}
+.rl-rail button:active{transform:scale(.82)}
+.rl-rail small{font-size:11px;font-weight:700}
+.rl-au{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rl-av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.85)}
+.rl-au b{font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.rl-fw{margin-inline-start:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
+#v-reels .reel p{margin:0;font-size:13.5px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.65);max-width:78%}
+.rl-prog{position:absolute;top:0;left:0;right:0;height:2.5px;background:rgba(255,255,255,.18);z-index:2}
+.rl-prog i{display:block;height:100%;width:38%;background:#fff;border-radius:2px}
+
+/* 6) القائمة: شاشة كاملة + شبكة اختصارات زي فيسبوك */
+.drawer{max-width:none!important;width:100%!important;border-radius:0!important;border-inline-start:0!important}
+.sc{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;overflow:visible!important;padding:8px 2px 16px}
+.sc div{width:auto!important;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px 8px;font-size:13px;font-weight:600}
+.sc span{width:52px!important;height:52px!important;border-radius:14px!important;margin:0!important;font-size:24px!important}
+
+/* 7) تفاعلات دقيقة: ضغطة الأزرار والعناصر */
+button{transition:transform .12s var(--ease)}
+button:active{transform:scale(.96)}
+nav button,.st,.chips button,.ntabs button,.pgx-tabs button,.dirchips button{transition:color .2s,background .2s,transform .15s var(--ease)}
+nav button:active,.st:active{transform:scale(.88)}
+.card{transition:box-shadow .2s var(--ease)}
+@keyframes likePop{0%{transform:scale(1)}40%{transform:scale(1.35)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+.act .lk.on{animation:likePop .38s var(--spring)}
+
+/* 8) تقليل الحركة لمن يفضّل */
+@media (prefers-reduced-motion:reduce){
+  .view:not([hidden]),#chat:not([hidden]),#pg:not([hidden]),#pp:not([hidden]),#ap:not([hidden]){animation:none}
+  .sheet{transition:transform .2s ease!important}
+  header{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -1602,7 +1663,7 @@ nav button.on{color:#4db6a6!important;background:color-mix(in srgb,#4db6a6 10%,t
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v76</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v77</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2152,7 +2213,7 @@ document.addEventListener('keydown',e=>{
 $('#sv').onclick=e=>{if(!e.target.closest('video')){$('#sv').hidden=true;$('#sv').innerHTML=''}};
 function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs')ls('seenN',Date.now());if(t==='friends')loadPeople();draw()}
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
-$('#v-reels').innerHTML=[0,1,2].map(i=>`<div class="reel" style="background:${grads[i]}">ريلز قريبًا</div>`).join('');
+$('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rail"><button>❤️<small>${124-i*37}</small></button><button>💬<small>${18-i*6}</small></button><button>↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw">متابعة</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('');
 const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#rpSheet').classList.remove('show');$('#ov').classList.remove('show')};
 function openSheet(m){mode=m;closeAll();$('#privacyRow').hidden=m==='story';if(m!=='story')$('#visibility').value=me.private?'followers':'public';$('#sheetT').textContent=m==='story'?'إنشاء قصة (تختفي بعد ٢٤ ساعة)':'إنشاء منشور';$('#sheet').classList.add('show');$('#ov').classList.add('show');setTimeout(()=>$('#newTxt').focus(),250)}
 $('#menuBtn').onclick=()=>{$('#drawer').classList.add('show');$('#ov').classList.add('show')};
@@ -2862,7 +2923,8 @@ function xboot(){
 }
 try{new MutationObserver(function(){try{xbadges()}catch(e){}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){T(xboot,400)});else T(xboot,400);
-window.XPROV='v76';
+window.XPROV='v77';
+let _lsY=0;addEventListener('scroll',()=>{const y=window.scrollY||0;document.body.classList.toggle('hdhide',y>56&&y>_lsY);_lsY=y},{passive:true});
 /* الضغط على الصورة الشخصية في البروفايل يكبّرها */
 document.addEventListener('click',function(e){
   var p=e.target.closest&&e.target.closest('#pav');
