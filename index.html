@@ -1610,9 +1610,11 @@ nav button.on{color:#4db6a6!important;background:color-mix(in srgb,#4db6a6 10%,t
 /* 4) الهيدر يختفي مع النزول ويرجع مع الطلوع (سلوك فيسبوك) */
 header{transition:transform .3s var(--ease)}
 body.hdhide header{transform:translateY(-110%)}
-/* تبويبات الفيد تختفي مع الهيدر (طلب وليد v78.1) */
+/* تبويبات الفيد والناف السفلي بيختفوا مع النزول ويرجعوا مع الطلوع (طلب وليد v78.1) */
 .chips{transition:transform .3s var(--ease)}
 body.hdhide .chips{transform:translateY(-240%)}
+nav{transition:transform .3s var(--ease)}
+body.hdhide nav{transform:translateY(110%)}
 
 /* 5) الريلز: ملء الشاشة بسناب عمودي + شريط تفاعل جانبي زي فيسبوك */
 #v-reels{padding:0!important;height:calc(100dvh - 172px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:0}
