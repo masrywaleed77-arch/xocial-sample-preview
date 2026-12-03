@@ -522,7 +522,7 @@ nav button:active{transform:scale(.94)}
 #xv.on{opacity:1}
 #xv .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}
 #xv .stage.drag{cursor:grabbing}
-#xv img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform;transform:translate3d(0,0,0) scale(1);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+#xv img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;will-change:transform;transform:translate3d(0,0,0) scale(1);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 #xv .top{position:absolute;top:calc(8px + env(safe-area-inset-top));left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;z-index:4}
 #xv .cnt{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 #xv .tb{display:flex;gap:8px}
@@ -1752,7 +1752,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.12</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.13</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1944,7 +1944,7 @@ function setAv(e,u){const a=avatarOf(u);e.style.background=a?`url(${a}) center/c
 async function profs(f){for(const c of ['id,name,color,avatar,cover_path,private,loc,joined,bio,link','id,name,color,avatar,cover_path','id,name,color,avatar,private','id,name,color,avatar','id,name,color']){const x=await f(sb.from('profiles').select(c));if(!x.error)return x}return {data:[],error:{message:'profiles'}}}
 async function loadMyProfile(){try{let x;for(const c of ['avatar,cover_path,private,loc,bio,link,joined','avatar,cover_path','avatar,private','avatar']){x=await sb.from('profiles').select(c).eq('id',me.id).maybeSingle();if(!x.error)break}const d=x&&x.data;if(d){if(okAv(d.avatar))me.avatar=d.avatar;if(d.cover_path)me.cover_path=d.cover_path;me.private=!!d.private;if(d.loc)me.loc=d.loc;if(typeof d.bio==='string')me.bio=d.bio;if(typeof d.link==='string')me.link=d.link;if(d.joined)me.joined=d.joined;draw()}}catch(e){}}
 function openUser(u){if(!u)return;window._chRet=null;$('#pg').hidden=true;PG=null;if(u===me.id){go('profile');return}const v=[...$$('.view')].find(x=>!x.hidden);PREV=v?v.id.slice(2):'home';VU=u;need([u]);go('profile',1)}
-function cropAvatar(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{const S=192,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>30000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length<=30000?res(d):rej(new Error('الصورة كبيرة بعد الضغط'))};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
+function cropAvatar(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{const S=512,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>90000&&q>.55){q-=.06;d=c.toDataURL('image/jpeg',q)}d.length<=120000?res(d):rej(new Error('الصورة كبيرة بعد الضغط'))};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
 async function saveAvatar(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('اختار صورة JPG أو PNG أو WEBP');if(file.size>10*1048576)return toast('الصورة أكبر من ١٠ ميجا');
  let d;try{d=await cropAvatar(file)}catch(e){return toast(e.message)}
