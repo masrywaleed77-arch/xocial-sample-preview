@@ -1840,7 +1840,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.17</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v88 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3244,7 +3244,9 @@ window.XV=xvOpen; /* للاختبار */
    Push — الخطوة 1 (واجهة فقط): إذن + تسجيل SW + حالة صادقة
    ============================================================ */
 (function(){
-  var VAPID_PK=''; /* الخطوة 3: المفتاح العام يتحط هنا بعد الموافقة */
+  var VAPID_PK='BGXEYQ9f-a0uOP2LQP65UEAuond6Ym1wgPp86hZjft3lOXYwfKRvngtV756jsvjZpq95MJucRKXJxy2Ji43FuOo'; /* المفتاح العام (آمن للنشر) */
+  function b64u(k){var p='='.repeat((4-k.length%4)%4),b=atob((k+p).replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  function b64e(buf){var u=new Uint8Array(buf),t='';for(var i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   function $(s){return document.querySelector(s)}
   function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)}
   function standalone(){return window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
@@ -3281,8 +3283,13 @@ window.XV=xvOpen; /* للاختبار */
       await navigator.serviceWorker.ready;
       if(VAPID_PK){
         try{
-          var sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:VAPID_PK});
+          var sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PK)});
           window._pushSub=sub;
+          if(!(typeof DEMO!=='undefined'&&DEMO)&&typeof sb!=='undefined'&&sb&&typeof me!=='undefined'&&me&&me.id){
+            var j=sub.toJSON(),kk=j.keys||{};
+            var r=await sb.from('push_subscriptions').upsert({user_id:me.id,endpoint:sub.endpoint,p256dh:kk.p256dh,auth:kk.auth,user_agent:(navigator.userAgent||'').slice(0,200),last_seen:new Date().toISOString()},{onConflict:'endpoint'});
+            window._pushSaved=!r.error;
+          }
         }catch(se){}
       }
       if(window.toast)toast('الإشعارات اتفعّلت ✅');
