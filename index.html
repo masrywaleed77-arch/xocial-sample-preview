@@ -1657,6 +1657,17 @@ nav button:active,.st:active{transform:scale(.88)}
   header{transition:none}
 }
 
+/* ---------- v78: إعجاب على التعليقات والردود (شكل فيسبوك) ---------- */
+.clk{
+  background:none!important;border:0!important;color:var(--tx2)!important;
+  font-size:12px!important;font-weight:700;display:inline-flex;align-items:center;gap:4px;
+  padding:2px 4px;border-radius:8px;cursor:pointer;vertical-align:middle;box-shadow:none!important;
+}
+.clk .si{width:13px;height:13px}
+.clk.on{color:#4db6a6!important}
+.clk.on .si{animation:likePop .38s var(--spring)}
+.cm p .rpb{margin-inline-end:2px}
+
 </style>
 </head>
 <body>
@@ -1666,7 +1677,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v77</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v78</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2113,7 +2124,7 @@ const vis=p=>{const n=Date.now();return !BLK.has(p.uid)&&!(p.rp&&S.posts[p.rp]&&
 const QS=['إيه أحلى أكلة في بيتكم؟','لو معاك أجازة أسبوع، هتسافر فين؟','إيه أحلى ذكرى من أيام المدرسة؟','إيه الحاجة اللي بتفرحك بسرعة؟','لو تتعلم مهارة واحدة بكرة، هتبقى إيه؟','مين الشخص اللي أثّر فيك أكتر؟','إيه أحلى نصيحة سمعتها؟','شاي ولا قهوة؟ وليه؟','إيه الفيلم أو الكتاب اللي غيّر نظرتك؟','إيه أول حاجة هتعملها لو كسبت مليون؟','إيه عادة صغيرة بتحسن يومك؟','لو ترجع بالزمن، هتروح أنهي سنة؟','إيه أغرب هواية عندك؟','إيه اللي بتتمناه للسنة الجاية؟'];
 function post(p,id){
  const rpq=p.rp?(S.posts[p.rp]?`<div class="rpq" data-npost="${esc(p.rp)}"><div class="rpq-h">${S.posts[p.rp].pg&&window.__pgName&&window.__pgName(S.posts[p.rp].pg)?`<b>${esc(window.__pgName(S.posts[p.rp].pg))}</b><small>صفحة</small>`:`<span class="ulink" data-uid="${esc(S.posts[p.rp].uid)}">${av(S.posts[p.rp].uid,'xs')}</span><b class="ulink" data-uid="${esc(S.posts[p.rp].uid)}">${esc(nm(S.posts[p.rp].uid))}</b>`}<small>${ago(S.posts[p.rp].ts)}</small></div><div class="txt">${esc(S.posts[p.rp].x)}</div>${media(S.posts[p.rp].m)}</div>`:'<div class="rpq" style="color:var(--tx2)">المنشور الأصلي اتحذف</div>'):'';
- const rs=Object.values(S.rx).filter(r=>r.pid===id),ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),cs=ce.map(x=>x[1]),my=S.rx[id+'_'+kk(me.id)],top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]),cmHtml=top.map(([cid,c])=>`<p data-cid="${esc(cid)}"><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b></span> ${esc(c.x)} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button></p>`+ce.filter(([,r])=>r.rp===cid).map(([rcid,r])=>`<p class="rpl" data-cid="${esc(rcid)}"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b></span> ${esc(r.x)}</p>`).join('')).join(''),rpTo=RP[id]&&S.cm[RP[id]];
+ const rs=Object.values(S.rx).filter(r=>r.pid===id),ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),cs=ce.map(x=>x[1]),my=S.rx[id+'_'+kk(me.id)],top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]),cmHtml=top.map(([cid,c])=>`<p data-cid="${esc(cid)}"><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b></span> ${esc(c.x)} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button> <button class="clk${S.rx[cid+'_'+kk(me.id)]?' on':''}" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-thumb"/></svg> إعجاب${Object.values(S.rx).filter(x=>x.pid===cid).length?` · ${Object.values(S.rx).filter(x=>x.pid===cid).length}`:''}</button></p>`+ce.filter(([,r])=>r.rp===cid).map(([rcid,r])=>`<p class="rpl" data-cid="${esc(rcid)}"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b></span> ${esc(r.x)} <button class="clk${S.rx[rcid+'_'+kk(me.id)]?' on':''}" data-c="${esc(rcid)}"><svg class="si s20"><use href="#i-thumb"/></svg> إعجاب${Object.values(S.rx).filter(x=>x.pid===rcid).length?` · ${Object.values(S.rx).filter(x=>x.pid===rcid).length}`:''}</button></p>`).join('')).join(''),rpTo=RP[id]&&S.cm[RP[id]];
  return `<article class="card" data-id="${esc(id)}"><div class="ph"><span class="ulink" data-uid="${esc(p.uid)}">${av(p.uid)}</span><div><b class="ulink" data-uid="${esc(p.uid)}">${esc(nm(p.uid))}</b><small>${p.rp?'🔁 أعاد النشر · ':''}${p.ts>Date.now()?'<svg class="si s20"><use href="#i-lock"/></svg> كبسولة تُفتح '+new Date(p.ts).toLocaleDateString('ar-EG'):ago(p.ts)+' · '+(p.visibility==='private'?'<svg class="si s20"><use href="#i-lock"/></svg> خاص':p.visibility==='followers'?'<svg class="si s20"><use href="#i-users"/></svg> للمتابعين':'<svg class="si s20"><use href="#i-globe"/></svg> عام')}${p.exp?' · <svg class="si s20"><use href="#i-clock"/></svg> مؤقت':''}${p.edited?' · <svg class="si s20"><use href="#i-pencil"/></svg> معدّل':''}</small></div>${p.uid!==me.id?'<span style="margin-right:auto"><button class="rpt" aria-label="إبلاغ" title="إبلاغ">⚑</button></span>':''}${p.uid===me.id?'<span style="margin-right:auto;display:flex;gap:4px">'+(p.rp?'':'<button class="ed" aria-label="تعديل"><svg class="si s20"><use href="#i-pencil"/></svg></button>')+'<button class="dl" aria-label="حذف"><svg class="si s20"><use href="#i-trash"/></svg></button></span>':''}</div>
 ${p.rp?rpq:(EDIT===id?`<div class="txt"><textarea class="edta">${esc(p.x)}</textarea><div class="edb"><button class="btn edok">حفظ</button><button class="btn g edno">إلغاء</button></div></div>`:`<div class="txt">${esc(p.x)}</div>`+media(p.m))}
 <div class="rxs" hidden>${E.map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>
@@ -2194,6 +2205,7 @@ document.addEventListener('click',e=>{
  if(a){const id=a.dataset.id;if(!S.posts[id])return;
   if(t.closest('.lk')){const r=a.querySelector('.rxs');r.hidden=!r.hidden}
   else if(t.closest('[data-e]')){const k=id+'_'+kk(me.id),em=t.closest('[data-e]').dataset.e;S.rx[k]&&S.rx[k].e===em?del('rx',k):put('rx',k,{pid:id,uid:me.id,e:em,ts:Date.now()})}
+  else if(t.closest('.clk')){const b=t.closest('.clk'),cid=b.dataset.c,k=cid+'_'+kk(me.id);S.rx[k]?del('rx',k):put('rx',k,{pid:cid,uid:me.id,e:'👍',ts:Date.now()})}
   else if(t.closest('.cmb')){const c=a.querySelector('.cm');c.hidden=!c.hidden;c.hidden?OPEN.delete(id):OPEN.add(id);if(!c.hidden)c.querySelector('input').focus()}
   else if(t.closest('.sm'))summ(id);
   else if(t.closest('.cs')){const i=a.querySelector('.cm input'),v=i.value.trim();if(v){i.value='';i.blur();OPEN.add(id);sendCm(id,v)}}
@@ -2272,6 +2284,8 @@ function demoClient(){
 window.DEMO_MEDIA={dimg1:D1,dimg2:D2,dimg3:D3,dimg4:D4,dimg5:D5,dimg6:D6};
  add('rx','r1',{pid:'p1',uid:U.a,e:'❤️',ts:now-4*H});add('rx','r2',{pid:'p1',uid:U.b,e:'👍',ts:now-90*60000});add('rx','r3',{pid:'p3',uid:U.c,e:'😂',ts:now-30*60000});
  add('cm','c1',{pid:'p1',uid:U.b,x:'منشور حلو!',ts:now-3*H});add('cm','c2',{pid:'p3',uid:U.a,x:'ههه جميل',ts:now-20*60000});
+ add('cm','c3',{pid:'p1',uid:U.a,x:'فعلًا، الشكل الجديد جامد',rp:'c1',ts:now-2*H});
+ add('rx','cl1',{pid:'c1',uid:U.a,e:'👍',ts:now-100*60000});add('rx','cl2',{pid:'c1',uid:U.c,e:'❤️',ts:now-95*60000});add('rx','cl3',{pid:'c3',uid:U.b,e:'👍',ts:now-90*60000});
  add('ms','m1',{from:U.a,to:U.me,x:'أهلاً! عامل إيه؟',ts:now-H});
  add('ms','m2',{from:U.me,to:U.a,x:'تمام الحمد لله، بجرب الشكل الجديد',ts:now-55*60000});
  add('ms','m3',{from:U.a,to:U.me,x:'شكله حلو أوي بصراحة 👌',ts:now-50*60000});
