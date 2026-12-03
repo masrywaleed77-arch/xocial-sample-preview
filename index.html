@@ -1203,6 +1203,11 @@ article .pgx-fsrc{padding:0 0 8px}
 .pgx-cms .cmlk .si{width:14px;height:14px}
 .pgx-cms .cmlk.on{color:#4db6a6}
 .pgx-cms .cmlk .n{background:var(--card2);border-radius:8px;padding:0 5px;font-size:11px;font-weight:700}
+.pgx-cms .cmlk .emo{font-size:14px;line-height:1}
+.pgx-cms .cmrxs{display:inline-flex;gap:2px;margin-inline-start:4px;background:var(--card2);border-radius:16px;padding:2px 4px;vertical-align:middle}
+.pgx-cms .cmrxs[hidden]{display:none}
+.pgx-cms .cmrxs button{background:none;border:0;font-size:16px;padding:1px 3px;cursor:pointer;opacity:.55;border-radius:10px}
+.pgx-cms .cmrxs button.on,.pgx-cms .cmrxs button:active{opacity:1;background:var(--card)}
 
 /* ===== v73: نفس v72 (نفس الألوان الهادية والأحجام) — تايبوغرافي مريح: أوزان عادية للنصوص، الغامق للاسم وعناوين الأقسام بس، تباعد أسطر ~1.7، مسافات أوسع بين الصفوف ===== */
 #v-profile{
@@ -3788,12 +3793,16 @@ async function seed(){
   ['gp','gp2',{uid:b,gr:'gr1',x:'مبارك التعادل النهارده ⚽',ts:now-4*H}],
   ['gp','gp3',{uid:me.id,gr:'gr1',x:'بوست تجريبي بصورة، دوس على الصورة تكبر 👇',m:{k:'i',id:'demoimg1'},ts:now-1*H}],
   ['gcm','gc1',{pid:'gp1',uid:me.id,x:'أبعتلك رقم واحد ممتاز',ts:now-6*H}],
-  ['grx','gp1_'+kk(me.id),{pid:'gp1',uid:me.id,e:'👍',ts:now-6*H}]
+  ['gcm','gc2',{pid:'gp1',uid:a,x:'عندي واحد بيشغل في الساحل كمان',ts:now-5*H}],
+  ['grx','gp1_'+kk(me.id),{pid:'gp1',uid:me.id,e:'👍',ts:now-6*H}],
+  ['grx','gc2_'+kk(b),{pid:'gc2',uid:b,e:'😂',ts:now-4*H}],
+  ['cm','cmpp2',{pid:'pp2',uid:b,x:'تسلم إيدك، هجربها على طول 👌',ts:now-4*H}],
+  ['rx','cmpp2_'+kk(a),{pid:'cmpp2',uid:a,e:'❤️',ts:now-3*H}]
  ];
  for(const r of rows){
   await putDoc(r[0],r[1],r[2]);
-  const map={pg:'pages',pgm:'pgm',gr:'groups',gm:'gm',gp:'gp',gcm:'gcm',grx:'grx',posts:'posts'}[r[0]];
-  if(map==='posts'){S.posts[r[1]]=r[2]}else{D[map][r[1]]=r[2]}
+  const map={pg:'pages',pgm:'pgm',gr:'groups',gm:'gm',gp:'gp',gcm:'gcm',grx:'grx',posts:'posts',cm:'cm',rx:'rx'}[r[0]];
+  if(map==='posts'){S.posts[r[1]]=r[2]}else if(map==='cm'||map==='rx'){S[map][r[1]]=r[2]}else{D[map][r[1]]=r[2]}
  }
 }
 
@@ -3857,7 +3866,8 @@ function postCard(pid,p,isGroup,canInteract){
  if(p.m&&p.m.id){const u=murl(p.m.id);if(u)media=p.m.k==='v'?'<video class="pgx-media" src="'+u+'" controls></video>':'<img class="pgx-media" src="'+u+'" alt="">'}
  const canDel=p.uid===me.id||(isGroup&&canModerate(cur.gr));
  const ic=function(h){return '<svg class="si s20" viewBox="0 0 24 24"><use href="'+h+'"/></svg>'};
- const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const cid=en[0],c=en[1];const store2=isGroup?D.grx:S.rx;const clk=cid+'_'+kk(me.id);const cln=Object.values(store2).filter(function(r){return r.pid===cid}).length;const con=!!store2[clk];return '<div class="cmp"><span class="pgx-ulink" data-uopen="'+esc(c.uid)+'">'+avHtml(pname(c.uid),null,'pgx-cav')+'<b>'+esc(pname(c.uid))+'</b></span> '+esc(c.x)+(canInteract?'<button class="cmlk'+(con?' on':'')+'" data-clk="'+esc(cid)+'" data-g="'+(isGroup?1:0)+'">'+ic('#i-thumb')+(cln?'<b class="n">'+cln+'</b>':'')+'</button>':'')+'</div>'}).join('');
+ const emos=(typeof E!=='undefined'&&E)?E:['\u{1F44D}','\u{2764}\u{FE0F}','\u{1F602}','\u{1F62E}','\u{1F622}','\u{1F621}'];
+ const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const cid=en[0],c=en[1];const store2=isGroup?D.grx:S.rx;const clk=cid+'_'+kk(me.id);const cln=Object.values(store2).filter(function(r){return r.pid===cid}).length;const myr=store2[clk];return '<div class="cmp"><span class="pgx-ulink" data-uopen="'+esc(c.uid)+'">'+avHtml(pname(c.uid),null,'pgx-cav')+'<b>'+esc(pname(c.uid))+'</b></span> '+esc(c.x)+(canInteract?'<button class="cmlk'+(myr?' on':'')+'" data-cpk="'+esc(cid)+'" data-g="'+(isGroup?1:0)+'" aria-label="تفاعل">'+(myr?'<span class="emo">'+myr.e+'</span>':ic('#i-thumb'))+(cln?'<b class="n">'+cln+'</b>':'')+'</button><span class="cmrxs" hidden>'+emos.map(function(e){return '<button data-ce="'+esc(cid)+'" data-e="'+e+'" data-g="'+(isGroup?1:0)+'"'+(myr&&myr.e===e?' class="on"':'')+'>'+e+'</button>'}).join('')+'</span>':'')+'</div>'}).join('');
  return '<div class="pgx-post">'+author+
   (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
   '<div class="pgx-actions">'+(canInteract?'<button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">'+ic('#i-thumb')+'<span>\u062a\u0641\u0627\u0639\u0644</span>'+(likes.length?'<b class="n">'+likes.length+'</b>':'')+'</button>':'<span class="pgx-stat">'+ic('#i-thumb')+likes.length+'</span>')+
@@ -3870,10 +3880,10 @@ async function toggleLike(pid,isGroup){
  else{const v={pid:pid,uid:me.id,e:'👍',ts:Date.now()};await putDoc(col,k,v);store[k]=v}
  snd2('like');rerender();
 }
-async function toggleCmLike(cid,isGroup){
+async function reactComment(cid,isGroup,em){
  const col=isGroup?'grx':'rx',store=isGroup?D.grx:S.rx,k=cid+'_'+kk(me.id);
- if(store[k]){await delDoc(col,k);delete store[k]}
- else{const v={pid:cid,uid:me.id,e:'👍',ts:Date.now()};const r=await putDoc(col,k,v);if(r.error){toast('تعذّر الإعجاب');return}store[k]=v}
+ if(store[k]&&store[k].e===em){await delDoc(col,k);delete store[k]}
+ else{const v={pid:cid,uid:me.id,e:em,ts:Date.now()};const r=await putDoc(col,k,v);if(r.error){toast('تعذّر التفاعل');return}store[k]=v}
  snd2('like');rerender();
 }
 async function sendComment(pid,isGroup){
@@ -4117,7 +4127,8 @@ function bind(){
   else if(x=t.closest('[data-pguf]')){await toggleFollowPage(x.dataset.pguf)}
   else if(x=t.closest('[data-grj]')){await joinGroup(x.dataset.grj)}
   else if(x=t.closest('[data-grlv]')){await leaveGroup(x.dataset.grlv)}
-  else if(x=t.closest('[data-clk]')){await toggleCmLike(x.dataset.clk,x.dataset.g==='1')}
+  else if(x=t.closest('[data-cpk]')){const cmp=x.closest('.cmp');const r=cmp&&cmp.querySelector('.cmrxs');if(r)r.hidden=!r.hidden}
+  else if(x=t.closest('[data-ce]')){await reactComment(x.dataset.ce,x.dataset.g==='1',x.dataset.e)}
   else if(x=t.closest('[data-cmt]')){const pid2=x.dataset.cmt;CMOPEN[pid2]=!CMOPEN[pid2];const card=x.closest('.pgx-post');const list=card&&card.querySelector('.pgx-cms');if(list){list.hidden=!CMOPEN[pid2];if(CMOPEN[pid2]){const inp=card.querySelector('.pgx-cmrow input');inp&&inp.focus()}}}
   else if(x=t.closest('[data-like]')){await toggleLike(x.dataset.like,x.dataset.g==='1')}
   else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1')}
