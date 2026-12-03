@@ -1746,7 +1746,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.9</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.10</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3922,8 +3922,8 @@ async function reactComment(cid,isGroup,em){
  else{const v={pid:cid,uid:me.id,e:em,ts:Date.now()};const r=await putDoc(col,k,v);if(r.error){toast('تعذّر التفاعل');return}store[k]=v}
  snd2('like');rerender();
 }
-async function sendComment(pid,isGroup){
- const inp=$('#cmi-'+CSS.escape(pid));const v=(inp.value||'').trim();if(!v)return;
+async function sendComment(pid,isGroup,card){
+ const inp=(card&&card.querySelector('.pgx-cmrow input'))||$('#cmi-'+CSS.escape(pid));if(!inp)return;const v=(inp.value||'').trim();if(!v)return;
  const col=isGroup?'gcm':'cm',store=isGroup?D.gcm:S.cm,id=rid();
  const d={pid:pid,uid:me.id,x:v,ts:Date.now()};
  const r=await putDoc(col,id,d);if(r.error){toast('تعذّر إرسال التعليق');return}
@@ -4168,7 +4168,7 @@ function bind(){
   else if(x=t.closest('[data-cmt]')){const pid2=x.dataset.cmt;CMOPEN[pid2]=!CMOPEN[pid2];const card=x.closest('.pgx-post');const list=card&&card.querySelector('.pgx-cms');if(list){list.hidden=!CMOPEN[pid2];if(CMOPEN[pid2]){const inp=card.querySelector('.pgx-cmrow input');inp&&inp.focus()}}}
   else if(x=t.closest('[data-pk]')){const card=x.closest('.pgx-post');const r=card&&card.querySelector('.pgx-rxs');if(r)r.hidden=!r.hidden}
   else if(x=t.closest('[data-pe]')){await reactPost(x.dataset.pe,x.dataset.g==='1',x.dataset.e)}
-  else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1')}
+  else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1',x.closest('.pgx-post'))}
   else if(x=t.closest('[data-pdel]')){if(confirm('تحذف المنشور ده؟'))await deletePost(x.dataset.pdel,x.dataset.g==='1')}
   else if(x=t.closest('[data-pgadm]')){const k=x.dataset.pgadm;const r=await rpcCall('pg_set_role',{p_pg:cur.pg,p_member:D.pgm[k].uid,p_role:'admin'});if(r.error)return;D.pgm[k].role='admin';if(DEMO)await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
   else if(x=t.closest('[data-pgunadm]')){const k=x.dataset.pgunadm;const r=await rpcCall('pg_set_role',{p_pg:cur.pg,p_member:D.pgm[k].uid,p_role:'follower'});if(r.error)return;D.pgm[k].role='follower';if(DEMO)await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
