@@ -1405,6 +1405,14 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .plink{color:var(--pf-tx2);background:none;border:0;font:inherit;font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px;padding:8px 9px}
 #v-profile .plink .si{width:16px;height:16px}
 #v-profile .pstats{display:none!important}
+/* v83: نظرة عامة مدمجة — بطاقة معلومات رفيعة بدل الأكورديونات */
+#v-profile .pcard2{background:var(--pf-glass);border:1px solid var(--pf-brd);border-radius:14px;margin:12px 14px 4px;padding:4px 6px}
+#v-profile .pcard2 .pabout{padding:4px 10px 2px;color:var(--pf-tx2);font-size:12.5px}
+#v-profile .pcard2 .pabout .row{display:flex;justify-content:space-between;padding:5px 2px}
+#v-profile .pcard2 .plinks2{padding:0 4px 4px}
+#v-profile .pcard2 .plinks2 .lrow{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px 8px;border-radius:10px;color:var(--pf-tx);font-size:12.5px;cursor:pointer;text-align:right}
+#v-profile .pcard2 .pconns{padding:6px 8px 8px}
+#v-profile #pane-ov>.sec:last-child{margin-top:8px}
 
 /* ===== v73: مقياس خط واضح على مستوى التطبيق + سطوح هادية — v72: طبقة زجاج على مستوى التطبيق — نفس فكرة v71 بس أهدأ: سطوح أغمق وأقل شفافية، خلفيات خافتة ===== */
 /* خلفية خفيفة جدًا ورا الكروت */
@@ -1711,7 +1719,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v82.2</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v83</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1757,11 +1765,9 @@ nav button:active,.st:active{transform:scale(.88)}
   </div>
   <div class="ptabs" id="ptabs"><button data-pt="ov" class="on">نظرة عامة</button><button data-pt="show">العرض</button><button data-pt="ins">إحصاءات</button><button data-pt="echo">أصداء</button><button data-pt="coll">مجموعات</button></div>
   <div id="pane-ov">
-    <div class="sec"><div class="sech"><b>العرض</b><span class="snav"><button type="button" data-sh="1" aria-label="التالي">‹</button><button type="button" data-sh="-1" aria-label="السابق">›</button></span></div><div class="shwrap" id="showcase"></div></div>
-    <details class="pcol"><summary>عنه</summary><div class="pabout" id="pabout"></div></details>
-    <details class="pcol"><summary>روابط سريعة</summary><div class="plinks2" id="plinks2"></div></details>
-    <details class="pcol"><summary>المتابعون</summary><div class="pconns" id="pconns"></div></details>
-    <details class="pcol" open><summary>المنشورات</summary><div id="mineT" hidden></div><div id="mine"></div></details>
+    <div class="sec" id="shsec" hidden><div class="sech"><b>العرض</b><span class="snav"><button type="button" data-sh="1" aria-label="التالي">‹</button><button type="button" data-sh="-1" aria-label="السابق">›</button></span></div><div class="shwrap" id="showcase"></div></div>
+    <div class="pcard2" id="aboutCard"><div class="pabout" id="pabout"></div><div class="plinks2" id="plinks2" hidden></div><div class="pconns" id="pconns" hidden></div></div>
+    <div class="sec"><div class="sech"><b>المنشورات</b></div><div id="mineT" hidden></div><div id="mine"></div></div>
   </div>
   <div id="pane-show" hidden><div class="showh">العرض<small>صور وفيديوهات من منشوراته</small></div><div id="album" class="alb"></div></div>
   <div id="pane-ins" hidden><div id="ins"></div></div>
@@ -2193,8 +2199,8 @@ function paint(force){
  $('#pstats').innerHTML=isMe?`<button class="st-i" data-st="in"><b>${fc}</b><small>متابع</small></button><button class="st-i" data-st="out"><b>${fg}</b><small>أتابعهم</small></button><div class="st-i"><b>${mine.length}</b><small>منشورات</small></div>`:`<div class="st-i"><b>${mine.length}</b><small>منشورات</small></div><div class="st-i"><b>${(N[pu]&&N[pu].private)?'خاص':'عام'}</b><small>الحساب</small></div>`;
  $('#editMe').hidden=!isMe;try{if(window.profxRender)profxRender(pu,isMe,mine,fc,fg)}catch(pxe){}
  try{$$('#pstats .st-i[data-st]').forEach(function(b){b.style.cursor='pointer';b.onclick=function(){var t=b.dataset.st,k=t==='in'?'#flIn':'#flOut';var e=$(k);if(e)e.click()}})}catch(e){}
- $('#pabout').innerHTML=`<b>${esc(nm(pu))}</b><div class="row"><span>نوع الحساب</span><span>${((pu===me.id?me.private:(N[pu]&&N[pu].private))?'خاص':'عام')}</span></div><div class="row"><span>المنشورات</span><span>${mine.length}</span></div>`+(isMe?`<div class="row"><span>المتابعون</span><span>${fc}</span></div><div class="row"><span>أتابعهم</span><span>${fg}</span></div>`:'');
- if(isMe){let ab='';if(me.bio)ab+='<div class="pabio">'+esc(me.bio)+'</div>';if(me.link)ab+='<a class="pabio plink" href="'+esc(me.link)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+esc(me.link)+'</a>';if(ab){const bb=$('#pabout').querySelector('b');if(bb)bb.insertAdjacentHTML('afterend',ab);else $('#pabout').insertAdjacentHTML('afterbegin',ab)}}
+ $('#pabout').innerHTML=`<div class="row"><span>نوع الحساب</span><span>${((pu===me.id?me.private:(N[pu]&&N[pu].private))?'خاص':'عام')}</span></div>`;
+
  if(!isMe){const b=$('#ofw');b.dataset.u=pu;b.textContent=fbLabel(pu);b.classList.toggle('g',fwState(pu)!=='none')}
  const nts=[];
  Object.values(S.rx).forEach(r=>{const p=S.posts[r.pid];if(p&&p.uid===me.id&&r.uid!==me.id)nts.push({k:'rx',ts:r.ts,u:r.uid,pid:r.pid,t:`تفاعل ${r.e} مع منشورك`})});
@@ -4277,8 +4283,9 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
   var sh=$('#showcase');
   if(sh){
     var mediaPosts=mine.filter(function(m){return m[1].m&&!m[1].rp});
-    if(!mediaPosts.length){sh.innerHTML='<div class="card" style="color:var(--pf-tx2);text-align:center;padding:16px;grid-row:span 2">لا توجد وسائط بعد</div>'}
-    else sh.innerHTML=mediaPosts.map(function(m){
+    var shsec=document.querySelector('#shsec');
+    if(!mediaPosts.length){if(shsec)shsec.hidden=true}
+    else{if(shsec)shsec.hidden=false;sh.innerHTML=mediaPosts.map(function(m){
       var p=m[1],id=m[0];
       var img=(p.m.k==='i'&&typeof MU==='function')?MU(p.m.id):'';
       var rx=Object.values(S.rx||{}).filter(function(r){return r.pid===id}).length;
@@ -4294,7 +4301,7 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
         '<div class="shcap">'+escx(cap)+'</div>'+
         '<div class="shct">'+(views!==null?'<span>👁 '+views+'</span>':'')+'<span>❤ '+rx+'</span><span>💬 '+cm+'</span><span class="sv">🔖</span></div>'+
       '</div>';
-    }).join('');
+    }).join('')}
   }
 
   /* --- روابط سريعة --- */
@@ -4304,8 +4311,8 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
     var rows='';
     if(link2)rows+='<button class="lrow" data-go="'+escx(link2)+'">🔗 <a href="'+escx(link2)+'" target="_blank" rel="noopener nofollow" dir="ltr">'+escx(link2.replace(/^https?:\/\//,''))+'</a></button>';
     if(isMe)rows+='<button class="lrow" data-act="story"><svg class="si"><use href="#i-plus"/></svg> إضافة إلى القصة</button><button class="lrow" data-act="dash"><svg class="si"><use href="#i-chart"/></svg> لوحة معلومات منشئي المحتوى</button><button class="lrow" data-act="saved"><svg class="si"><use href="#i-share"/></svg> العناصر المحفوظة</button>';
-    if(demo&&!link2)rows+='<div class="none">xocial.com/u/demo (رابط تجريبي)</div>';
-    pl.innerHTML=rows||'<div class="none">لا توجد روابط بعد</div>';
+    pl.hidden=!rows;
+    pl.innerHTML=rows;
     pl.querySelectorAll('.lrow[data-act]').forEach(function(x){x.onclick=function(){
       var a=x.dataset.act;
       if(a==='dash'){var d=$('#dash');if(d){d.hidden=false;d.click()}else if(typeof openDash==='function')openDash()}
@@ -4318,8 +4325,8 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
   var pc=$('#pconns');
   if(pc){
     var ins2=fo.filter(function(f){return f.b===pu&&f.st!=='pending'}).slice(0,8);
-    if(!ins2.length)pc.innerHTML='<div class="none">لا يوجد متابعون ظاهرون بعد</div>';
-    else pc.innerHTML=ins2.map(function(f){
+    pc.hidden=!ins2.length;
+    if(ins2.length)pc.innerHTML=ins2.map(function(f){
       var u=f.a;
       var avh=(typeof av==='function')?av(u,'xs'):'';
       return '<span class="cn" data-u="'+escx(u)+'">'+avh+'<b>'+escx(nm(u))+'</b></span>';
