@@ -1699,6 +1699,8 @@ nav button:active,.st:active{transform:scale(.88)}
 .cmsheet{max-height:88vh;display:flex;flex-direction:column}
 .cmsheet .cmlist{overflow-y:auto;min-height:100px;max-height:58vh;margin:10px 0;padding:0 2px}
 .cmsheet input{flex:1;background:var(--card2);border:0;border-radius:18px;padding:10px 14px;color:var(--tx);font:inherit;outline:0}
+/* v80: notification sections */
+.nsec{padding:10px 16px 4px;font-size:13px;font-weight:700;color:var(--tx2)}
 
 </style>
 </head>
@@ -1709,7 +1711,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v80</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v81</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2201,7 +2203,7 @@ function paint(force){
  Object.values(S.fw).forEach(f=>{if(f.a===me.id&&f.st==='ok'&&f.ats)nts.push({k:'fa',ts:f.ats,u:f.b,t:'قبل طلب متابعتك ✅'})});
  nts.sort((a,b)=>b.ts-a.ts);
  const nv=nts.filter(n=>NF==='all'||n.k===NF||(NF==='fr'&&n.k==='fa')),nc=k=>k==='all'?nts.length:nts.filter(n=>k==='fr'?(n.k==='fr'||n.k==='fa'):n.k===k).length;
-  $('#v-notifs').innerHTML='<div class="card"><b>الإشعارات</b></div><div class="ntabs">'+[['all','الكل'],['rx','الإعجابات'],['cm','التعليقات'],['fr','الطلبات']].map(([k,l])=>`<button data-nf="${k}" class="${NF===k?'on':''}">${l}${nc(k)?` (${nc(k)})`:''}</button>`).join('')+'</div>'+(nv.map(n=>`<div class="row"${n.pid?` data-npost="${esc(n.pid)}" style="cursor:pointer"`:''}${n.cid?` data-ncomment="${esc(n.cid)}"`:''}><span class="ulink" data-uid="${esc(n.u)}">${av(n.u)}</span><div><b>${esc(nm(n.u))}</b> ${esc(n.t)}<small>${ago(n.ts)}</small></div>${n.k==='fr'?`<span class="rqb"><button class="btn rqa" data-id="${esc(n.id)}">قبول</button><button class="btn g rqd" data-id="${esc(n.id)}">رفض</button></span>`:''}</div>`).join('')||'<div class="card" style="color:var(--tx2)">لا توجد إشعارات'+(NF==='all'?'':' في هذا القسم')+'</div>');
+  $('#v-notifs').innerHTML='<div class="card"><b>الإشعارات</b></div><div class="ntabs">'+[['all','الكل'],['rx','الإعجابات'],['cm','التعليقات'],['fr','الطلبات']].map(([k,l])=>`<button data-nf="${k}" class="${NF===k?'on':''}">${l}${nc(k)?` (${nc(k)})`:''}</button>`).join('')+'</div>'+(()=>{const _sn=window._prevSN||0;const _row=n=>`<div class="row"${n.pid?` data-npost="${esc(n.pid)}" style="cursor:pointer"`:''}${n.cid?` data-ncomment="${esc(n.cid)}"`:''}><span class="ulink" data-uid="${esc(n.u)}">${av(n.u)}</span><div><b>${esc(nm(n.u))}</b> ${esc(n.t)}<small>${ago(n.ts)}</small></div>${n.k==='fr'?`<span class="rqb"><button class="btn rqa" data-id="${esc(n.id)}">قبول</button><button class="btn g rqd" data-id="${esc(n.id)}">رفض</button></span>`:''}</div>`;const _nw=nv.filter(n=>n.ts>_sn),_old=nv.filter(n=>n.ts<=_sn);const _h=(_nw.length?'<div class="nsec">جديدة</div>'+_nw.map(_row).join(''):'')+(_old.length?'<div class="nsec">قديمة</div>'+_old.map(_row).join(''):'');return _h||'<div class="card" style="color:var(--tx2)">لا توجد إشعارات'+(NF==='all'?'':' في هذا القسم')+'</div>'})();
  bd($('#bellBtn i'),nts.filter(n=>n.ts>ls('seenN')).length);
  bd($('#msgBtn i'),Object.values(S.ms).filter(m=>m.to===me.id&&m.ts>ls('seenM')).length);
  $('#v-friends').innerHTML='<div class="card inv"><b><svg class="si s20"><use href="#i-mega"/></svg> اقترح Xocial لأصحابك</b><p>ادعُ أصدقاءك عشان يلاقوك ويتابعوك.</p><button class="btn" id="inviteBtn2">دعوة صديق</button></div><div class="card"><b>أشخاص قد تعرفهم</b></div>'+(PEOPLE.slice().sort((a,b)=>(fwState(a.id)==='none'?0:1)-(fwState(b.id)==='none'?0:1)).map(p=>rowFollow(p.id)).join('')||'<div class="card" style="color:var(--tx2)">لا يوجد مستخدمون آخرون بعد. شارك الرابط مع أصحابك ليظهروا هنا.</div>');
@@ -2275,7 +2277,7 @@ document.addEventListener('keydown',e=>{
  else if(e.target.id==='chInp')sendMsg();
 });
 $('#sv').onclick=e=>{if(!e.target.closest('video')){$('#sv').hidden=true;$('#sv').innerHTML=''}};
-function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs')ls('seenN',Date.now());if(t==='friends')loadPeople();draw()}
+function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs'){window._prevSN=ls('seenN');ls('seenN',Date.now());}if(t==='friends')loadPeople();draw()}
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 document.addEventListener('click',e=>{const g=e.target.closest('.sc [data-go]');if(g)go(g.dataset.go)});
 $('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rail"><button>❤️<small>${124-i*37}</small></button><button>💬<small>${18-i*6}</small></button><button>↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw">متابعة</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('');
