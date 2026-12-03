@@ -4019,7 +4019,7 @@ function pcolor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>
 function avHtml(name,av,cls){const u=murl(av);if(u)return '<img class="'+cls+'" src="'+u+'" alt="">';
  return '<span class="'+cls+' pgx-avl" style="background:'+pcolor(name||'؟')+'">'+esc((name||'؟').trim()[0]||'؟')+'</span>'}
 function ago(ts){const d=Date.now()-(ts||0);if(d<6e4)return 'الآن';if(d<36e5)return Math.floor(d/6e4)+' د';if(d<864e5)return Math.floor(d/36e5)+' س';return Math.floor(d/864e5)+' يوم'}
-const VMAX=20*1024*1024;let UPERR='';
+const VMAX=50*1024*1024;let UPERR='';
 function mb(n){return (n/1048576).toFixed(1).replace(/\.0$/,'')}
 async function upMedia(f){const ext=((f.type||'').split('/')[1]||'jpg').replace(/[^a-z0-9]/gi,'').slice(0,5)||'jpg';
  const path=me.id+'/'+rid()+'.'+ext;UPERR='';
@@ -4207,7 +4207,7 @@ function renderPageDetail(){
  acts+='</div>';
  let composer='';
  if(role==='owner'||role==='admin')composer='<div class="pgx-composer"><textarea id="pgxTxt" placeholder="انشر باسم '+esc(p.name)+'..."></textarea>'+
-  '<div class="pgx-crow"><button id="pgxImg">📷 صورة / 🎬 فيديو</button><span id="pgxPrev"></span><button class="pgx-btn" id="pgxPub">نشر</button></div><small class="pgx-vhint">الفيديو (لحد 20 ميجا) بيظهر في الريلز لأن الصفحة عامة.</small></div>';
+  '<div class="pgx-crow"><button id="pgxImg">📷 صورة / 🎬 فيديو</button><span id="pgxPrev"></span><button class="pgx-btn" id="pgxPub">نشر</button></div><small class="pgx-vhint">الفيديو (لحد 50 ميجا) بيظهر في الريلز لأن الصفحة عامة.</small></div>';
  const posts=Object.entries(S.posts||{}).filter(([,x])=>x.pg===cur.pg).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
  el.innerHTML='<button class="pgx-back" id="pgBack">→ رجوع</button>'+head+acts+composer+
   (posts.length?posts.map(function(en){return postCard(en[0],en[1],false)}).join(''):'<div class="pgx-empty">مفيش منشورات لسه</div>');
@@ -4241,7 +4241,7 @@ function renderGroupDetail(){
  let body='';
  if(member){
   body='<div class="pgx-composer"><textarea id="pgxTxt" placeholder="اكتب منشور في الجروب..."></textarea>'+
-   '<div class="pgx-crow"><button id="pgxImg">📷 صورة / 🎬 فيديو</button><span id="pgxPrev"></span><button class="pgx-btn" id="pgxPub">نشر</button></div><small class="pgx-vhint">'+(g.priv==='private'?'الفيديو (لحد 20 ميجا) بيظهر لأعضاء الجروب بس، ومش بيظهر في الريلز لأن الجروب مقفول.':'الفيديو (لحد 20 ميجا) بيظهر في الريلز لأن الجروب عام.')+'</small></div>';
+   '<div class="pgx-crow"><button id="pgxImg">📷 صورة / 🎬 فيديو</button><span id="pgxPrev"></span><button class="pgx-btn" id="pgxPub">نشر</button></div><small class="pgx-vhint">'+(g.priv==='private'?'الفيديو (لحد 50 ميجا) بيظهر لأعضاء الجروب بس، ومش بيظهر في الريلز لأن الجروب مقفول.':'الفيديو (لحد 50 ميجا) بيظهر في الريلز لأن الجروب عام.')+'</small></div>';
  }
  if(canSee){
   const posts=Object.entries(D.gp).filter(([,x])=>x.gr===cur.gr).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
@@ -4272,7 +4272,7 @@ async function publish(){
  const pb=$('#pgxPub');if(pb&&pb.disabled)return;
  if(PFILE){const isV=(PFILE.type||'').startsWith('video');if(pb){pb.disabled=true;pb.textContent=isV?'جاري رفع الفيديو...':'جاري الرفع...'}
   m=await upMedia(PFILE);
-  if(!m){if(pb){pb.disabled=false;pb.textContent='نشر'}toast(UPERR==='size'?'الملف أكبر من الحد المسموح (20 ميجا). قصّه أو اختار أصغر':(UPERR==='type'?'نوع الملف مش مدعوم':'فشل رفع الملف. جرّب تاني'));return}}
+  if(!m){if(pb){pb.disabled=false;pb.textContent='نشر'}toast(UPERR==='size'?'الملف أكبر من الحد المسموح (50 ميجا). قصّه أو اختار أصغر':(UPERR==='type'?'نوع الملف مش مدعوم':'فشل رفع الملف. جرّب تاني'));return}}
  const d={uid:me.id,x:v,ts:Date.now()};if(m)d.m=m;
  const id=rid();
  const onPage=$('#v-page')&&!$('#v-page').hidden;
@@ -4441,7 +4441,7 @@ function bind(){
   else if(x=t.closest('#pgxImg')){pickFile(f=>{const ty=f.type||'',isV=ty.startsWith('video'),isI=ty.startsWith('image');
    if(!isV&&!isI){toast('اختار صورة أو فيديو');return}
    if(isV&&!/^video\/(mp4|webm|quicktime)$/.test(ty)){toast('صيغة الفيديو مش مدعومة. استخدم MP4 أو MOV أو WebM');return}
-   if(f.size>VMAX){toast('الملف أكبر من 20 ميجا ('+mb(f.size)+' ميجا). قصّه أو اختار أصغر');return}
+   if(f.size>VMAX){toast('الملف أكبر من 50 ميجا ('+mb(f.size)+' ميجا). قصّه أو اختار أصغر');return}
    PFILE=f;$('#pgxPrev').textContent=(isV?'🎬 ':'🖼️ ')+f.name+' · '+mb(f.size)+' ميجا'})}
   else if(x=t.closest('[data-file]')){pickFile(f=>{if(x.dataset.file==='pfAv'||x.dataset.file==='gfAv')FAV=f;else FCV=f;const s=$('#'+x.dataset.file+'Name');if(s)s.textContent=f.name})}
   else if(x=t.closest('.pgx-card[data-pg]')){cur.pg=x.dataset.pg;go('page');renderPageDetail()}
