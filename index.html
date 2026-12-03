@@ -770,8 +770,8 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
   background-size:cover;background-position:center;background-color:var(--card2);
   z-index:2;
 }
-#avBtn{left:calc(50% + 24px)!important;bottom:-50px!important;width:30px!important;height:30px!important;border:3px solid var(--bg)!important;background:var(--bl)!important}
-#avBtn .si{width:16px;height:16px}
+/* v85.4: شيلنا تموضع زرار الكاميرا القديم (كان بيبعده 50px تحت الأفاتار فوق الاسم) — التموضع الصح من profilex.css على زاوية الأفاتار */
+
 
 #v-profile .pf{text-align:center;padding:56px 14px 0}
 #v-profile .pf h2{font-size:20px;font-weight:800;letter-spacing:-.2px}
@@ -1742,7 +1742,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.3</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.4</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
