@@ -2293,8 +2293,6 @@ document.addEventListener('touchstart',e=>{
   const tn=el.tagName;
   if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||el.isContentEditable){_tsok=false;return}
   if(el.scrollWidth>el.clientWidth+4){_tsok=false;return}
-  const ox=getComputedStyle(el).overflowX;
-  if(ox==='auto'||ox==='scroll'){_tsok=false;return}
  }
  if(($('#pg')&&!$('#pg').hidden)||($('#chat')&&!$('#chat').hidden)||($('#dsh')&&!$('#dsh').hidden)||($('#svw')&&!$('#svw').hidden)||($('#sv')&&!$('#sv').hidden)||$('#ov').classList.contains('show')||$('#drawer').classList.contains('show'))_tsok=false;
  const _cv=[...document.querySelectorAll('.view')].find(v=>!v.hidden);
