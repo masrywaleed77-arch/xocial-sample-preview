@@ -3200,8 +3200,9 @@ window.XV=xvOpen; /* للاختبار */
       v.insertBefore(b,v.firstChild);
     }
     var st=state();
-    if(st==='unsup'){b.hidden=true;return}
-    b.hidden=false;
+    if(st==='unsup'){if(!b.hidden)b.hidden=true;return}
+    if(b.dataset.st===st&&!b.hidden)return; /* ممنوع إعادة الرسم بدون تغيير — بيعمل حلقة mutations */
+    b.dataset.st=st;b.hidden=false;
     if(st==='ios-install'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات</b><small>على آيفون: ضيف التطبيق للشاشة الرئيسية الأول (مشاركة ← Add to Home Screen) وبعدين فعّل الإشعارات من هنا</small></div>';return}
     if(st==='denied'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات مقفولة</b><small>فعّلها من إعدادات المتصفح للموقع ده لو حابب توصلك</small></div>';return}
     if(st==='granted'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات مفعّلة على جهازك ✅</b><small>الاستقبال الفعلي هيكتمل بعد تجهيز السيرفر (خطوة جاية)</small></div>';return}
