@@ -733,6 +733,11 @@ header .xprev{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.0
 .xr-empty{padding:90px 24px;text-align:center;color:var(--tx2,#9aa3b2);font-size:14px;line-height:2}
 .pgx-vhint{display:block;margin-top:6px;color:var(--tx2,#8b95a5);font-size:11.5px;line-height:1.7}
 
+/* v90 preview — إظهار زر حسّن صياغتي (كان مخفي بقاعدة !important في القاعدة الأساسية) */
+body #aiBtn{display:block!important}
+body #undoAi:not([hidden]){display:block!important}
+body #aiBtn[disabled]{opacity:.6}
+
 /* ===== عائلة أيقونات واحدة: شبكة 24، سماكة 1.75، نهايات دائرية، outline فقط ===== */
 .si{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;pointer-events:none;margin:0}
 .si.s20{width:20px;height:20px}
@@ -1854,7 +1859,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v89.2 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3316,6 +3321,48 @@ window.XV=xvOpen; /* للاختبار */
   });
   try{mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(paint,600)});else setTimeout(paint,600);
+})();
+
+/* v90 preview — حسّن صياغتي (Edge Function ai-rewrite على Cloudflare Workers AI) */
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var AIC='<svg class="si s20"><use href="#i-spark"/></svg> حسّن صياغتي';
+  var busy=false;
+  function msg(code,max){
+    var m={short:'اكتب نص أطول شوية الأول',user_limit:'خلّصت محاولات النهارده ('+(max||10)+'). جرب بكرة',global_limit:'الخدمة وصلت حدها لليوم. جرب بكرة',auth:'سجّل دخول الأول',not_configured:'الخدمة لسه مش متفعّلة',upstream:'الخدمة مش متاحة دلوقتي، جرب بعد شوية'};
+    return m[code]||'حصلت مشكلة، جرب تاني';
+  }
+  function demoRewrite(v){
+    return v.replace(/\s+/g,' ').replace(/([!؟?.،,])\1+/g,'$1').trim();
+  }
+  var b=$('#aiBtn'),u=$('#undoAi');
+  if(!b)return;
+  b.onclick=async function(){
+    if(busy)return;
+    var ta=$('#newTxt'),v=(ta.value||'').trim();
+    if(!v)return window.toast('اكتب فكرتك الأول');
+    if(v.length<8)return window.toast(msg('short'));
+    busy=true;b.disabled=true;b.textContent='جاري التحسين...';
+    var t=null;
+    try{
+      if(DEMO){
+        await new Promise(function(r){setTimeout(r,500)});
+        t=demoRewrite(v);window.toast('وضع تجريبي: النتيجة محاكاة بسيطة، مش ذكاء اصطناعي حقيقي');
+      }else{
+        var r=await sb.functions.invoke('ai-rewrite',{body:{text:v.slice(0,2000)}});
+        if(r.error){
+          var code='',mx=0;
+          try{var j=await r.error.context.json();code=j.code;mx=j.max}catch(e){}
+          window.toast(msg(code,mx));
+        }else if(r.data&&r.data.text){t=r.data.text}
+        else window.toast(msg('upstream'));
+      }
+    }catch(e){window.toast(msg('upstream'))}
+    busy=false;b.disabled=false;b.innerHTML=AIC;
+    if(t&&t!==v){window._aiOrig=v;ta.value=t;u.hidden=false}
+    else if(t===v&&!DEMO)window.toast('النص كويس زي ما هو');
+  };
+  u.onclick=function(){$('#newTxt').value=window._aiOrig||'';u.hidden=true};
 })();
 
 </script>
