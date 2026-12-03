@@ -1153,7 +1153,8 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .pgx-post>div:first-child{display:flex;align-items:center;gap:10px}
 .pgx-post>div:first-child small{display:block;color:var(--tx2)}
 .pgx-post p{margin:10px 0;font-size:15px;line-height:1.8;white-space:pre-wrap}
-.pgx-media{width:100%;border-radius:12px;margin-top:6px;max-height:420px;object-fit:cover}
+.pgx-media{width:calc(100% + 24px);border-radius:0;margin:6px -12px 0;max-height:420px;object-fit:cover}
+.pgx-feedcard .pgx-media{width:100%;margin:6px 0 0}
 .pgx-actions{display:flex;align-items:center;gap:14px;margin-top:10px;color:var(--tx2)}
 .pgx-actions button{background:none;border:0;color:var(--tx2);font-size:15px;padding:4px 8px;border-radius:8px}
 .pgx-actions button.on{color:var(--bl);font-weight:700;background:var(--card2)}
@@ -1439,6 +1440,11 @@ article .pgx-fsrc{padding:0 0 8px}
 #v-profile .pcard2 .plinks2 .lrow{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px 8px;border-radius:10px;color:var(--pf-tx);font-size:12.5px;cursor:pointer;text-align:right}
 #v-profile .pcard2 .pconns{padding:6px 8px 8px}
 #v-profile #pane-ov>.sec:last-child{margin-top:8px}
+
+/* v85.11 — full-bleed post images in profile (restore Walid's full-bleed) */
+#v-profile .sec:has(#mine){margin-inline:0}
+#v-profile #mine{padding-inline:0}
+#v-profile article.card{margin:12px -12px;border-radius:0;border:0;border-bottom:1px solid var(--pf-brd);background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ===== v73: مقياس خط واضح على مستوى التطبيق + سطوح هادية — v72: طبقة زجاج على مستوى التطبيق — نفس فكرة v71 بس أهدأ: سطوح أغمق وأقل شفافية، خلفيات خافتة ===== */
 /* خلفية خفيفة جدًا ورا الكروت */
@@ -1746,7 +1752,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.10</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.11</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
