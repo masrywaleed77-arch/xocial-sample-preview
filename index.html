@@ -3887,7 +3887,6 @@ function postCard(pid,p,isGroup,canInteract){
  if(p.m&&p.m.id){const u=murl(p.m.id);if(u)media=p.m.k==='v'?'<video class="pgx-media" src="'+u+'" controls></video>':'<img class="pgx-media" src="'+u+'" alt="">'}
  const canDel=p.uid===me.id||(isGroup&&canModerate(cur.gr));
  const ic=function(h){return '<svg class="si s20" viewBox="0 0 24 24"><use href="'+h+'"/></svg>'};
- const emos=(typeof E!=='undefined'&&E)?E:['\u{1F44D}','\u{2764}\u{FE0F}','\u{1F602}','\u{1F62E}','\u{1F622}','\u{1F621}'];
  const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const cid=en[0],c=en[1];const store2=isGroup?D.grx:S.rx;const clk=cid+'_'+kk(me.id);const cln=Object.values(store2).filter(function(r){return r.pid===cid}).length;const myr=store2[clk];return '<div class="cmp"><span class="pgx-ulink" data-uopen="'+esc(c.uid)+'">'+avHtml(pname(c.uid),null,'pgx-cav')+'<b>'+esc(pname(c.uid))+'</b></span> '+esc(c.x)+(canInteract?'<button class="cmlk'+(myr?' on':'')+'" data-cpk="'+esc(cid)+'" data-g="'+(isGroup?1:0)+'" aria-label="تفاعل">'+(myr?'<span class="emo">'+myr.e+'</span>':ic('#i-thumb'))+(cln?'<b class="n">'+cln+'</b>':'')+'</button><span class="cmrxs" hidden>'+emos.map(function(e){return '<button data-ce="'+esc(cid)+'" data-e="'+e+'" data-g="'+(isGroup?1:0)+'"'+(myr&&myr.e===e?' class="on"':'')+'>'+e+'</button>'}).join('')+'</span>':'')+'</div>'}).join('');
  return '<div class="pgx-post">'+author+
   (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
