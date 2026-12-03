@@ -1198,6 +1198,11 @@ article .pgx-fsrc{padding:0 0 8px}
 .pgx-actions .pgx-del{margin-inline-start:auto;color:var(--tx2)}
 .pgx-cav{width:24px;height:24px;border-radius:50%;font-size:11px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .pgx-feedcard .cmp{margin:6px 0}
+/* v84: إعجاب على تعليقات منشورات الصفحات/الجروبات */
+.pgx-cms .cmlk{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--tx2);padding:2px 6px;margin-inline-start:6px;cursor:pointer;vertical-align:middle}
+.pgx-cms .cmlk .si{width:14px;height:14px}
+.pgx-cms .cmlk.on{color:#4db6a6}
+.pgx-cms .cmlk .n{background:var(--card2);border-radius:8px;padding:0 5px;font-size:11px;font-weight:700}
 
 /* ===== v73: نفس v72 (نفس الألوان الهادية والأحجام) — تايبوغرافي مريح: أوزان عادية للنصوص، الغامق للاسم وعناوين الأقسام بس، تباعد أسطر ~1.7، مسافات أوسع بين الصفوف ===== */
 #v-profile{
@@ -1719,7 +1724,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v83</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v84</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3851,8 +3856,8 @@ function postCard(pid,p,isGroup,canInteract){
  let media='';
  if(p.m&&p.m.id){const u=murl(p.m.id);if(u)media=p.m.k==='v'?'<video class="pgx-media" src="'+u+'" controls></video>':'<img class="pgx-media" src="'+u+'" alt="">'}
  const canDel=p.uid===me.id||(isGroup&&canModerate(cur.gr));
- const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const c=en[1];return '<div class="cmp"><span class="pgx-ulink" data-uopen="'+esc(c.uid)+'">'+avHtml(pname(c.uid),null,'pgx-cav')+'<b>'+esc(pname(c.uid))+'</b></span> '+esc(c.x)+'</div>'}).join('');
  const ic=function(h){return '<svg class="si s20" viewBox="0 0 24 24"><use href="'+h+'"/></svg>'};
+ const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const cid=en[0],c=en[1];const store2=isGroup?D.grx:S.rx;const clk=cid+'_'+kk(me.id);const cln=Object.values(store2).filter(function(r){return r.pid===cid}).length;const con=!!store2[clk];return '<div class="cmp"><span class="pgx-ulink" data-uopen="'+esc(c.uid)+'">'+avHtml(pname(c.uid),null,'pgx-cav')+'<b>'+esc(pname(c.uid))+'</b></span> '+esc(c.x)+(canInteract?'<button class="cmlk'+(con?' on':'')+'" data-clk="'+esc(cid)+'" data-g="'+(isGroup?1:0)+'">'+ic('#i-thumb')+(cln?'<b class="n">'+cln+'</b>':'')+'</button>':'')+'</div>'}).join('');
  return '<div class="pgx-post">'+author+
   (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
   '<div class="pgx-actions">'+(canInteract?'<button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">'+ic('#i-thumb')+'<span>\u062a\u0641\u0627\u0639\u0644</span>'+(likes.length?'<b class="n">'+likes.length+'</b>':'')+'</button>':'<span class="pgx-stat">'+ic('#i-thumb')+likes.length+'</span>')+
@@ -3863,6 +3868,12 @@ async function toggleLike(pid,isGroup){
  const col=isGroup?'grx':'rx',store=isGroup?D.grx:S.rx,k=pid+'_'+kk(me.id);
  if(store[k]){await delDoc(col,k);delete store[k]}
  else{const v={pid:pid,uid:me.id,e:'👍',ts:Date.now()};await putDoc(col,k,v);store[k]=v}
+ snd2('like');rerender();
+}
+async function toggleCmLike(cid,isGroup){
+ const col=isGroup?'grx':'rx',store=isGroup?D.grx:S.rx,k=cid+'_'+kk(me.id);
+ if(store[k]){await delDoc(col,k);delete store[k]}
+ else{const v={pid:cid,uid:me.id,e:'👍',ts:Date.now()};const r=await putDoc(col,k,v);if(r.error){toast('تعذّر الإعجاب');return}store[k]=v}
  snd2('like');rerender();
 }
 async function sendComment(pid,isGroup){
@@ -4106,6 +4117,7 @@ function bind(){
   else if(x=t.closest('[data-pguf]')){await toggleFollowPage(x.dataset.pguf)}
   else if(x=t.closest('[data-grj]')){await joinGroup(x.dataset.grj)}
   else if(x=t.closest('[data-grlv]')){await leaveGroup(x.dataset.grlv)}
+  else if(x=t.closest('[data-clk]')){await toggleCmLike(x.dataset.clk,x.dataset.g==='1')}
   else if(x=t.closest('[data-cmt]')){const pid2=x.dataset.cmt;CMOPEN[pid2]=!CMOPEN[pid2];const card=x.closest('.pgx-post');const list=card&&card.querySelector('.pgx-cms');if(list){list.hidden=!CMOPEN[pid2];if(CMOPEN[pid2]){const inp=card.querySelector('.pgx-cmrow input');inp&&inp.focus()}}}
   else if(x=t.closest('[data-like]')){await toggleLike(x.dataset.like,x.dataset.g==='1')}
   else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1')}
