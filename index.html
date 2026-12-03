@@ -1684,6 +1684,7 @@ body.hdhide nav{transform:translateY(110%)!important}
 .rl-au{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .rl-av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.85)}
 .rl-au b{font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.rl-fw.g{opacity:.7}
 .rl-fw{margin-inline-start:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
 #v-reels .reel p{margin:0;font-size:13.5px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.65);max-width:78%}
 .rl-prog{position:absolute;top:0;left:0;right:0;height:2.5px;background:rgba(255,255,255,.18);z-index:2}
@@ -1745,7 +1746,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.7</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.8</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2300,7 +2301,7 @@ document.addEventListener('click',e=>{
  const s=t.closest('[data-s]');if(s){const x=S.st[s.dataset.s];if(x){$('#sv').style.background=grads[x.g|0];$('#sv').innerHTML=`<b>${esc(nm(x.uid))}</b>${media(x.m)}<p>${esc(x.x)}</p>`;$('#sv').hidden=false}}
  const fc=t.closest('[data-f]');if(fc){FEED=fc.dataset.f;$$('.chips button').forEach(b=>b.classList.toggle('on',b===fc));draw()}
  const al=t.closest('[data-a]');if(al){const p=S.posts[al.dataset.a];if(p){$('#sv').style.background='#000';$('#sv').innerHTML=`${media(p.m)}<p>${esc(p.x)}</p>`;$('#sv').hidden=false}}
- const f=t.closest('[data-u]');if(f){const k=kk(me.id)+'_'+kk(f.dataset.u);S.fw[k]?del('fw',k):(put('fw',k,{a:me.id,b:f.dataset.u,ts:Date.now(),st:'pending'}),toast('اتبعت طلب متابعة لـ'+nm(f.dataset.u)))}
+ const f=t.closest('.fb[data-u],#ofw[data-u]');if(f){const k=kk(me.id)+'_'+kk(f.dataset.u);S.fw[k]?del('fw',k):(put('fw',k,{a:me.id,b:f.dataset.u,ts:Date.now(),st:'pending'}),toast('اتبعت طلب متابعة لـ'+nm(f.dataset.u)))}
  const r=t.closest('[data-n]');if(r){cur=r.dataset.n;$('#chList').hidden=true;$('#chThread').hidden=false;$('#chTitle').textContent=nm(cur);chPaint();$('#chMsgs').scrollTop=1e9;$('#chInp').focus()}
 });
 document.addEventListener('keydown',e=>{
@@ -2314,9 +2315,9 @@ $('#sv').onclick=e=>{if(!e.target.closest('video')){$('#sv').hidden=true;$('#sv'
 function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs'){window._prevSN=ls('seenN');ls('seenN',Date.now());}if(t==='friends')loadPeople();draw()}
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 document.addEventListener('click',e=>{const g=e.target.closest('.sc [data-go]');if(g)go(g.dataset.go)});
-window.renderReels=function(){const rlx=S.rlx||(S.rlx={});$('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;const my=rlx[i];return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rxs" hidden>${E.map(e=>`<button data-rle="${e}" data-rli="${i}">${e}</button>`).join('')}</div><div class="rl-rail"><button data-rli="${i}" class="${my?'on':''}">${my?my.e:'❤️'}<small>${124-i*37+(my?1:0)}</small></button><button>💬<small>${18-i*6}</small></button><button>↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw">متابعة</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('')};
+window.renderReels=function(){const rlx=S.rlx||(S.rlx={});$('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;const my=rlx[i];return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rxs" hidden>${E.map(e=>`<button data-rle="${e}" data-rli="${i}">${e}</button>`).join('')}</div><div class="rl-rail"><button data-rli="${i}" class="${my?'on':''}">${my?my.e:'❤️'}<small>${124-i*37+(my?1:0)}</small></button><button data-rcm="${i}">💬<small>${18-i*6}</small></button><button data-rsh="${i}">↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw ${fwState(u)==='none'?'':'g'}" data-rfw="${esc(u)}">${fwState(u)==='none'?'متابعة':(fwState(u)==='pending'?'تم الطلب':'أتابعه')}</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('')};
 renderReels();
-document.addEventListener('click',e=>{const pk=e.target.closest('.rl-rail [data-rli]');if(pk){const reel=pk.closest('.reel'),r=reel&&reel.querySelector('.rl-rxs');if(r)r.hidden=!r.hidden;return}const pe=e.target.closest('[data-rle]');if(pe){const rlx=S.rlx||(S.rlx={});const i=pe.dataset.rli;if(rlx[i]&&rlx[i].e===pe.dataset.rle)delete rlx[i];else rlx[i]={e:pe.dataset.rle,ts:Date.now()};renderReels()}});
+document.addEventListener('click',e=>{const pk=e.target.closest('.rl-rail [data-rli]');if(pk){const reel=pk.closest('.reel'),r=reel&&reel.querySelector('.rl-rxs');if(r)r.hidden=!r.hidden;return}const fw2=e.target.closest('[data-rfw]');if(fw2){const u2=fw2.dataset.rfw,k2=kk(me.id)+'_'+kk(u2);if(S.fw[k2])del('fw',k2);else{put('fw',k2,{a:me.id,b:u2,ts:Date.now(),st:'pending'});toast('اتبعت طلب متابعة لـ'+nm(u2))}renderReels();return}const rc=e.target.closest('[data-rcm]');if(rc){toast('التعليقات على الريلز قريبًا');return}const rs=e.target.closest('[data-rsh]');if(rs){toast('مشاركة الريلز قريبًا');return}const pe=e.target.closest('[data-rle]');if(pe){const rlx=S.rlx||(S.rlx={});const i=pe.dataset.rli;if(rlx[i]&&rlx[i].e===pe.dataset.rle)delete rlx[i];else rlx[i]={e:pe.dataset.rle,ts:Date.now()};renderReels()}});
 const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#rpSheet').classList.remove('show');$('#cmSheet').classList.remove('show');CMPOST=null;$('#ov').classList.remove('show')};
 // v82: swipe between bottom tabs (RTL row: swipe left = next tab, swipe right = previous)
 const TABS=['home','reels','dir','pages','groups','profile'];
