@@ -1691,7 +1691,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v79</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v79.1</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1781,14 +1781,14 @@ nav button:active,.st:active{transform:scale(.88)}
 <aside class="drawer" id="drawer">
   <div class="row" style="border-radius:14px;margin-bottom:14px"><div class="av" id="dav"></div><div><b id="dnm"></b></div></div>
   <b>اختصاراتك</b>
-  <div class="sc"><div><span style="background:#e91e63"><svg class="si s20"><use href="#i-flag"/></svg></span>الصفحة</div><div><span style="background:#2d88ff">🎨</span>تصميم</div><div><span style="background:#00a884">🏥</span>مستشفى</div><div><span style="background:#ff9800">🏪</span>متجر</div></div>
+  <div class="sc"><div data-go="pages"><span style="background:#e91e63"><svg class="si s20"><use href="#i-flag"/></svg></span>الصفحات</div><div data-go="groups"><span style="background:#2d88ff"><svg class="si s20"><use href="#i-users"/></svg></span>الجروبات</div><div data-go="dir"><span style="background:#00a884"><svg class="si s20"><use href="#i-compass"/></svg></span>الأماكن</div><div data-go="reels"><span style="background:#ff9800"><svg class="si s20"><use href="#i-film"/></svg></span>ريلز</div></div>
   <button class="mi" data-t="friends"><em><svg class="si s20"><use href="#i-users"/></svg></em>الأصدقاء</button>
   <button class="mi" id="dash2"><em><svg class="si s20"><use href="#i-chart"/></svg></em>لوحة معلومات منشئي المحتوى</button>
   <button class="mi"><em><svg class="si s20"><use href="#i-spark"/></svg></em>الذكاء الاصطناعي (غير متاح حاليًا)</button>
   <button class="mi" id="saved"><em><svg class="si s20"><use href="#i-bookmark"/></svg></em>العناصر المحفوظة</button>
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-clock"/></svg></em>الذكريات (قريبًا)</button>
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-help"/></svg></em>المساعدة والدعم (قريبًا)</button>
-  <button class="mi" id="theme"><em><svg class="si s20"><use href="#i-moon"/></svg></em>الوضع الليلي / النهاري</button>
+  <button class="mi" id="theme"><em><svg class="si s20"><use href="#i-moon"/></svg></em>الوضع الليلي (النهاري قريبًا)</button>
   <button class="mi" id="setBtn"><em><svg class="si s20"><use href="#i-gear"/></svg></em>الإعدادات</button>
   <button class="mi" id="inviteBtn"><em><svg class="si s20"><use href="#i-mega"/></svg></em>ادعُ أصدقاءك</button>
   <button class="btn g" id="logout">تسجيل الخروج</button>
@@ -1905,7 +1905,7 @@ function paintCmSheet(){const id=CMPOST;if(!id||!S.posts[id])return;const list=$
 function openCmSheet(id){closeAll();CMPOST=id;paintCmSheet();$('#cmSheet').classList.add('show');$('#ov').classList.add('show')}
 function sendCm(id,v){OPEN.add(id);const d={pid:id,uid:me.id,x:v,ts:Date.now()};if(RP[id]&&S.cm[RP[id]])d.rp=RP[id];delete RP[id];put('cm',rid(),d)}
 function setTheme(v){try{localStorage.setItem('xtheme',v)}catch(e){}document.documentElement.dataset.theme=v==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v}
-try{const t=localStorage.getItem('xtheme');if(t)setTheme(t)}catch(e){}
+try{setTheme('dark')}catch(e){}
 async function openPermalink(){let m='';try{m=sessionStorage.getItem('xpost')||'';sessionStorage.removeItem('xpost')}catch(e){}m=m||location.hash;const x=/^#post=([\w-]{1,120})$/.exec(m);if(!x)return;const id=x[1];if(!S.posts[id]){const r=await sb.from('docs').select('id,data').eq('col','posts').eq('id',id).limit(1);if(r.data&&r.data[0])S.posts[id]=r.data[0].data}if(!S.posts[id]){toast('المنشور غير متاح أو اتحذف');return}PIN=id;need([S.posts[id].uid]);go('home')}
 const rowFollow=(id,extra='')=>`<div class="row"><span class="ulink" data-uid="${esc(id)}">${av(id)}</span><div><b>${esc(nm(id))}</b>${N[id]&&N[id].private?' 🔒':''}</div>${fbBtn(id)}${extra}</div>`;
 let SRQT=0,SRD=null;
@@ -1929,7 +1929,7 @@ document.addEventListener('click',e=>{const t=e.target,a=t.closest('article'),id
  else if(t.closest('.rpb')&&id){RP[id]=t.closest('.rpb').dataset.c;OPEN.add(id);draw();const x=[...document.querySelectorAll('article')].find(n=>n.dataset.id===id);x&&x.querySelector('.cm input')&&x.querySelector('.cm input').focus()}
  else if(t.closest('.rpx')&&id){delete RP[id];draw()}
  else if(t.closest('#unpin')){PIN=null;try{history.replaceState(null,'',location.pathname)}catch(e){}draw()}
- else if(t.closest('[data-th]')){setTheme(t.closest('[data-th]').dataset.th)}
+ else if(t.closest('[data-th]')){const th=t.closest('[data-th]').dataset.th;if(th==='dark'){setTheme('dark')}else toast('الوضع النهاري لسه تحت التصميم — التطبيق ليلي دلوقتي')}
  else if(t.closest('#stSnd')){MUTE=!MUTE;try{localStorage.setItem('xmute',MUTE?'1':'0')}catch(e){}t.closest('#stSnd').textContent=MUTE?'الأصوات متوقفة':'الأصوات مفعّلة';$('#sndBtn').textContent=MUTE?'🔇':'🔊'}
  else if(t.closest('#stLogout')){$('#logout').click()}});
 $('#srchBtn').onclick=()=>openPg('بحث','search');$('#setBtn').onclick=()=>openPg('الإعدادات','set');
@@ -2259,6 +2259,7 @@ document.addEventListener('keydown',e=>{
 $('#sv').onclick=e=>{if(!e.target.closest('video')){$('#sv').hidden=true;$('#sv').innerHTML=''}};
 function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs')ls('seenN',Date.now());if(t==='friends')loadPeople();draw()}
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.addEventListener('click',e=>{const g=e.target.closest('.sc [data-go]');if(g)go(g.dataset.go)});
 $('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rail"><button>❤️<small>${124-i*37}</small></button><button>💬<small>${18-i*6}</small></button><button>↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw">متابعة</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('');
 const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#rpSheet').classList.remove('show');$('#cmSheet').classList.remove('show');CMPOST=null;$('#ov').classList.remove('show')};
 function openSheet(m){mode=m;closeAll();$('#privacyRow').hidden=m==='story';if(m!=='story')$('#visibility').value=me.private?'followers':'public';$('#sheetT').textContent=m==='story'?'إنشاء قصة (تختفي بعد ٢٤ ساعة)':'إنشاء منشور';$('#sheet').classList.add('show');$('#ov').classList.add('show');setTimeout(()=>$('#newTxt').focus(),250)}
@@ -2283,7 +2284,7 @@ $('#publish').onclick=async()=>{const v=$('#newTxt').value.trim();if(!v&&!FILE)r
  const n=Date.now(),cp=mode==='story'?0:+$('#cap').value,ex=mode==='story'?86400000:+$('#exp').value,d={uid:me.id,ts:n+cp,x:v};if(mode==='post')d.visibility=$('#visibility').value;if(ex)d.exp=n+cp+ex;if(m)d.m=m;if(cp)toast('🔒 اتحفظت وهتظهر للناس بعد المدة');
  if(mode==='story'){d.g=Math.random()*4|0;put('st',rid(),d)}else put('posts',rid(),d);
  $('#newTxt').value='';FILE=null;$('#prev').textContent='';$('#cap').value='0';$('#exp').value='0';$('#visibility').value='public';$('#undoAi').hidden=true;b.disabled=false;b.textContent='نشر';closeAll();go('home')};
-$('#theme').onclick=()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');closeAll()};
+$('#theme').onclick=()=>{setTheme('dark');closeAll();toast('الوضع النهاري لسه تحت التصميم — التطبيق ليلي دلوقتي')};
 $('#logout').onclick=closeAll;$('#dash').onclick=openDash;$('#dash2').onclick=openDash;$('#saved').onclick=openSaved;$('#rpSave').onclick=()=>svToggle(RPS);
 $('#msgBtn').onclick=()=>{ls('seenM',Date.now());$('#chat').hidden=false;$('#chList').hidden=false;$('#chThread').hidden=true;$('#chTitle').textContent='الرسائل';loadPeople();draw()};
 $('#chBack').onclick=()=>{if(!$('#chThread').hidden){$('#chThread').hidden=true;$('#chList').hidden=false;$('#chTitle').textContent='الرسائل';chPaint()}else $('#chat').hidden=true};
@@ -2861,7 +2862,7 @@ function decorate(){
     var label=raw.replace(/^[^\p{L}\p{N}]+/u,'').trim()||raw;
     var name='dots';
     Object.keys(ICO).forEach(function(c){if(b.classList.contains(c))name=ICO[c]});
-    b.innerHTML=ic(name);var sp=document.createElement('span');sp.textContent=label;b.appendChild(sp);
+    b.innerHTML=ic(name);var sp=document.createElement('span');var mm=label.match(/^(.*?)(\d+)$/);if(mm&&mm[1]){sp.textContent=mm[1];b.appendChild(sp);var bn=document.createElement('b');bn.className='n';bn.textContent=mm[2];b.appendChild(bn)}else{sp.textContent=label;b.appendChild(sp)}
   });
   /* اسم القصة تحت الدائرة: تغليفه في span لقصّه لو طويل */
   qq('#stories .st[data-s]').forEach(function(t){
@@ -2971,7 +2972,7 @@ function xboot(){
 }
 try{new MutationObserver(function(){try{xbadges()}catch(e){}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){T(xboot,400)});else T(xboot,400);
-window.XPROV='v79';
+window.XPROV='v79.1';
 let _lsY=0;addEventListener('scroll',()=>{const y=window.scrollY||0;document.body.classList.toggle('hdhide',y>56&&y>_lsY);_lsY=y},{passive:true});
 /* الضغط على الصورة الشخصية في البروفايل يكبّرها */
 document.addEventListener('click',function(e){
