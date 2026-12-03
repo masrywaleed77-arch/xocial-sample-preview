@@ -4197,6 +4197,11 @@ function feedAugment(){
   if(!fpg.has(p.pg)&&p.uid!==me.id){a.remove();return}
   a.replaceWith(pgFeedCard(a.dataset.id,p));
  });
+ Array.from(feed.querySelectorAll('.pgx-feedcard[data-pid]')).forEach(a=>{
+  const p=S.posts[a.dataset.pid];if(!p||!p.pg)return;
+  if(!fpg.has(p.pg)&&p.uid!==me.id){a.remove();return}
+  a.replaceWith(pgFeedCard(a.dataset.pid,p));
+ });
  if(isFw){
   Object.keys(S.posts).forEach(pid=>{const p=S.posts[pid];
    if(!p||!p.pg||!fpg.has(p.pg)||!canSee(p))return;
