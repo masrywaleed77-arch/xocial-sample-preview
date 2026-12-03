@@ -1711,7 +1711,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v81</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v82</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2282,6 +2282,34 @@ $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 document.addEventListener('click',e=>{const g=e.target.closest('.sc [data-go]');if(g)go(g.dataset.go)});
 $('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rail"><button>❤️<small>${124-i*37}</small></button><button>💬<small>${18-i*6}</small></button><button>↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw">متابعة</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('');
 const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#rpSheet').classList.remove('show');$('#cmSheet').classList.remove('show');CMPOST=null;$('#ov').classList.remove('show')};
+// v82: swipe between bottom tabs (RTL row: swipe left = next tab, swipe right = previous)
+const TABS=['home','reels','dir','pages','groups','profile'];
+let _tsx=0,_tsy=0,_tst=0,_tsok=false;
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){_tsok=false;return}
+ _tsok=true;
+ for(let el=e.target;el&&el!==document.body;el=el.parentElement){
+  const tn=el.tagName;
+  if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||el.isContentEditable){_tsok=false;return}
+  if(el.scrollWidth>el.clientWidth+4){_tsok=false;return}
+ }
+ if(($('#pg')&&!$('#pg').hidden)||($('#chat')&&!$('#chat').hidden)||($('#dsh')&&!$('#dsh').hidden)||($('#svw')&&!$('#svw').hidden)||($('#sv')&&!$('#sv').hidden)||$('#ov').classList.contains('show')||$('#drawer').classList.contains('show'))_tsok=false;
+ const _cv=[...document.querySelectorAll('.view')].find(v=>!v.hidden);
+ if(_cv&&_cv.id==='v-reels')_tsok=false;
+ _tsx=e.touches[0].clientX;_tsy=e.touches[0].clientY;_tst=Date.now();
+},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!_tsok)return;_tsok=false;
+ if(Date.now()-_tst>700)return;
+ const dx=e.changedTouches[0].clientX-_tsx,dy=e.changedTouches[0].clientY-_tsy;
+ if(Math.abs(dx)<72||Math.abs(dx)<Math.abs(dy)*1.6)return;
+ const cur=[...document.querySelectorAll('.view')].find(v=>!v.hidden);
+ if(!cur)return;const i2=TABS.indexOf(cur.id.slice(2));if(i2<0)return;
+ const nx=dx<0?i2+1:i2-1;
+ if(nx<0||nx>=TABS.length)return;
+ go(TABS[nx]);
+},{passive:true});
+
 function openSheet(m){mode=m;closeAll();$('#privacyRow').hidden=m==='story';if(m!=='story')$('#visibility').value=me.private?'followers':'public';$('#sheetT').textContent=m==='story'?'إنشاء قصة (تختفي بعد ٢٤ ساعة)':'إنشاء منشور';$('#sheet').classList.add('show');$('#ov').classList.add('show');setTimeout(()=>$('#newTxt').focus(),250)}
 $('#menuBtn').onclick=()=>{$('#drawer').classList.add('show');$('#ov').classList.add('show')};
 $('#ov').onclick=closeAll;
