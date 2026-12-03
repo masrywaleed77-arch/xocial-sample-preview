@@ -1711,7 +1711,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v82.1</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v82.2</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2304,7 +2304,7 @@ document.addEventListener('touchend',e=>{
  if(Math.abs(dx)<72||Math.abs(dx)<Math.abs(dy)*1.6)return;
  const cur=[...document.querySelectorAll('.view')].find(v=>!v.hidden);
  if(!cur)return;const i2=TABS.indexOf(cur.id.slice(2));if(i2<0)return;
- const nx=dx<0?i2+1:i2-1;
+ const nx=dx<0?i2-1:i2+1;
  if(nx<0||nx>=TABS.length)return;
  go(TABS[nx]);
 },{passive:true});
