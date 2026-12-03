@@ -1854,7 +1854,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v89 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v89.2 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3283,7 +3283,7 @@ window.XV=xvOpen; /* للاختبار */
     b.dataset.st=st;b.hidden=false;
     if(st==='ios-install'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات</b><small>على آيفون: ضيف التطبيق للشاشة الرئيسية الأول (مشاركة ← Add to Home Screen) وبعدين فعّل الإشعارات من هنا</small></div>';return}
     if(st==='denied'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات مقفولة</b><small>فعّلها من إعدادات المتصفح للموقع ده لو حابب توصلك</small></div>';return}
-    if(st==='granted'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات مفعّلة على جهازك ✅</b><small>الاستقبال الفعلي هيكتمل بعد تجهيز السيرفر (خطوة جاية)</small></div>';return}
+    if(st==='granted'){b.innerHTML='<div class="pb-t"><b>🔔 الإشعارات مفعّلة على جهازك ✅</b><small>هتوصلك إشعارات الرسايل والتفاعلات والتعليقات وطلبات المتابعة</small></div>';return}
     b.innerHTML='<div class="pb-t"><b>🔔 فعّل الإشعارات</b><small>توصلك رسايلك وتفاعلاتك حتى والتطبيق مقفول</small></div><button class="btn primary" id="pushGo">تفعيل</button>';
     var go=b.querySelector('#pushGo');
     if(go)go.onclick=function(){enable(go)};
