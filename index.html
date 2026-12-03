@@ -83,7 +83,7 @@ nav .badge i{top:6px;left:22%}
 .alb{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:8px}.alb>div{aspect-ratio:1;background:#000 center/cover;position:relative;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}.mg img,.mg video{max-width:100%;border-radius:10px;display:block;margin-bottom:4px}.mg .md{margin:0 0 4px}.mg{overflow:hidden}
 .chips{display:flex;gap:8px;padding:0 14px 8px}.chips button{padding:6px 14px;border-radius:16px;background:var(--card2)}.chips button.on{background:var(--bl);color:#fff}.opts{display:flex;gap:10px;margin-bottom:8px;font-size:13px;color:var(--tx2)}.opts select{background:var(--card2);color:var(--tx);border:0;border-radius:8px;padding:6px}.qc>b{color:var(--bl)}.qa{padding:6px 0;border-top:1px solid var(--line);font-size:14px}.lock{font-size:12px;color:var(--bl);margin-bottom:6px}
 .sumb{background:var(--card2);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px;line-height:1.7}.btn[hidden]{display:none}
-.vh{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.cmr{display:flex;gap:8px;align-items:center}.cmr input{flex:1}.cmr button{color:var(--bl);font-weight:700;padding:6px 8px}
+.vh{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.cmr{display:flex;gap:8px;align-items:center}.cmr input{flex:1;min-width:0}.cmr button{color:var(--bl);font-weight:700;padding:6px 8px;flex:none;white-space:nowrap}
 #login[hidden]{display:none}.sm,#aiBtn,#undoAi{display:none!important}
 [hidden]{display:none!important}
 
@@ -136,7 +136,7 @@ nav button.on::after{content:"";position:absolute;bottom:5px;left:50%;width:18px
 #sndBtn{font-size:16px}
 
 
-.ntabs{display:flex;gap:8px;padding:0 14px 10px;overflow-x:auto}.ntabs button{padding:7px 16px;border-radius:20px;background:var(--card2);color:var(--tx);font-weight:500;white-space:nowrap}.ntabs button.on{background:var(--bl);color:#fff;font-weight:700}
+.ntabs{display:flex;gap:8px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to left,transparent,black 26px);mask-image:linear-gradient(to left,transparent,black 26px)}.ntabs::-webkit-scrollbar{display:none}.ntabs button{padding:7px 16px;border-radius:20px;background:var(--card2);color:var(--tx);font-weight:500;white-space:nowrap}.ntabs button.on{background:var(--bl);color:#fff;font-weight:700}
 
 #pg{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;padding-bottom:40px}.pgh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:18px}.pgh button{width:38px;height:38px;border-radius:50%;background:var(--card2);color:var(--tx)}
 .srq{width:100%;background:var(--card2);border:0;border-radius:20px;padding:12px 16px;color:var(--tx);font:inherit;outline:0}
@@ -1742,7 +1742,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.4</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.5</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2451,7 +2451,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.textContent='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال بـ Supabase.'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.'}
  as={upload:async b=>{const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
  $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
  ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
