@@ -1614,7 +1614,7 @@ body.hdhide header{transform:translateY(-110%)}
 .chips{transition:transform .3s var(--ease)}
 body.hdhide .chips{transform:translateY(-240%)}
 nav{transition:transform .3s var(--ease)}
-body.hdhide nav{transform:translateY(110%)}
+body.hdhide nav{transform:translateY(110%)!important}
 
 /* 5) الريلز: ملء الشاشة بسناب عمودي + شريط تفاعل جانبي زي فيسبوك */
 #v-reels{padding:0!important;height:calc(100dvh - 172px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:0}
@@ -2945,7 +2945,7 @@ function xboot(){
 }
 try{new MutationObserver(function(){try{xbadges()}catch(e){}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){T(xboot,400)});else T(xboot,400);
-window.XPROV='v77';
+window.XPROV='v78';
 let _lsY=0;addEventListener('scroll',()=>{const y=window.scrollY||0;document.body.classList.toggle('hdhide',y>56&&y>_lsY);_lsY=y},{passive:true});
 /* الضغط على الصورة الشخصية في البروفايل يكبّرها */
 document.addEventListener('click',function(e){
