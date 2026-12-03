@@ -1112,6 +1112,9 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 #chMsgs>.mg{overflow:visible}
 .mg .rxb{z-index:3}
 
+/* v85.6: هيدر المحادثة (الصورة والاسم) يفتح بروفايل الشخص */
+#chTitle{cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 /* Pages & Groups — v54 */
 .pgx-head{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 6px}
 .pgx-head h2{margin:0;font-size:20px}
@@ -1742,7 +1745,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.5</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.6</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1933,7 +1936,7 @@ const avatarOf=u=>{const a=u===me.id?me.avatar:(N[u]&&N[u].avatar);return okAv(a
 function setAv(e,u){const a=avatarOf(u);e.style.background=a?`url(${a}) center/cover`:cl(u);e.textContent=a?'':(nm(u)[0]||'؟')}
 async function profs(f){for(const c of ['id,name,color,avatar,cover_path,private,loc,joined,bio,link','id,name,color,avatar,cover_path','id,name,color,avatar,private','id,name,color,avatar','id,name,color']){const x=await f(sb.from('profiles').select(c));if(!x.error)return x}return {data:[],error:{message:'profiles'}}}
 async function loadMyProfile(){try{let x;for(const c of ['avatar,cover_path,private,loc,bio,link,joined','avatar,cover_path','avatar,private','avatar']){x=await sb.from('profiles').select(c).eq('id',me.id).maybeSingle();if(!x.error)break}const d=x&&x.data;if(d){if(okAv(d.avatar))me.avatar=d.avatar;if(d.cover_path)me.cover_path=d.cover_path;me.private=!!d.private;if(d.loc)me.loc=d.loc;if(typeof d.bio==='string')me.bio=d.bio;if(typeof d.link==='string')me.link=d.link;if(d.joined)me.joined=d.joined;draw()}}catch(e){}}
-function openUser(u){if(!u)return;$('#pg').hidden=true;PG=null;if(u===me.id){go('profile');return}const v=[...$$('.view')].find(x=>!x.hidden);PREV=v?v.id.slice(2):'home';VU=u;need([u]);go('profile',1)}
+function openUser(u){if(!u)return;window._chRet=null;$('#pg').hidden=true;PG=null;if(u===me.id){go('profile');return}const v=[...$$('.view')].find(x=>!x.hidden);PREV=v?v.id.slice(2):'home';VU=u;need([u]);go('profile',1)}
 function cropAvatar(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{const S=192,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>30000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length<=30000?res(d):rej(new Error('الصورة كبيرة بعد الضغط'))};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
 async function saveAvatar(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('اختار صورة JPG أو PNG أو WEBP');if(file.size>10*1048576)return toast('الصورة أكبر من ١٠ ميجا');
@@ -1943,7 +1946,9 @@ async function saveAvatar(file){
  if(!(r.data&&r.data.length)){toast('تعذّر حفظ الصورة (مفيش صلاحية)');return}
  me.avatar=d;draw();toast('تم تحديث صورتك')}
 $('#avBtn').onclick=()=>$('#avFile').click();$('#avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'صورة الملف الشخصي',ratio:1,onDone:function(l){saveAvatar(l[0])}})}else saveAvatar(f)};
-$('#pback').onclick=()=>go(PREV||'home');
+function chOpenProfile(){if($('#chThread').hidden||!cur)return;const u=cur;$('#chat').hidden=true;openUser(u);window._chRet=u}
+$('#chTitle').onclick=()=>chOpenProfile();
+$('#pback').onclick=()=>{if(window._chRet){const u=window._chRet;window._chRet=null;cur=u;$('#chat').hidden=false;$('#chList').hidden=true;$('#chThread').hidden=false;chPaint();$('#chMsgs').scrollTop=1e9;return}go(PREV||'home')};
 $('#omsg').onclick=()=>{if(!VU)return;cur=VU;$('#chat').hidden=false;$('#chList').hidden=true;$('#chThread').hidden=false;$('#chTitle').textContent=nm(cur);chPaint();$('#chMsgs').scrollTop=1e9;$('#chInp').focus()};
 document.addEventListener('click',e=>{const u=e.target.closest('.ulink');if(u&&u.dataset.uid){e.preventDefault();e.stopPropagation();openUser(u.dataset.uid)}},true);
 
@@ -2244,7 +2249,7 @@ function chPaint(){
   const ms=Object.entries(S.ms).map(([id,m])=>Object.assign({},m,{id:id})).filter(m=>(m.from===me.id&&m.to===cur)||(m.from===cur&&m.to===me.id)).sort((a,b)=>a.ts-b.ts),b=$('#chMsgs'),end=b.scrollHeight-b.scrollTop-b.clientHeight<60;
   b.innerHTML=ms.map(m=>`<div class="mg ${m.from===me.id?'me':''}" data-m="${esc(m.id)}">${m.rp?`<div class="rq">↩ <b>${esc(nm(m.rp.u))}</b> ${esc(String(m.rp.x||'').slice(0,80))}</div>`:''}${media(m.m)}${esc(m.x||'')}${m.ed?'<small class="edm">معدّلة</small>':''}${m.rxn?`<span class="rxb">${m.rxn.e}</span>`:''}</div>`).join('');const _fr=isFriend(cur);$('#chLock').hidden=_fr;$('#chInp').disabled=!_fr;$('#chSend').disabled=!_fr;$('#cf').disabled=!_fr;$('#chMic').disabled=!_fr;$('#chAtt').style.opacity=_fr?'':'.4';if(end)b.scrollTop=b.scrollHeight;
  const _hs=Object.entries(S.st).filter(([id,s])=>s.uid===cur&&s.ts>Date.now()-864e5).sort((a,b)=>b[1].ts-a[1].ts),_hsv=new Set(Object.values(S.sv||{}).filter(v=>v.uid===me.id).map(v=>v.sid)),_hUn=_hs.find(([id])=>!_hsv.has(id));
-  $('#chTitle').innerHTML=(_hs.length?`<span class="chrav ${_hUn?'un':'se'}" data-s="${_hUn?_hUn[0]:_hs[0][0]}">${av(cur,'xs')}</span>`:'')+esc(nm(cur));
+  $('#chTitle').innerHTML=`<span class="chrav ${_hs.length?(_hUn?'un':'se'):''}">${av(cur,'xs')}</span>`+esc(nm(cur));
  }else{
   const ids=new Set(PEOPLE.map(p=>p.id));Object.values(S.ms).forEach(m=>ids.add(m.from===me.id?m.to:m.from));ids.delete(me.id);
   const _svw=new Set(Object.values(S.sv||{}).filter(v=>v.uid===me.id).map(v=>v.sid)),_day=Date.now()-864e5;
