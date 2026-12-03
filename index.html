@@ -691,6 +691,26 @@ header .xprev{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.0
 #xv.simple .dl,#xv.simple .sh,#xv.simple .arw,#xv.simple .cnt,#xv.simple .hint{display:none!important}
 #pav{cursor:pointer}
 
+/* v85.14 — تفاعلات وتعليقات في عارض الصور */
+#xv .xvbar{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px;z-index:5;padding:8px 12px}
+#xv .xvrx{display:flex;gap:2px;background:rgba(20,26,34,.88);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 6px}
+#xv .xvrx button{background:none;border:0;font-size:21px;padding:4px 5px;border-radius:50%;transition:transform .15s,background .15s;cursor:pointer;line-height:1}
+#xv .xvrx button.on{background:rgba(77,182,166,.3);transform:scale(1.18)}
+#xv .xrn{color:#fff;font-size:13px;font-weight:700;min-width:8px}
+#xv .xvcm{background:rgba(20,26,34,.88);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+#xv .xvcm .xn{color:#4db6a6;font-weight:700}
+#xv .xvcs{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+#xv .xvcs[hidden]{display:none}
+#xv .xvcsb{background:#0d151a;border-radius:18px 18px 0 0;width:100%;max-height:72%;display:flex;flex-direction:column}
+#xv .xvh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+#xv .xvh b{color:#fff;font-size:15px}
+#xv .xvx{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+#xv .xvl2{overflow-y:auto;padding:12px 16px;flex:1;color:#e8eef2;font-size:14px;line-height:1.9}
+#xv .xvl2 .rpb{display:none}
+#xv .xvi{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.08)}
+#xv .xvi input{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 14px;color:#fff;font:inherit;font-size:14px}
+#xv .xvs{background:linear-gradient(135deg,#4db6a6,#8f7bd8);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer}
+
 /* ===== عائلة أيقونات واحدة: شبكة 24، سماكة 1.75، نهايات دائرية، outline فقط ===== */
 .si{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;pointer-events:none;margin:0}
 .si.s20{width:20px;height:20px}
@@ -1752,7 +1772,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.13</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.14</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1951,7 +1971,12 @@ async function saveAvatar(file){
  const r=await sb.from('profiles').update({avatar:d}).eq('id',me.id).select('id');
  if(r.error){toast(/avatar|42703|column/i.test((r.error.message||'')+(r.error.code||''))?'ميزة الصورة محتاجة تحديث بسيط في قاعدة البيانات (ملف profile-avatar.sql) ولسه ما اتنفذش':'تعذّر حفظ الصورة: '+r.error.message);return}
  if(!(r.data&&r.data.length)){toast('تعذّر حفظ الصورة (مفيش صلاحية)');return}
- me.avatar=d;draw();toast('تم تحديث صورتك')}
+ me.avatar=d;draw();toast('تم تحديث صورتك');
+ try{let mid;
+  if(typeof DEMO!=='undefined'&&DEMO){mid='demoav-'+Date.now();window.DEMO_MEDIA=window.DEMO_MEDIA||{};DEMO_MEDIA[mid]=d}
+  else{const bl=await (await fetch(d)).blob();const up=await as.upload(bl);mid=up.id}
+  put('posts',rid(),{uid:me.id,ts:Date.now(),x:'',kind:'avatar',m:{k:'i',id:mid},visibility:'public'});
+ }catch(e){}}
 $('#avBtn').onclick=()=>$('#avFile').click();$('#avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'صورة الملف الشخصي',ratio:1,onDone:function(l){saveAvatar(l[0])}})}else saveAvatar(f)};
 function chOpenProfile(){if($('#chThread').hidden||!cur)return;const u=cur;$('#chat').hidden=true;openUser(u);window._chRet=u}
 $('#chTitle').onclick=()=>chOpenProfile();
@@ -2211,7 +2236,7 @@ function post(p,id){
  const rpq=p.rp?(S.posts[p.rp]?`<div class="rpq" data-npost="${esc(p.rp)}"><div class="rpq-h">${S.posts[p.rp].pg&&window.__pgName&&window.__pgName(S.posts[p.rp].pg)?`<b>${esc(window.__pgName(S.posts[p.rp].pg))}</b><small>صفحة</small>`:`<span class="ulink" data-uid="${esc(S.posts[p.rp].uid)}">${av(S.posts[p.rp].uid,'xs')}</span><b class="ulink" data-uid="${esc(S.posts[p.rp].uid)}">${esc(nm(S.posts[p.rp].uid))}</b>`}<small>${ago(S.posts[p.rp].ts)}</small></div><div class="txt">${esc(S.posts[p.rp].x)}</div>${media(S.posts[p.rp].m)}</div>`:'<div class="rpq" style="color:var(--tx2)">المنشور الأصلي اتحذف</div>'):'';
  const rs=Object.values(S.rx).filter(r=>r.pid===id),ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),cs=ce.map(x=>x[1]),my=S.rx[id+'_'+kk(me.id)],top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]),cmHtml=cmx(id),rpTo=RP[id]&&S.cm[RP[id]];
  return `<article class="card" data-id="${esc(id)}"><div class="ph"><span class="ulink" data-uid="${esc(p.uid)}">${av(p.uid)}</span><div><b class="ulink" data-uid="${esc(p.uid)}">${esc(nm(p.uid))}</b><small>${p.rp?'🔁 أعاد النشر · ':''}${p.ts>Date.now()?'<svg class="si s20"><use href="#i-lock"/></svg> كبسولة تُفتح '+new Date(p.ts).toLocaleDateString('ar-EG'):ago(p.ts)+' · '+(p.visibility==='private'?'<svg class="si s20"><use href="#i-lock"/></svg> خاص':p.visibility==='followers'?'<svg class="si s20"><use href="#i-users"/></svg> للمتابعين':'<svg class="si s20"><use href="#i-globe"/></svg> عام')}${p.exp?' · <svg class="si s20"><use href="#i-clock"/></svg> مؤقت':''}${p.edited?' · <svg class="si s20"><use href="#i-pencil"/></svg> معدّل':''}</small></div>${p.uid!==me.id?'<span style="margin-right:auto"><button class="rpt" aria-label="إبلاغ" title="إبلاغ">⚑</button></span>':''}${p.uid===me.id?'<span style="margin-right:auto;display:flex;gap:4px">'+(p.rp?'':'<button class="ed" aria-label="تعديل"><svg class="si s20"><use href="#i-pencil"/></svg></button>')+'<button class="dl" aria-label="حذف"><svg class="si s20"><use href="#i-trash"/></svg></button></span>':''}</div>
-${p.rp?rpq:(EDIT===id?`<div class="txt"><textarea class="edta">${esc(p.x)}</textarea><div class="edb"><button class="btn edok">حفظ</button><button class="btn g edno">إلغاء</button></div></div>`:`<div class="txt">${esc(p.x)}</div>`+media(p.m))}
+${p.rp?rpq:(EDIT===id?`<div class="txt"><textarea class="edta">${esc(p.x)}</textarea><div class="edb"><button class="btn edok">حفظ</button><button class="btn g edno">إلغاء</button></div></div>`:`<div class="txt">${p.kind==='avatar'&&!p.x?'🖼 حدّث صورته الشخصية':esc(p.x)}</div>`+media(p.m))}
 <div class="rxs" hidden>${E.map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>
 <div class="act"><button class="lk ${my?'on':''}">${my?`<span class="emo">${my.e}</span>`:'<svg class="si s20"><use href="#i-thumb"/></svg>'}<span>${my?'تفاعلت':'تفاعل'}</span>${rs.length?`<b class="n">${rs.length}</b>`:''}</button><button class="cmb"><svg class="si s20"><use href="#i-comment"/></svg><span>تعليق</span>${cs.length?`<b class="n">${cs.length}</b>`:''}</button><button class="shr"><svg class="si s20"><use href="#i-share"/></svg><span>مشاركة</span></button>${p.x.length>80||cs.length>1?'<button class="sm"><svg class="si s20"><use href="#i-spark"/></svg><span>لخّص</span></button>':''}</div>${SUM[id]?`<div class="sumb">✨ ${esc(SUM[id])}</div>`:''}
 <div class="cm" ${OPEN.has(id)?'':'hidden'}>${cmHtml}${rpTo?`<div class="rpn">↩ ردًّا على ${esc(nm(rpTo.uid))} <button class="rpx">× إلغاء</button></div>`:''}<div class="cmr"><input placeholder="${rpTo?'اكتب ردّك...':'اكتب تعليقًا...'}"><button class="cs">إرسال</button></div></div></article>`}
@@ -2403,6 +2428,9 @@ function demoClient(){
  add('posts','p10',{uid:U.me,ts:now-50*60000,x:'لمسة أخيرة للشبكة',visibility:'public',m:{k:'i',id:'dimg6'}});
  add('posts','p11',{uid:U.b,ts:now-4*H,x:'أول تجربة ليّا على إكسوشيال 🙌',visibility:'public'});
  add('posts','p12',{uid:U.c,ts:now-90*60000,x:'مساء الخير يا جدعان 🌙',visibility:'public'});
+ add('posts','pav1',{uid:U.me,ts:now-3*H,x:'',kind:'avatar',m:{k:'i',id:'dimg1'},visibility:'public'});
+ add('rx','rav1',{pid:'pav1',uid:U.a,e:'❤️',ts:now-150*60000});add('rx','rav2',{pid:'pav1',uid:U.b,e:'👍',ts:now-140*60000});
+ add('cm','cav1',{pid:'pav1',uid:U.a,x:'صورة جميلة 😍',ts:now-130*60000});
  add('saves',kk(U.me)+'_p3',{pid:'p3',uid:U.me,ts:now-20*60000});
  var D4='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiNDUzMDkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YzJkMTIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjY0MCIgY3k9IjExMCIgcj0iMTUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4wOCkiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI0MjAiIHI9IjExMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMDYpIi8+PHRleHQgeD0iNDAwIiB5PSIyMzUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7YtNi62YQg2YbZiNixPC90ZXh0Pjx0ZXh0IHg9IjQwMCIgeT0iMjkyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC43NSkiIGZvbnQtc2l6ZT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7YtdmI2LHYqSDYqtis2LHZitio2YrYqTwvdGV4dD48L3N2Zz4=',D5='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZDE3NGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0YzFkOTUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjY0MCIgY3k9IjExMCIgcj0iMTUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4wOCkiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI0MjAiIHI9IjExMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMDYpIi8+PHRleHQgeD0iNDAwIiB5PSIyMzUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7Yqtis2LHYqNipINij2YTZiNin2YY8L3RleHQ+PHRleHQgeD0iNDAwIiB5PSIyOTIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjc1KSIgZm9udC1zaXplPSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPti12YjYsdipINiq2KzYsdmK2KjZitipPC90ZXh0Pjwvc3ZnPg==',D6='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwNjVmNDYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNTVlNzUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjY0MCIgY3k9IjExMCIgcj0iMTUwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC4wOCkiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSI0MjAiIHI9IjExMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMDYpIi8+PHRleHQgeD0iNDAwIiB5PSIyMzUiIGZpbGw9IiNmZmYiIGZvbnQtc2l6ZT0iNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7ZhNmF2LPYqSDYo9iu2YrYsdipPC90ZXh0Pjx0ZXh0IHg9IjQwMCIgeT0iMjkyIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC43NSkiIGZvbnQtc2l6ZT0iMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7YtdmI2LHYqSDYqtis2LHZitio2YrYqTwvdGV4dD48L3N2Zz4=';
 window.DEMO_MEDIA={dimg1:D1,dimg2:D2,dimg3:D3,dimg4:D4,dimg5:D5,dimg6:D6};
@@ -2429,7 +2457,7 @@ window.DEMO_MEDIA={dimg1:D1,dimg2:D2,dimg3:D3,dimg4:D4,dimg5:D5,dimg6:D6};
    if(this.op==='up'){const r={col:this.pl.col,id:this.pl.id,ts:this.pl.ts,data:this.pl.data},i=docs.findIndex(d=>d.col===r.col&&d.id===r.id);i>=0?docs[i]=r:docs.push(r);return{error:null}}
    const rows=docs.filter(d=>this.f.every(f=>f(d)));if(this.op==='del'){rows.forEach(r=>docs.splice(docs.indexOf(r),1));return{data:rows.map(r=>({id:r.id})),error:null}}
    rows.sort((x,y)=>y.ts-x.ts);return{data:rows.slice(0,this.lim).map(r=>({id:r.id,data:r.data})),error:null}}}
- const files={},meRow={id:U.me,name:'مستخدم تجريبي',color:'#6a4cff',loc:'الزقازيق، الشرقية',joined:'2026-01-15T10:00:00Z',bio:'حساب تجريبي للمعاينة'},ch={on(){return ch},subscribe(){return ch}},no=async()=>({error:{message:'الرفع غير متاح في الوضع المحلي'}});
+ const files={},meRow={id:U.me,name:'مستخدم تجريبي',color:'#6a4cff',avatar:D1,loc:'الزقازيق، الشرقية',joined:'2026-01-15T10:00:00Z',bio:'حساب تجريبي للمعاينة'},ch={on(){return ch},subscribe(){return ch}},no=async()=>({error:{message:'الرفع غير متاح في الوضع المحلي'}});
  return{auth:{getSession:async()=>({data:{session:{user:{id:U.me,email:'demo@local',user_metadata:{full_name:'مستخدم تجريبي'}}}}}),signInWithOAuth:async()=>{},signOut:async()=>{},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
   from:t=>new Q(t),channel:()=>ch,removeChannel(){},storage:{from:b=>({createSignedUrl:async p=>files[b+p]?{data:{signedUrl:files[b+p]},error:null}:{data:null,error:{message:'demo'}},getPublicUrl:p=>({data:{publicUrl:files[b+p]||''}}),upload:async(p,blob)=>(files[b+p]=URL.createObjectURL(blob),{error:null}),remove:async()=>({error:null})})}}}
 
@@ -2515,10 +2543,17 @@ function xvBuild(){
      '<button class="x" aria-label="إغلاق">'+ic('x')+'</button></div></div>'+
    '<button class="arw prev" aria-label="السابق">'+ic('chevR')+'</button>'+
    '<button class="arw next" aria-label="التالي">'+ic('chevL')+'</button>'+
-   '<div class="hint">اسحب للتقلب · دبل تاب للزوم · Esc للإغلاق</div>';
+   '<div class="xvbar" hidden><span class="xvrx"></span><b class="xrn"></b><button class="xvcm">💬 تعليق <b class="xn"></b></button></div>'+
+  '<div class="xvcs" hidden><div class="xvcsb"><div class="xvh"><b>التعليقات</b><button class="xvx" aria-label="إغلاق">✕</button></div><div class="xvl2"></div><div class="xvi"><input type="text" placeholder="اكتب تعليقًا..." maxlength="500"><button class="xvs">إرسال</button></div></div></div>'+
+  '<div class="hint">اسحب للتقلب · دبل تاب للزوم · Esc للإغلاق</div>';
   document.body.appendChild(XV);
   var img=XV.querySelector('img'), stage=XV.querySelector('.stage');
   XV.querySelector('.x').onclick=function(){xvClose()};
+  XV.querySelector('.xvx').onclick=function(){XV.querySelector('.xvcs').hidden=true};
+  XV.querySelector('.xvcs').addEventListener('click',function(e){if(e.target===XV.querySelector('.xvcs'))XV.querySelector('.xvcs').hidden=true});
+  XV.querySelector('.xvcm').onclick=function(){var s2=XV.querySelector('.xvcs');s2.hidden=!s2.hidden;if(!s2.hidden)xvCmsFill()};
+  XV.querySelector('.xvs').onclick=xvSend;
+  XV.querySelector('.xvi input').addEventListener('keydown',function(e){if(e.key==='Enter')xvSend()});
   XV.querySelector('.prev').onclick=function(){xvGo(XI.i-1)};
   XV.querySelector('.next').onclick=function(){xvGo(XI.i+1)};
   XV.querySelector('.dl').onclick=function(){xvDownload()};
@@ -2601,6 +2636,40 @@ function xvBuild(){
   });
   return XV;
 }
+function xvRxFill(){
+  var box=XV.querySelector('.xvrx');box.innerHTML='';
+  var emos=(typeof E!=='undefined')?E:['👍','❤️','😂','😮','😢','😡'];
+  emos.forEach(function(em){
+    var b=document.createElement('button');b.type='button';b.dataset.e=em;b.textContent=em;
+    b.onclick=function(){
+      if(!XI.pid||typeof S==='undefined'||typeof put!=='function')return;
+      var k=XI.pid+'_'+(typeof kk==='function'?kk(me.id):me.id);
+      if(S.rx[k]&&S.rx[k].e===em)del('rx',k);else put('rx',k,{pid:XI.pid,uid:me.id,e:em,ts:Date.now()});
+      setTimeout(xvBarRefresh,90);
+    };
+    box.appendChild(b);
+  });
+}
+function xvBarRefresh(){
+  if(!XV||!XI.pid||typeof S==='undefined')return;
+  var pid=XI.pid,k=pid+'_'+(typeof kk==='function'?kk(me.id):me.id),my=S.rx[k];
+  XV.querySelectorAll('.xvrx button').forEach(function(b){b.classList.toggle('on',!!(my&&my.e===b.dataset.e))});
+  var n=Object.values(S.rx).filter(function(r){return r.pid===pid}).length;
+  XV.querySelector('.xrn').textContent=n?(''+n):'';
+  var cn=Object.values(S.cm).filter(function(c){return c.pid===pid}).length;
+  XV.querySelector('.xvcm .xn').textContent=cn?(''+cn):'';
+}
+function xvCmsFill(){
+  var l=XV.querySelector('.xvl2');if(!XI.pid)return;
+  var h=(typeof cmx==='function')?cmx(XI.pid):'';
+  l.innerHTML=h||'<div style="text-align:center;color:#8b98a5;padding:18px">مفيش تعليقات لسه — كن أول واحد يعلق</div>';
+}
+function xvSend(){
+  var inp=XV.querySelector('.xvi input'),v=(inp.value||'').trim();
+  if(!v||!XI.pid||typeof sendCm!=='function')return;
+  sendCm(XI.pid,v);inp.value='';
+  setTimeout(function(){xvBarRefresh();xvCmsFill()},90);
+}
 function xvApply(){
   var img=XV.querySelector('img');
   img.style.transform='translate3d('+XI.x+'px,'+XI.y+'px,0) scale('+XI.s+')';
@@ -2614,7 +2683,7 @@ function xvFill(){
   XV.querySelector('.cnt').textContent=(XI.i+1)+' / '+XI.list.length;
   XV.querySelector('.prev').style.display=XI.list.length>1?'':'none';
   XV.querySelector('.next').style.display=XI.list.length>1?'':'none';
-  XV.querySelector('.hint').style.display=XI.list.length>1?'':'none';
+  XV.querySelector('.hint').style.display=(XI.list.length>1&&!XI.pid)?'':'none';
   var nx=XI.list[XI.i+1],pv=XI.list[XI.i-1];
   if(nx){var a=new Image();a.src=nx.src}
   if(pv){var b=new Image();b.src=pv.src}
@@ -2629,6 +2698,10 @@ function xvOpen(list,start,opts){
   xvBuild();
   XI.list=list;XI.i=Math.max(0,Math.min(start||0,list.length-1));
   if(opts&&opts.simple)XV.classList.add('simple');else XV.classList.remove('simple');
+  XI.pid=(opts&&opts.pid)||null;
+  var bar=XV.querySelector('.xvbar');
+  if(XI.pid&&typeof S!=='undefined'&&typeof put==='function'&&typeof me!=='undefined'&&me.id){bar.hidden=false;xvRxFill();xvBarRefresh()}else{bar.hidden=true}
+  XV.querySelector('.xvcs').hidden=true;
   XV.hidden=false;
   document.body.style.overflow='hidden';
   requestAnimationFrame(function(){XV.classList.add('on')});
@@ -2679,7 +2752,7 @@ document.addEventListener('click',function(e){
     var a=im.closest('article');
     var list=a?imgsOfArticle(a):[{src:im.currentSrc||im.src,name:'xocial.jpg'}];
     var idx=Math.max(0,list.findIndex(function(x){return x.src===(im.currentSrc||im.src)}));
-    e.preventDefault();e.stopPropagation();xvOpen(list,idx);buzz(6);return;
+    e.preventDefault();e.stopPropagation();xvOpen(list,idx,a&&a.dataset&&a.dataset.id?{pid:a.dataset.id}:null);buzz(6);return;
   }
   var al=e.target.closest&&e.target.closest('#album>div[data-a]');
   if(al){
@@ -3075,7 +3148,12 @@ document.addEventListener('click',function(e){
     if(!pu)return;
     var a=(typeof avatarOf==='function')?avatarOf(pu):'';
     if(!a)return;
-    if(window.XV)window.XV([{src:a,name:'profile-photo.jpg'}],0,{simple:true});
+    var avp=null;
+    try{var PS=(typeof S!=='undefined'&&S.posts)||{};
+      var en=Object.keys(PS).filter(function(k){return PS[k].uid===pu&&PS[k].kind==='avatar'&&!PS[k].rp}).sort(function(x,y){return PS[y].ts-PS[x].ts})[0];
+      if(en)avp=en;
+    }catch(x2){}
+    if(window.XV)window.XV([{src:a,name:'profile-photo.jpg'}],0,avp?{pid:avp}:{simple:true});
   }catch(x){}
 },true);
 window.XV=xvOpen; /* للاختبار */
