@@ -1208,6 +1208,15 @@ article .pgx-fsrc{padding:0 0 8px}
 .pgx-cms .cmrxs[hidden]{display:none}
 .pgx-cms .cmrxs button{background:none;border:0;font-size:16px;padding:1px 3px;cursor:pointer;opacity:.55;border-radius:10px}
 .pgx-cms .cmrxs button.on,.pgx-cms .cmrxs button:active{opacity:1;background:var(--card)}
+.pgx-rxs{display:flex;gap:6px;justify-content:center;padding:6px}
+.pgx-rxs[hidden]{display:none}
+.pgx-rxs button{font-size:24px;background:none;border:0;cursor:pointer;opacity:.6;border-radius:12px;padding:2px 6px}
+.pgx-rxs button.on,.pgx-rxs button:active{opacity:1;background:var(--card2)}
+.pgx-actions button .emo{font-size:16px}
+.reel .rl-rxs{position:absolute;bottom:84px;left:12px;display:flex;gap:4px;background:var(--card2);border-radius:20px;padding:4px 8px;z-index:5}
+.reel .rl-rxs[hidden]{display:none}
+.reel .rl-rxs button{font-size:22px;background:none;border:0;cursor:pointer;opacity:.65;border-radius:10px;padding:1px 4px}
+.reel .rl-rxs button.on,.reel .rl-rxs button:active{opacity:1;background:var(--card)}
 
 /* ===== v73: نفس v72 (نفس الألوان الهادية والأحجام) — تايبوغرافي مريح: أوزان عادية للنصوص، الغامق للاسم وعناوين الأقسام بس، تباعد أسطر ~1.7، مسافات أوسع بين الصفوف ===== */
 #v-profile{
@@ -2296,7 +2305,9 @@ $('#sv').onclick=e=>{if(!e.target.closest('video')){$('#sv').hidden=true;$('#sv'
 function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs'){window._prevSN=ls('seenN');ls('seenN',Date.now());}if(t==='friends')loadPeople();draw()}
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 document.addEventListener('click',e=>{const g=e.target.closest('.sc [data-go]');if(g)go(g.dataset.go)});
-$('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rail"><button>❤️<small>${124-i*37}</small></button><button>💬<small>${18-i*6}</small></button><button>↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw">متابعة</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('');
+window.renderReels=function(){const rlx=S.rlx||(S.rlx={});$('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;const my=rlx[i];return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rxs" hidden>${E.map(e=>`<button data-rle="${e}" data-rli="${i}">${e}</button>`).join('')}</div><div class="rl-rail"><button data-rli="${i}" class="${my?'on':''}">${my?my.e:'❤️'}<small>${124-i*37+(my?1:0)}</small></button><button>💬<small>${18-i*6}</small></button><button>↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw">متابعة</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('')};
+renderReels();
+document.addEventListener('click',e=>{const pk=e.target.closest('.rl-rail [data-rli]');if(pk){const reel=pk.closest('.reel'),r=reel&&reel.querySelector('.rl-rxs');if(r)r.hidden=!r.hidden;return}const pe=e.target.closest('[data-rle]');if(pe){const rlx=S.rlx||(S.rlx={});const i=pe.dataset.rli;if(rlx[i]&&rlx[i].e===pe.dataset.rle)delete rlx[i];else rlx[i]={e:pe.dataset.rle,ts:Date.now()};renderReels()}});
 const closeAll=()=>{$('#drawer').classList.remove('show');$('#sheet').classList.remove('show');$('#rpSheet').classList.remove('show');$('#cmSheet').classList.remove('show');CMPOST=null;$('#ov').classList.remove('show')};
 // v82: swipe between bottom tabs (RTL row: swipe left = next tab, swipe right = previous)
 const TABS=['home','reels','dir','pages','groups','profile'];
@@ -3867,7 +3878,8 @@ function postCard(pid,p,isGroup,canInteract){
  if(canInteract===undefined)canInteract=true;
  const likes=isGroup?Object.values(D.grx).filter(r=>r.pid===pid):Object.values(S.rx||{}).filter(r=>r.pid===pid);
  const cms=isGroup?Object.entries(D.gcm).filter(([,c])=>c.pid===pid):Object.entries(S.cm||{}).filter(([,c])=>c.pid===pid);
- const liked=!!(isGroup?D.grx:S.rx)[pid+'_'+kk(me.id)];
+ const liked=(isGroup?D.grx:S.rx)[pid+'_'+kk(me.id)];
+ const emos=(typeof E!=='undefined'&&E)?E:['👍','❤️','😂','😮','😢','😡'];
  let author;
  if(!isGroup&&p.pg&&D.pages[p.pg])author=avHtml(D.pages[p.pg].name,D.pages[p.pg].av,'pgx-pav')+'<div><b>'+esc(D.pages[p.pg].name)+'</b><small>'+ago(p.ts)+' \u00b7 \u0635\u0641\u062d\u0629</small></div>';
  else author='<span class="pgx-ulink" data-uopen="'+esc(p.uid)+'">'+avHtml(pname(p.uid),null,'pgx-pav')+'</span><div class="pgx-ulink" data-uopen="'+esc(p.uid)+'"><b>'+esc(pname(p.uid))+'</b><small>'+ago(p.ts)+'</small></div>';
@@ -3879,14 +3891,15 @@ function postCard(pid,p,isGroup,canInteract){
  const cmHtml=cms.sort((a,b)=>(a[1].ts||0)-(b[1].ts||0)).map(function(en){const cid=en[0],c=en[1];const store2=isGroup?D.grx:S.rx;const clk=cid+'_'+kk(me.id);const cln=Object.values(store2).filter(function(r){return r.pid===cid}).length;const myr=store2[clk];return '<div class="cmp"><span class="pgx-ulink" data-uopen="'+esc(c.uid)+'">'+avHtml(pname(c.uid),null,'pgx-cav')+'<b>'+esc(pname(c.uid))+'</b></span> '+esc(c.x)+(canInteract?'<button class="cmlk'+(myr?' on':'')+'" data-cpk="'+esc(cid)+'" data-g="'+(isGroup?1:0)+'" aria-label="تفاعل">'+(myr?'<span class="emo">'+myr.e+'</span>':ic('#i-thumb'))+(cln?'<b class="n">'+cln+'</b>':'')+'</button><span class="cmrxs" hidden>'+emos.map(function(e){return '<button data-ce="'+esc(cid)+'" data-e="'+e+'" data-g="'+(isGroup?1:0)+'"'+(myr&&myr.e===e?' class="on"':'')+'>'+e+'</button>'}).join('')+'</span>':'')+'</div>'}).join('');
  return '<div class="pgx-post">'+author+
   (p.x?'<p>'+esc(p.x)+'</p>':'')+media+
-  '<div class="pgx-actions">'+(canInteract?'<button class="'+(liked?'on':'')+'" data-like="'+pid+'" data-g="'+(isGroup?1:0)+'">'+ic('#i-thumb')+'<span>\u062a\u0641\u0627\u0639\u0644</span>'+(likes.length?'<b class="n">'+likes.length+'</b>':'')+'</button>':'<span class="pgx-stat">'+ic('#i-thumb')+likes.length+'</span>')+
+  '<div class="pgx-rxs" hidden>'+emos.map(function(e){return '<button data-pe="'+pid+'" data-e="'+e+'" data-g="'+(isGroup?1:0)+'"'+(liked&&liked.e===e?' class="on"':'')+'>'+e+'</button>'}).join('')+'</div>'+
+  '<div class="pgx-actions">'+(canInteract?'<button class="'+(liked?'on':'')+'" data-pk="'+pid+'" data-g="'+(isGroup?1:0)+'">'+(liked?'<span class="emo">'+liked.e+'</span>':ic('#i-thumb'))+'<span>'+(liked?'\u062a\u0641\u0627\u0639\u0644\u062a':'\u062a\u0641\u0627\u0639\u0644')+'</span>'+(likes.length?'<b class="n">'+likes.length+'</b>':'')+'</button>':'<span class="pgx-stat">'+ic('#i-thumb')+likes.length+'</span>')+
   '<button data-cmt="'+pid+'">'+ic('#i-comment')+'<span>\u062a\u0639\u0644\u064a\u0642</span>'+(cms.length?'<b class="n">'+cms.length+'</b>':'')+'</button>'+(!isGroup&&canInteract?'<button data-rpshare="'+pid+'">'+ic('#i-share')+'<span>\u0645\u0634\u0627\u0631\u0643\u0629</span></button>':'')+(canDel?'<button class="pgx-del" data-pdel="'+pid+'" data-g="'+(isGroup?1:0)+'">'+ic('#i-trash')+'</button>':'')+'</div>'+
   '<div class="pgx-cms"'+(CMOPEN[pid]?'':' hidden')+'>'+cmHtml+'</div>'+
   (canInteract?'<div class="pgx-cmrow"><input id="cmi-'+pid+'" placeholder="\u0627\u0643\u062a\u0628 \u062a\u0639\u0644\u064a\u0642\u064b\u0627..."><button data-cms="'+pid+'" data-g="'+(isGroup?1:0)+'">\u0625\u0631\u0633\u0627\u0644</button></div>':'')+'</div>'}
-async function toggleLike(pid,isGroup){
+async function reactPost(pid,isGroup,em){
  const col=isGroup?'grx':'rx',store=isGroup?D.grx:S.rx,k=pid+'_'+kk(me.id);
- if(store[k]){await delDoc(col,k);delete store[k]}
- else{const v={pid:pid,uid:me.id,e:'👍',ts:Date.now()};await putDoc(col,k,v);store[k]=v}
+ if(store[k]&&store[k].e===em){await delDoc(col,k);delete store[k]}
+ else{const v={pid:pid,uid:me.id,e:em,ts:Date.now()};await putDoc(col,k,v);store[k]=v}
  snd2('like');rerender();
 }
 async function reactComment(cid,isGroup,em){
@@ -4139,7 +4152,8 @@ function bind(){
   else if(x=t.closest('[data-cpk]')){const cmp=x.closest('.cmp');const r=cmp&&cmp.querySelector('.cmrxs');if(r)r.hidden=!r.hidden}
   else if(x=t.closest('[data-ce]')){await reactComment(x.dataset.ce,x.dataset.g==='1',x.dataset.e)}
   else if(x=t.closest('[data-cmt]')){const pid2=x.dataset.cmt;CMOPEN[pid2]=!CMOPEN[pid2];const card=x.closest('.pgx-post');const list=card&&card.querySelector('.pgx-cms');if(list){list.hidden=!CMOPEN[pid2];if(CMOPEN[pid2]){const inp=card.querySelector('.pgx-cmrow input');inp&&inp.focus()}}}
-  else if(x=t.closest('[data-like]')){await toggleLike(x.dataset.like,x.dataset.g==='1')}
+  else if(x=t.closest('[data-pk]')){const card=x.closest('.pgx-post');const r=card&&card.querySelector('.pgx-rxs');if(r)r.hidden=!r.hidden}
+  else if(x=t.closest('[data-pe]')){await reactPost(x.dataset.pe,x.dataset.g==='1',x.dataset.e)}
   else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1')}
   else if(x=t.closest('[data-pdel]')){if(confirm('تحذف المنشور ده؟'))await deletePost(x.dataset.pdel,x.dataset.g==='1')}
   else if(x=t.closest('[data-pgadm]')){const k=x.dataset.pgadm;const r=await rpcCall('pg_set_role',{p_pg:cur.pg,p_member:D.pgm[k].uid,p_role:'admin'});if(r.error)return;D.pgm[k].role='admin';if(DEMO)await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
