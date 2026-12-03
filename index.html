@@ -1610,6 +1610,9 @@ nav button.on{color:#4db6a6!important;background:color-mix(in srgb,#4db6a6 10%,t
 /* 4) الهيدر يختفي مع النزول ويرجع مع الطلوع (سلوك فيسبوك) */
 header{transition:transform .3s var(--ease)}
 body.hdhide header{transform:translateY(-110%)}
+/* تبويبات الفيد تختفي مع الهيدر (طلب وليد v78.1) */
+.chips{transition:transform .3s var(--ease)}
+body.hdhide .chips{transform:translateY(-240%)}
 
 /* 5) الريلز: ملء الشاشة بسناب عمودي + شريط تفاعل جانبي زي فيسبوك */
 #v-reels{padding:0!important;height:calc(100dvh - 172px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:0}
@@ -2205,7 +2208,7 @@ document.addEventListener('click',e=>{
  if(a){const id=a.dataset.id;if(!S.posts[id])return;
   if(t.closest('.lk')){const r=a.querySelector('.rxs');r.hidden=!r.hidden}
   else if(t.closest('[data-e]')){const k=id+'_'+kk(me.id),em=t.closest('[data-e]').dataset.e;S.rx[k]&&S.rx[k].e===em?del('rx',k):put('rx',k,{pid:id,uid:me.id,e:em,ts:Date.now()})}
-  else if(t.closest('.clk')){const b=t.closest('.clk'),cid=b.dataset.c,k=cid+'_'+kk(me.id);S.rx[k]?del('rx',k):put('rx',k,{pid:cid,uid:me.id,e:'👍',ts:Date.now()})}
+  else if(t.closest('.clk')){const b=t.closest('.clk'),cid=b.dataset.c,k=cid+'_'+kk(me.id);S.rx[k]?del('rx',k):put('rx',k,{pid:cid,uid:me.id,e:'👍',ts:Date.now()});const n=Object.values(S.rx).filter(x=>x.pid===cid).length;b.classList.toggle('on',!!S.rx[k]);b.innerHTML='<svg class="si s20"><use href="#i-thumb"/></svg> إعجاب'+(n?' · '+n:'')}
   else if(t.closest('.cmb')){const c=a.querySelector('.cm');c.hidden=!c.hidden;c.hidden?OPEN.delete(id):OPEN.add(id);if(!c.hidden)c.querySelector('input').focus()}
   else if(t.closest('.sm'))summ(id);
   else if(t.closest('.cs')){const i=a.querySelector('.cm input'),v=i.value.trim();if(v){i.value='';i.blur();OPEN.add(id);sendCm(id,v)}}
