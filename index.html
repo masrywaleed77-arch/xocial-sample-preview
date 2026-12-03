@@ -2289,7 +2289,7 @@ document.addEventListener('touchstart',e=>{
  if(e.touches.length!==1){_tsok=false;return}
  _tsok=true;
  if(e.target.closest&&e.target.closest('#mst,.chips,.ntabs')){_tsok=false;return}
- for(let el=e.target;el&&el!==document.body;el=el.parentElement){
+ for(let el=e.target;el&&el!==document.body&&!el.classList.contains('view');el=el.parentElement){
   const tn=el.tagName;
   if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||el.isContentEditable){_tsok=false;return}
   if(el.scrollWidth>el.clientWidth+4){_tsok=false;return}
