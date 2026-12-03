@@ -1442,6 +1442,134 @@ article.card>.md img,article.card>.md video{width:100%;height:auto;max-height:mi
 article.card .ph{margin-bottom:8px}
 article.card .txt{margin-bottom:8px}
 
+/* ===== v76: التصميم الجديد على باقي التطبيق (ريلز/أماكن/صفحات/جروبات/رسائل/إشعارات/بحث/إعدادات/قائمة/منشور/دخول) =====
+   نفس لغة v71-v75: سطوح زجاج هادئة + لون أساسي muted (تيل #4db6a6 / بنفسجي #8f7bd8) + مقياس خط واضح */
+
+/* ---------- 1) اللون الأساسي الهادئ بدل الأزرق القديم ---------- */
+/* زراير أساسية */
+.btn,.st.new b,#login .gb,.diradd,.rvsend,.ap-send,.pgx-btn,.pgx-cmrow button,#pp .pp-foot .nav{
+  background:linear-gradient(135deg,#4db6a6,#8f7bd8)!important;
+  box-shadow:0 6px 16px rgba(77,182,166,.16)!important;
+  color:#fff!important;border:0!important;
+}
+/* الحالة النشطة في الفلاتر والتبويبات: تint هادئ بدل أزرق صريح */
+.chips button.on,.ntabs button.on,.dirchips button.on,.pgx-tabs button.on{
+  background:rgba(77,182,166,.15)!important;
+  border:1px solid rgba(77,182,166,.38)!important;
+  color:#cfeee6!important;font-weight:700!important;
+  box-shadow:none!important;
+}
+.dirchips button.on .dot{background:#4db6a6!important}
+/* روابط وأيقونات كانت بتستخدم الأزرق القديم */
+.act button.on,.qc>b,.pgx-actions button.on,.chin button,.cmr button,.pgx-back,.pgx-cm b,
+#pp .pp-row>.si,.dircity .si,#pp .pp-src a,.dirsort button.on{color:#4db6a6!important}
+.pgx-actions button.on{background:rgba(77,182,166,.12)!important}
+/* فوكس الحقول */
+.dirsearch input:focus,.fl input:focus,.fl select:focus,.fl textarea:focus,
+#pg input:focus,#pg textarea:focus,.sheet textarea:focus,.pgx-composer textarea:focus,
+.pgx-ovbox input:focus,.pgx-ovbox textarea:focus,.pgx-ovbox select:focus{
+  border-color:rgba(77,182,166,.55)!important;box-shadow:0 0 0 3px rgba(77,182,166,.14)!important;outline:0!important;
+}
+.dirrange input[type=range]{accent-color:#4db6a6!important}
+
+/* ---------- 2) سطوح زجاج لباقي الشاشات ---------- */
+.row,.dircard,.dirempty,.dirnote,.dircity,.rv,.diradd,
+.pgx-card,.pgx-post,.pgx-composer,.pgx-search,
+#pp .pp-row,#pp .pp-hours,#pp .pp-rev,.pp-pendbox,
+.chx-menu,.chx-sheet,.sheet,.rpov .rpbx{
+  background:rgba(13,21,26,.72)!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.07)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.22)!important;
+}
+#pp .pp-pill:not(.op){
+  background:rgba(13,21,26,.72)!important;border:1px solid rgba(255,255,255,.07)!important;
+}
+/* صفوف القوائم (رسائل/إشعارات/محظورين) تبقى كروت زجاج عايمة */
+.row{margin:6px 10px;border-radius:14px}
+#chList .row,#v-notifs .row{cursor:pointer}
+/* الزراير الثانوية (btn.g): زجاج فاتح خفيف بدل الرمادي المسطح */
+.btn.g{
+  background:rgba(255,255,255,.05)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  color:var(--tx)!important;box-shadow:none!important;
+}
+.btn.g:hover{background:rgba(77,182,166,.10)!important}
+/* تبويبات وفرز وحقول داخلية */
+.ntabs button,.dirsort,.opts select,.chips button{
+  background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;
+}
+.dirsort{background:rgba(13,21,26,.6)!important}
+.dirsort button.on{background:rgba(255,255,255,.08)!important;box-shadow:none!important}
+.cm p,.chin input,#chSearch input,.cm input,.sheet textarea,.pgx-cmrow input{
+  background:rgba(255,255,255,.05)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+}
+/* مدخلات الأماكن/الصفحات */
+.dirsearch input,.fl input,.fl select,.fl textarea,.rvform textarea,.pgx-ovbox input,.pgx-ovbox textarea,.pgx-ovbox select{
+  background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09)!important;
+}
+/* شيت المنشور والشيتات: زجاج أقوى + حواف */
+.sheet,.chx-sheet{
+  background:rgba(11,18,23,.9)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.09)!important;border-bottom:0!important;
+  box-shadow:0 -10px 32px rgba(0,0,0,.4)!important;
+}
+/* القائمة الجانبية */
+.drawer{
+  background:rgba(9,16,20,.92)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-inline-start:1px solid rgba(255,255,255,.07);
+}
+/* اختصارات القائمة: بلاطات زجاج هادية بدل الألوان الصارخة */
+.sc span{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.09)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.mi{font-weight:500}
+.mi:active{background:rgba(255,255,255,.05);border-radius:12px}
+
+/* ---------- 3) الرسائل: فقاعات هادئة ---------- */
+.mg{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.07);
+}
+.mg.me{
+  background:linear-gradient(135deg,rgba(77,182,166,.85),rgba(143,123,216,.85))!important;
+  color:#fff!important;border:0;
+}
+#chOpts,.chx-back{background:rgba(0,0,0,.35)}
+#rpBar{background:rgba(77,182,166,.08)!important;border-inline-start-color:#4db6a6!important}
+
+/* ---------- 4) الريلز: بلاطات هادئة (الألوان الصريحة اتشالت من المصدر) ---------- */
+.reel{
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+  text-shadow:0 1px 8px rgba(0,0,0,.5);
+}
+
+/* ---------- 5) صفحات/جروبات: غلاف هادئ ---------- */
+.pgx-cover{background:linear-gradient(160deg,#2e4a4f,#3d3554)!important}
+
+/* ---------- 6) شاشة الدخول ---------- */
+#login .gb{box-shadow:0 8px 20px rgba(77,182,166,.2)!important}
+#login .nb{border-color:rgba(77,182,166,.4)!important;color:#4db6a6!important}
+
+/* ---------- 7) مقياس الخط على الشاشات الباقية ---------- */
+.row b,.pgx-info b,.dcb b{font-weight:700}
+.row small,.pgx-info small,.dcb small,.dcmeta{font-weight:500}
+.pgx-tabs button,.ntabs button,.chips button,.dirchips button{font-weight:600}
+.mi small,.dirnote,.rvnote,.pgx-memline{font-weight:400}
+.pgx-head h2,.dirtitle b{font-weight:800}
+
+/* ---------- 8) الستوريز: إطار هادئ ---------- */
+.st{
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#4db6a6,#8f7bd8) border-box!important;
+}
+.st .r{border-color:#8f7bd8!important}
+
 </style>
 </head>
 <body>
@@ -1451,7 +1579,7 @@ article.card .txt{margin-bottom:8px}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v75</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v76</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1585,7 +1713,7 @@ function MU(id){if(window.DEMO_MEDIA&&DEMO_MEDIA[id])return DEMO_MEDIA[id];if(!i
 let sb=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const grads=['linear-gradient(160deg,#ff9a5a,#ff4d79)','linear-gradient(160deg,#4facfe,#00c6a7)','linear-gradient(160deg,#a18cd1,#fbc2eb)','linear-gradient(160deg,#f6d365,#fda085)'];
+const grads=['linear-gradient(160deg,#2e4a4f,#1b2f33)','linear-gradient(160deg,#3d3554,#241f33)','linear-gradient(160deg,#2f4256,#1e2a38)','linear-gradient(160deg,#4a4030,#332b20)'];
 const E=['👍','❤️','😂','😮','😢','😡'],C=['posts','rx','cm','ms','st','fw','qa','sv','saves'],LIM={posts:100,rx:500,cm:500,ms:500,st:50,fw:500,qa:500,sv:500,saves:500};
 const S={};C.forEach(c=>S[c]={});
 let FEED='all',as=null,FILE=null,db=null,user=null,me={id:'local',name:'أنا',color:'#6a4cff',bio:'',link:'',coverLocal:''},N={},PEOPLE=[],cur='',mode='post';
@@ -2702,7 +2830,7 @@ function xboot(){
     if(!sessionStorage.getItem('xv8')){
       sessionStorage.setItem('xv8','1');
       var t=document.createElement('div');t.className='xver';
-      t.textContent='نسخة المعاينة v75 · اضغط على أي صورة تكبر';
+      t.textContent='نسخة المعاينة v76 · التصميم الجديد على كل التطبيق';
       document.body.appendChild(t);
       T(function(){t.classList.add('out')},3600);
       T(function(){t.remove()},4300);
@@ -2711,7 +2839,7 @@ function xboot(){
 }
 try{new MutationObserver(function(){try{xbadges()}catch(e){}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){T(xboot,400)});else T(xboot,400);
-window.XPROV='v75';
+window.XPROV='v76';
 /* الضغط على الصورة الشخصية في البروفايل يكبّرها */
 document.addEventListener('click',function(e){
   var p=e.target.closest&&e.target.closest('#pav');
