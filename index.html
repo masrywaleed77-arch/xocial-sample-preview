@@ -858,12 +858,12 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 #ep .ep-body{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 14px 8px;width:100%;max-width:720px;margin:0 auto;-webkit-overflow-scrolling:touch}
 #ep .ep-prev{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
 #ep .ep-cov{height:96px;background:linear-gradient(135deg,#4f7cff,#9333ea);background-size:cover;background-position:center}
-#ep .ep-prow{display:flex;gap:12px;align-items:flex-start;padding:0 14px 14px;margin-top:-28px}
-#ep .ep-av{width:64px;height:64px;border-radius:50%;border:4px solid var(--card);background:var(--card2) center/cover;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;flex:none}
-#ep .ep-pinfo{flex:1;min-width:0;padding-top:32px}
+#ep .ep-prow{display:block;position:relative;padding:40px 14px 14px;margin-top:0;text-align:center}
+#ep .ep-av{width:64px;height:64px;border-radius:50%;border:4px solid var(--card);background:var(--card2) center/cover;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;position:absolute;top:-32px;left:50%;transform:translateX(-50%);margin:0}
+#ep .ep-pinfo{min-width:0;padding-top:0}
 #ep .ep-pname{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ep .ep-pbio{font-size:12.5px;color:var(--tx2);margin-top:3px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-#ep .ep-plink{font-size:12px;color:var(--bl);direction:ltr;text-align:right;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ep .ep-plink{font-size:12px;color:var(--bl);direction:ltr;text-align:center;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ep .ep-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 #ep label.ep-l{display:block;font-size:12.5px;color:var(--tx2);font-weight:700;margin-bottom:7px}
 #ep input[type=text],#ep input[type=url],#ep textarea{width:100%;box-sizing:border-box;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;outline:0}
@@ -1738,7 +1738,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v85.2</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
