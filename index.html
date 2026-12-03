@@ -1612,7 +1612,7 @@ header{transition:transform .3s var(--ease)}
 body.hdhide header{transform:translateY(-110%)}
 
 /* 5) الريلز: ملء الشاشة بسناب عمودي + شريط تفاعل جانبي زي فيسبوك */
-#v-reels{padding:0!important;height:calc(100dvh - 124px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:0}
+#v-reels{padding:0!important;height:calc(100dvh - 172px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:0}
 #v-reels::-webkit-scrollbar{display:none}
 #v-reels .reel{
   height:100%!important;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;
@@ -1631,6 +1631,9 @@ body.hdhide header{transform:translateY(-110%)}
 #v-reels .reel p{margin:0;font-size:13.5px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.65);max-width:78%}
 .rl-prog{position:absolute;top:0;left:0;right:0;height:2.5px;background:rgba(255,255,255,.18);z-index:2}
 .rl-prog i{display:block;height:100%;width:38%;background:#fff;border-radius:2px}
+
+/* إخفاء أيقونة التشغيل الوسطى في وضع ملء الشاشة */
+#v-reels .reel:after{content:none!important}
 
 /* 6) القائمة: شاشة كاملة + شبكة اختصارات زي فيسبوك */
 .drawer{max-width:none!important;width:100%!important;border-radius:0!important;border-inline-start:0!important}
