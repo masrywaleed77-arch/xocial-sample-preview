@@ -1905,6 +1905,14 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 .edhint[hidden]{display:none}
 .edhint span{line-height:1.5}
 .edhint button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;flex:none}
+/* v90.9: غلاف الملف الشخصي كامل بنسبة الصورة + خلفية مموّهة + الأفاتار والكارت فوق الصورة */
+#v-profile .cover.hasimg{height:auto;background-image:none;background-color:#0b1220;overflow:hidden;border-radius:0 0 26px 26px;padding-bottom:46px}
+#v-profile .cover.hasimg .cvimg{display:block;position:static;inset:auto;width:100%;height:auto;max-height:70vh;object-fit:contain;background:none;border-radius:0;pointer-events:none;z-index:1}
+#v-profile .cover.hasimg::before{content:'';position:absolute;inset:0;background-image:linear-gradient(180deg,rgba(8,12,20,.42),rgba(8,12,20,.62)),var(--cvu);background-size:cover;background-position:center;filter:blur(26px) saturate(1.35);transform:scale(1.12);pointer-events:none;z-index:0}
+#v-profile .cover.hasimg::after{background:none}
+#v-profile .cover.hasimg+.glass{margin-top:0}
+#v-profile .pf2>.glass{position:relative;z-index:2}
+.xv9{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);font-weight:700;font-size:11px}
 
 </style>
 </head>
@@ -1915,7 +1923,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.8 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.9 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2281,7 +2289,7 @@ async function shareApp(){const url=location.protocol.startsWith('http')?locatio
 /* الغلاف */
 const CV={};
 async function coverUrl(path){if(!path||!/^[0-9a-f-]{36}\/cover-\d+\.jpg$/.test(path))return '';const c=CV[path];if(c&&c.exp>Date.now())return c.url;let url='';try{const r=await sb.storage.from('covers').createSignedUrl(path,3600);if(!r.error&&r.data&&r.data.signedUrl)url=r.data.signedUrl}catch(e){}if(!url){try{const p=sb.storage.from('covers').getPublicUrl(path);if(p&&p.data&&p.data.publicUrl)url=p.data.publicUrl}catch(e){}}if(!url)return '';CV[path]={url:url,exp:Date.now()+3000000};return CV[path].url}
-async function paintCover(u){const el=$('#v-profile .cover');if(!el)return;const path=u===me.id?me.cover_path:(N[u]&&N[u].cover_path);if(!path){el.style.backgroundImage='';el.classList.remove('hasimg');return}const url=await coverUrl(path);if(!url||(VU||me.id)!==u)return;const img=new Image();img.onload=()=>{if((VU||me.id)===u){el.style.backgroundImage=`url("${url.replace(/"/g,'%22')}")`;if(!el.querySelector('.cvimg')){const cv=document.createElement('div');cv.className='cvimg';el.appendChild(cv)}el.classList.add('hasimg')}};img.src=url}
+async function paintCover(u){const el=$('#v-profile .cover');if(!el)return;const path=u===me.id?me.cover_path:(N[u]&&N[u].cover_path);if(!path){el.style.backgroundImage='';el.classList.remove('hasimg');el.style.removeProperty('--cvu');const _oc=el.querySelector('.cvimg');if(_oc)_oc.remove();return}const url=await coverUrl(path);if(!url||(VU||me.id)!==u)return;const img=new Image();img.onload=()=>{if((VU||me.id)!==u)return;const U=`url("${url.replace(/"/g,'%22')}")`;el.style.setProperty('--cvu',U);el.style.backgroundImage='none';const _o=el.querySelector('.cvimg');if(_o)_o.remove();const cv=document.createElement('img');cv.className='cvimg';cv.alt='';cv.src=url;el.appendChild(cv);el.classList.add('hasimg')};img.src=url}
 function prepCover(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{let W=im.width||1200,H=im.height||630;const MAXW=1600,MAXH=2000;if(W>MAXW){H=Math.round(H*MAXW/W);W=MAXW}if(H>MAXH){W=Math.round(W*MAXH/H);H=MAXH}const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);URL.revokeObjectURL(url);let q=.86;const tryIt=()=>c.toBlob(b=>{if(!b)return rej(new Error('تعذّر معالجة الصورة'));if(b.size<=1.8*1048576||q<.4)b.size<=1.8*1048576?res(b):rej(new Error('الصورة كبيرة بعد الضغط'));else{q-=.1;tryIt()}},'image/jpeg',q);tryIt()};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
 async function saveCover(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('اختار صورة JPG أو PNG أو WEBP');if(file.size>15*1048576)return toast('الصورة أكبر من ١٥ ميجا');
@@ -2372,7 +2380,7 @@ function initCalls(){
  $('#cMute').onclick=e=>{if(!LS)return;LS.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.textContent=LS.getAudioTracks()[0]&&LS.getAudioTracks()[0].enabled?'الميكروفون مفعّل':'الميكروفون مغلق'};
  $('#cCam').onclick=e=>{if(!LS)return;LS.getVideoTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.textContent=LS.getVideoTracks()[0]&&LS.getVideoTracks()[0].enabled?'الكاميرا مفعّلة':'الكاميرا مغلقة'};
  setInterval(()=>{$('#callA').hidden=$('#callV').hidden=$('#chThread').hidden||!cur},500)}
-$('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:2.24,full:1,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
+$('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:0,full:1,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost,cmid=b.dataset.ncomment;$('#dsh').hidden=true;$('#svw').hidden=true;openPostFromNotif(id,cmid)}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
  else if(t.closest('#stPriv'))setPrivate(!me.private);else if(t.closest('#inviteBtn')||t.closest('#inviteBtn2')||t.closest('#stInvite')){closeAll();shareApp()}});
@@ -2688,7 +2696,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.9</span>'}
  as={upload:async b=>{const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
  $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
  ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
