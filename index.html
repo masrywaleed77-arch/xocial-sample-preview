@@ -2797,9 +2797,18 @@ async function vCompress(f){
   function probe(v){
     try{
       v.__xsDur=1;
-      var keep=v.paused;
-      v.currentTime=1e101;
-      setTimeout(function(){try{if(v.currentTime>1e90){v.currentTime=0}else if(keep){v.pause()}}catch(e){}},60);
+      var wasPaused=v.paused;
+      try{v.currentTime=1e101}catch(e){}
+      var n=0;
+      var t=setInterval(function(){
+        n++;
+        try{
+          if(isFinite(v.duration)&&!isNaN(v.duration)&&v.duration>0){
+            clearInterval(t);
+            if(v.paused&&wasPaused&&v.currentTime>0.05){try{v.currentTime=0}catch(e){}}
+          }else if(n>25){clearInterval(t)}
+        }catch(e){clearInterval(t)}
+      },80);
     }catch(e){}
   }
   function scan(){
