@@ -3394,7 +3394,7 @@ window.XV=xvOpen; /* للاختبار */
   wrap();
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xsrp-i');if(!b)return;
     try{var back=document.querySelector('#pg .x,#pgClose');}catch(x){}
-    if(window.closeAll)try{window.closeAll()}catch(x){}
+    var pgx=document.querySelector('#pg');if(pgx)pgx.hidden=true;if(window.closeAll)try{window.closeAll()}catch(x){}
     window.dirOpenPlace&&window.dirOpenPlace(b.dataset.pid)},true);
 })();
 
@@ -4142,7 +4142,7 @@ window.CHX=(function(){
         draw();
         v.onended=function(){setTimeout(function(){try{rec.state!=='inactive'&&rec.stop()}catch(e){}},300)};
         timer=setInterval(function(){prog(Math.min(.98,v.currentTime/v.duration))},300);
-        var p=v.play();if(p&&p.catch)p.catch(function(){fail('play')});
+        var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){fail('play')})});
       };
     });
   }
@@ -4153,7 +4153,7 @@ window.CHX=(function(){
       if(!hevc&&!(opt&&opt.force))return f;
       showOv('الفيديو ده بصيغة HEVC (من الأيفون) وممكن يطلع أسود عند ناس كتير. بنحوّله لصيغة تشتغل عند الكل... سيبك على الصفحة');
       return transcode(f).then(function(g){hideOv();toastM('اتحوّل الفيديو وجاهز للرفع ✅');return g},function(c){
-        hideOv();
+        hideOv();window.__xvErr=c;
         var m=c==='long'?'الفيديو أطول من 90 ثانية ومش هينفع نحوّله هنا. قصّه أو سجّله بإعدادات "الأكثر توافقًا".':
           'مقدرناش نحوّل الفيديو على جهازك. سجّله تاني بإعدادات الكاميرا "الأكثر توافقًا" (H.264) أو حوّله ثم ارفعه.';
         toastM(m);return null});
