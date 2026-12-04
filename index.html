@@ -1923,7 +1923,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.11 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.12 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2290,7 +2290,7 @@ async function shareApp(){const url=location.protocol.startsWith('http')?locatio
 const CV={};
 async function coverUrl(path){if(!path||!/^[0-9a-f-]{36}\/cover-\d+\.jpg$/.test(path))return '';const c=CV[path];if(c&&c.exp>Date.now())return c.url;let url='';try{const r=await sb.storage.from('covers').createSignedUrl(path,3600);if(!r.error&&r.data&&r.data.signedUrl)url=r.data.signedUrl}catch(e){}if(!url){try{const p=sb.storage.from('covers').getPublicUrl(path);if(p&&p.data&&p.data.publicUrl)url=p.data.publicUrl}catch(e){}}if(!url)return '';CV[path]={url:url,exp:Date.now()+3000000};return CV[path].url}
 async function paintCover(u){const el=$('#v-profile .cover');if(!el)return;const path=u===me.id?me.cover_path:(N[u]&&N[u].cover_path);if(!path){el.style.backgroundImage='';el.classList.remove('hasimg');el.style.removeProperty('--cvu');const _oc=el.querySelector('.cvimg');if(_oc)_oc.remove();return}const url=await coverUrl(path);if(!url||(VU||me.id)!==u)return;const img=new Image();img.onload=()=>{if((VU||me.id)!==u)return;const U=`url("${url.replace(/"/g,'%22')}")`;el.style.setProperty('--cvu',U);el.style.backgroundImage='none';const _o=el.querySelector('.cvimg');if(_o)_o.remove();const cv=document.createElement('img');cv.className='cvimg';cv.alt='';cv.src=url;el.appendChild(cv);el.classList.add('hasimg');try{var _c=document.createElement('canvas');_c.width=_c.height=8;var _g=_c.getContext('2d');_g.drawImage(img,0,0,8,8);var _d=_g.getImageData(0,0,8,8).data,_t=0;for(var _i=3;_i<_d.length;_i+=4){if(_d[_i]<250)_t++}el.classList.toggle('covtrans',_t>40)}catch(e){}};img.src=url}
-function prepCover(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{let W=im.width||1200,H=im.height||630;const MAXW=1600,MAXH=2000;if(W>MAXW){H=Math.round(H*MAXW/W);W=MAXW}if(H>MAXH){W=Math.round(W*MAXH/H);H=MAXH}const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);URL.revokeObjectURL(url);let q=.86;const tryIt=()=>c.toBlob(b=>{if(!b)return rej(new Error('تعذّر معالجة الصورة'));if(b.size<=1.8*1048576||q<.4)b.size<=1.8*1048576?res(b):rej(new Error('الصورة كبيرة بعد الضغط'));else{q-=.1;tryIt()}},'image/jpeg',q);tryIt()};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
+function prepCover(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{let W=im.width||1200,H=im.height||630;const MAXW=1600,MAXH=2000;if(W>MAXW){H=Math.round(H*MAXW/W);W=MAXW}if(H>MAXH){W=Math.round(W*MAXH/H);H=MAXH}const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);URL.revokeObjectURL(url);var _a=false;try{var _t2=document.createElement('canvas');_t2.width=_t2.height=16;var _t2g=_t2.getContext('2d');_t2g.drawImage(im,0,0,16,16);var _t2d=_t2g.getImageData(0,0,16,16).data;for(var _j=3;_j<_t2d.length;_j+=4){if(_t2d[_j]<250){_a=true;break}}}catch(e){}if(_a){c.toBlob(function(b){if(!b)return rej(new Error('تعذّر معالجة الصورة'));res(b)},'image/png');return}let q=.86;const tryIt=()=>c.toBlob(b=>{if(!b)return rej(new Error('تعذّر معالجة الصورة'));if(b.size<=1.8*1048576||q<.4)b.size<=1.8*1048576?res(b):rej(new Error('الصورة كبيرة بعد الضغط'));else{q-=.1;tryIt()}},'image/jpeg',q);tryIt()};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
 async function saveCover(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('اختار صورة JPG أو PNG أو WEBP');if(file.size>15*1048576)return toast('الصورة أكبر من ١٥ ميجا');
  let blob;try{blob=await prepCover(file)}catch(e){return toast(e.message)}
@@ -2696,7 +2696,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.11</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.12</span>'}
  as={upload:async b=>{const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
  $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
  ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
@@ -3661,7 +3661,7 @@ window.XV=xvOpen; /* للاختبار */
     var img=st.img;if(!img)return;
     ctx.save();
     ctx.filter=filterStr();
-    ctx.fillStyle='#0b1220';ctx.fillRect(0,0,W,H);
+    if(!st.alpha){ctx.fillStyle='#0b1220';ctx.fillRect(0,0,W,H)}else{ctx.clearRect(0,0,W,H)}
     ctx.translate(W/2,H/2);
     ctx.rotate((st.rot+st.angle)*Math.PI/180);
     var base=Math.max(W/img.width,H/img.height)*st.zoom;
@@ -3691,7 +3691,7 @@ window.XV=xvOpen; /* للاختبار */
   }
   function loadFile(f,cb){
     var u=URL.createObjectURL(f),im=new Image();
-    im.onload=function(){URL.revokeObjectURL(u);st.img=im;st.zoom=1;st.ox=0;st.oy=0;st.rot=0;st.angle=0;el('edAngle').value=0;layout();thumbs();draw();fitHint();cb&&cb()};
+    im.onload=function(){URL.revokeObjectURL(u);st.img=im;st.alpha=false;try{var _t=document.createElement('canvas');_t.width=_t.height=16;var _tg=_t.getContext('2d');_tg.drawImage(im,0,0,16,16);var _td=_tg.getImageData(0,0,16,16).data;for(var _i=3;_i<_td.length;_i+=4){if(_td[_i]<250){st.alpha=true;break}}}catch(e){}st.zoom=1;st.ox=0;st.oy=0;st.rot=0;st.angle=0;el('edAngle').value=0;layout();thumbs();draw();fitHint();cb&&cb()};
     im.onerror=function(){URL.revokeObjectURL(u);cb&&cb('bad')};
     im.src=u;
   }
@@ -3706,11 +3706,11 @@ window.XV=xvOpen; /* للاختبار */
     paint(ctx,w,h,w/s.w);
     c.toBlob(function(b){
       if(!b){toast&&toast('تعذّر تصدير الصورة');return}
-      var name='edited-'+Date.now()+'.jpg';
-      var out=new File([b],name,{type:'image/jpeg'});
+      var name='edited-'+Date.now()+(st.alpha?'.png':'.jpg');
+      var out=new File([b],name,{type:st.alpha?'image/png':'image/jpeg'});
       if(st.i<st.list.length-1){st.list[st.i]=out;st.i++;loadFile(st.list[st.i]);return}
       st.list[st.i]=out;var cb=st.cb,list=st.list;close();cb&&cb(list);
-    },'image/jpeg',.92);
+    },(st.alpha?'image/png':'image/jpeg'),.92);
   }
   function close(){if(st.el)st.el.hidden=true;document.documentElement.style.overflow='';document.body.style.overflow='';st.list=[];st.i=0;st.img=null;st.cb=null}
   window.XEditor={
