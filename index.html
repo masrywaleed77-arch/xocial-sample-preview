@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://zrztpsecsdvcmgkbygeu.supabase.co; media-src 'self' data: blob: https://zrztpsecsdvcmgkbygeu.supabase.co; connect-src 'self' https://zrztpsecsdvcmgkbygeu.supabase.co wss://zrztpsecsdvcmgkbygeu.supabase.co; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#030712"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Xocial">
@@ -226,7 +227,7 @@ nav button{min-width:0}
 #svw .lgh button{font-size:20px;padding:4px 10px}
 #svwB .dtop{margin:0 12px}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2039,7 +2040,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.46 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.47 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2200,7 +2201,7 @@ const pgUnread=(pid,uid)=>(pgLastIn(pid,uid)>pgSeenGet(pid+'|'+uid));
 const pgUnreadCount=pid=>{const t=pgThreads(pid);return Object.keys(t).filter(k=>pgLastIn(pid,k.split('|')[1])>pgSeenGet(k)).length};
 window.pgUnreadCount=pgUnreadCount;window.pgThreads=pgThreads;window.pgUnread=pgUnread;
 const nm=u=>isPgId(u)?pgName(pgOf(u)):(u===me.id?me.name:(N[u]&&N[u].name)||'مستخدم');
-const cl=u=>isPgId(u)?'#0f766e':(u===me.id?me.color:(N[u]&&N[u].color)||'#2d88ff');
+const okc=c=>/^#[0-9a-fA-F]{3,8}$/.test(String(c==null?'':c))?String(c):'#2d88ff'; const cl=u=>isPgId(u)?'#0f766e':okc(u===me.id?me.color:(N[u]&&N[u].color));
 const av=(u,x='')=>{if(isPgId(u)){const pa=pgAv(pgOf(u));return pa?`<div class="av ${x}" style="background:url(${pa}) center/cover"></div>`:`<div class="av ${x}" style="background:${cl(u)}">${esc(pgName(pgOf(u))[0]||'ص')}</div>`}const a=avatarOf(u);return a?`<div class="av ${x}" style="background:url(${a}) center/cover"></div>`:`<div class="av ${x}" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</div>`};
 const ago=t=>{const m=(Date.now()-t)/6e4|0;return m<1?'الآن':m<60?`منذ ${m} د`:m<1440?`منذ ${m/60|0} س`:`منذ ${m/1440|0} يوم`};
 const bd=(el,n)=>{if(el){el.textContent=n;el.hidden=!n}};
@@ -3273,7 +3274,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
  try{await admCheckSuspended()}catch(e){}
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.46</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.47</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
