@@ -1951,7 +1951,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.30 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.31 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2209,7 +2209,7 @@ function flList(k){const fo=Object.values(S.fw),ids=k==='in'?fo.filter(f=>f.b===
 function openPg(t,k){PG=k;$('#pgT').textContent=t;$('#pg').hidden=false;closeAll();const b=$('#pgB');
  if(k==='search'){b.innerHTML='<div style="padding:12px"><input id="srq" class="srq" placeholder="ابحث عن شخص أو منشور..." autocomplete="off"></div><div id="srr"></div>';$('#srq').oninput=()=>{srRes();clearTimeout(SRD);const q=$('#srq').value.trim();if(q.length>=2&&(typeof DEMO==='undefined'||!DEMO)){SRD=setTimeout(()=>{srRes(0);srFetch()},350)}};srRes();setTimeout(()=>$('#srq').focus(),100)}
  else if(k==='in'||k==='out'){const fo=Object.values(S.fw);need(k==='in'?fo.filter(f=>f.b===me.id).map(f=>f.a):fo.filter(f=>f.a===me.id).map(f=>f.b));pgDraw()}
- else if(k==='set'){b.innerHTML=`<div class="card"><b>المظهر</b><div class="ntabs" style="padding:8px 0 0"><button data-th="auto">تلقائي</button><button data-th="light">نهاري</button><button data-th="dark">ليلي</button></div></div><div class="card"><b>الأصوات</b><button class="btn g" id="stSnd">${MUTE?'الأصوات متوقفة':'الأصوات مفعّلة'}</button></div><div class="card"><b>خصوصية المتابعة</b><button class="btn g" id="stPriv">${me.private?'🔒 حساب خاص: أوافق على المتابعين':'🌐 حساب عام: أي حد يتابعني'}</button><small style="color:var(--tx2)">لو خاص، أي حد عايز يتابعك بيبعتلك طلب وانت تقبله أو ترفضه.</small></div><div class="card"><b>الأمان والقانوني</b><button class="btn g" data-lg="blocked">🚫 المحظورين</button><button class="btn g" data-lg="terms">شروط الاستخدام</button><button class="btn g" data-lg="privacy">سياسة الخصوصية</button></div><div class="card"><b>شارك Xocial</b><button class="btn g" id="stInvite">📣 ادعُ أصدقاءك</button></div><div class="card"><b>الحساب</b><p>${esc(me.name)}</p><button class="btn g" id="stLogout">تسجيل الخروج</button></div>`}}
+ else if(k==='set'){b.innerHTML=`<div class="card"><b>المظهر</b><div class="ntabs" style="padding:8px 0 0"><button data-th="auto">تلقائي</button><button data-th="light">نهاري</button><button data-th="dark">ليلي</button></div></div><div class="card"><b>الأصوات</b><button class="btn g" id="stSnd">${MUTE?'الأصوات متوقفة':'الأصوات مفعّلة'}</button></div><div class="card"><b>خصوصية المتابعة</b><button class="btn g" id="stPriv">${me.private?'🔒 حساب خاص: أوافق على المتابعين':'🌐 حساب عام: أي حد يتابعني'}</button><small style="color:var(--tx2)">لو خاص، أي حد عايز يتابعك بيبعتلك طلب وانت تقبله أو ترفضه.</small></div><div class="card"><b>الأمان والقانوني</b><button class="btn g" data-lg="blocked">🚫 المحظورين</button><button class="btn g" data-lg="terms">شروط الاستخدام</button><button class="btn g" data-lg="privacy">سياسة الخصوصية</button></div><div class="card"><b>شارك Xocial</b><button class="btn g" id="stInvite">📣 ادعُ أصدقاءك</button></div><div class="card"><b>الحساب</b><p>${esc(me.name)}</p><button class="btn g" id="stLogout">تسجيل الخروج</button></div><div class="card"><b>حذف الحساب</b><small style="color:var(--tx2);display:block;line-height:1.8;margin:0 0 8px">بيتمسح كل حاجة نهائيًا ومفيش رجوع.</small><button class="btn g" id="stDel" style="color:#dc2626">حذف حسابي</button></div>`}}
 function pgDraw(){if($('#pg').hidden)return;if(PG==='in'||PG==='out')$('#pgB').innerHTML=(PG==='in'?'':'')+flList(PG)+'<div class="card" style="color:var(--tx2);font-size:12px">بتظهر لك علاقاتك أنت بس، لأن قاعدة البيانات بتخفي علاقات الآخرين لخصوصيتهم.</div>';else if(PG==='search'&&$('#srq'))srRes()}
 document.addEventListener('click',e=>{const t=e.target,a=t.closest('article'),id=a&&a.dataset.id;
  if(t.closest('.ed')&&id){EDIT=id;draw();const ta=document.querySelector('.edta');ta&&ta.focus()}
@@ -2602,6 +2602,56 @@ $('#addStory').onclick=()=>openSheet('story');
 $('#ptabs').onclick=e=>{const b=e.target.closest('button[data-pt]');if(!b)return;$$('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));['ov','show','ins','echo','coll'].forEach(k=>{var p=$('#pane-'+k);if(p)p.hidden=k!==b.dataset.pt})};
 $('#pstats').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;$(b.dataset.st==='in'?'#flIn':'#flOut').click()};
 $('#editMe').onclick=()=>{if(window.epOpen)epOpen();else openPg('الإعدادات','set')};
+
+/* ===== حذف الحساب ===== */
+function delOv(){
+  var o=document.getElementById('delOv');if(o)o.remove();
+  o=document.createElement('div');o.id='delOv';o.className='rpov';
+  o.innerHTML='<div class="rpbx"><b style="font-size:16px;color:#dc2626">حذف الحساب نهائيًا</b>'
+   +'<p style="font-size:13.5px;line-height:1.9;color:var(--tx2);margin:0">هيتمسح نهائيًا: منشوراتك وتعليقاتك وتفاعلاتك وستوريزك ورسايلك ومتابعاتك، والصور اللي رفعتها، وحساب الدخول نفسه. مفيش رجوع بعد كده.</p>'
+   +'<input id="delWord" placeholder="اكتب: حذف" autocomplete="off" style="border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:12px;padding:10px;font:inherit;text-align:center">'
+   +'<div class="rpbt"><button class="btn g" id="delNo">إلغاء</button><button class="btn" id="delYes" disabled style="background:#dc2626;color:#fff;opacity:.5">احذف حسابي نهائيًا</button></div></div>';
+  document.body.appendChild(o);
+  o.addEventListener('click',function(e){if(e.target===o)o.remove()});
+  var w=document.getElementById('delWord'),y=document.getElementById('delYes');
+  w.addEventListener('input',function(){var ok=w.value.trim()==='حذف';y.disabled=!ok;y.style.opacity=ok?'1':'.5'});
+  document.getElementById('delNo').onclick=function(){o.remove()};
+  y.onclick=doDelete;
+  setTimeout(function(){try{w.focus()}catch(e){}},150);
+}
+async function doDelete(){
+  var y=document.getElementById('delYes');if(!y||y.disabled)return;
+  if(!sb){toast('الحذف مش متاح في الوضع التجريبي');return}
+  y.disabled=true;y.textContent='بيتمسح...';
+  try{
+    var uid=me.id;
+    for(var i=0;i<2;i++){
+      var bk=i?'covers':'media';
+      try{
+        var ls=await sb.storage.from(bk).list(uid,{limit:1000});
+        if(ls&&ls.data&&ls.data.length){await sb.storage.from(bk).remove(ls.data.map(function(f){return uid+'/'+f.name}))}
+      }catch(e){}
+    }
+    var r=await sb.rpc('delete_my_account');
+    if(r&&r.error){
+      var msg=String(r.error.message||'');
+      y.disabled=false;y.textContent='احذف حسابي نهائيًا';
+      if(r.error.code==='PGRST202'||/Could not find the function|does not exist/i.test(msg)){
+        toast('الحذف لسه مش مفعّل على السيرفر. مافيش أي حاجة اتغيرت.');
+      }else{
+        toast('ماحصلش الحذف: '+msg.slice(0,80));
+      }
+      return;
+    }
+    toast('اتمسح حسابك. شكرًا لوقتك على Xocial.');
+    try{await sb.auth.signOut()}catch(e){}
+    setTimeout(function(){location.reload()},900);
+  }catch(e){
+    y.disabled=false;y.textContent='احذف حسابي نهائيًا';
+    toast('ماحصلش الحذف، جرّب تاني');
+  }
+}
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('#stDel')){e.preventDefault();delOv()}});
 $('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  if(!as)return toast('رفع الملفات غير متاح لحسابك');
  {const er=badFile(f);if(er)return toast(er)}
@@ -2750,7 +2800,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.30</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.31</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
