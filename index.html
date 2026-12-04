@@ -1904,7 +1904,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.5 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.6 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2601,26 +2601,66 @@ var DAv='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYI
  return{auth:{getSession:async()=>({data:{session:{user:{id:U.me,email:'demo@local',user_metadata:{full_name:'مستخدم تجريبي'}}}}}),signInWithOAuth:async()=>{},signOut:async()=>{},onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})},
   from:t=>new Q(t),channel:()=>ch,removeChannel(){},storage:{from:b=>({createSignedUrl:async p=>files[b+p]?{data:{signedUrl:files[b+p]},error:null}:{data:null,error:{message:'demo'}},getPublicUrl:p=>({data:{publicUrl:files[b+p]||''}}),upload:async(p,blob)=>(files[b+p]=URL.createObjectURL(blob),{error:null}),remove:async()=>({error:null})})}}}
 
-/* ===== زرار الرجوع في أندرويد: يقفل آخر نافذة بدل ما يخرج من التطبيق ===== */
-function makeNav(d){let pushed=0,ignore=0,timer=null;
- const sync=()=>{const n=d.depth();if(n>pushed){while(pushed<n){pushed++;d.h.pushState({n:pushed},'')}}else if(n<pushed){const k=pushed-n;pushed=n;ignore++;d.h.go(-k)}};
- const onPop=()=>{if(ignore>0){ignore--;return}if(pushed>0){pushed--;d.close();sync();return}d.base();clearTimeout(timer);timer=setTimeout(()=>{if(d.h.state&&d.h.state.b===0)d.h.pushState({b:1},'')},2000)};
+/* ===== زرار الرجوع في أندرويد (v90.6): يقفل آخر طبقة مفتوحة ويرجع خطوة خطوة ===== */
+function makeNav(d){let pushed=0,ignore=0,busy=0,settle=null,timer=null;
+ const sync=()=>{clearTimeout(settle);settle=setTimeout(()=>{
+   if(Date.now()<busy){sync();return}
+   const n=d.depth();
+   if(n>pushed){while(pushed<n){pushed++;try{d.h.pushState({n:pushed},'')}catch(e){}}}
+   else if(n<pushed){const k=pushed-n;pushed=n;ignore++;try{d.h.go(-k)}catch(e){}}
+ },140)};
+ const onPop=()=>{if(ignore>0){ignore--;return}
+   if(pushed>0){pushed--;busy=Date.now()+700;d.close();return}
+   d.base();clearTimeout(timer);timer=setTimeout(()=>{if(d.h.state&&d.h.state.b===0)try{d.h.pushState({b:1},'')}catch(e){}},2000)};
  return{sync,onPop}}
 try{
- const curView=()=>{const v=[...$$('.view')].find(x=>!x.hidden);return v?v.id.slice(2):'home'},
-  anyOv=()=>$('#ov').classList.contains('show')||$('#drawer').classList.contains('show')||$('#sheet').classList.contains('show');
+ const q1=s=>document.querySelector(s);
+ const op1=el=>!!el&&!el.hidden;
+ const sh1=el=>!!el&&el.classList.contains('show');
+ const cv=()=>{const v=[...document.querySelectorAll('.view')].find(x=>!x.hidden);return v?v.id.slice(2):'home'};
+ const ck=s=>{const b=q1(s);if(b){b.click();return true}return false};
+ function layers(){
+  const L=[],add=(o,f)=>{if(o)L.push(f)};
+  add(!!q1('.chx-menu, .chx-sheet'),()=>{if(!ck('.chx-back')){const m=q1('.chx-menu, .chx-sheet');if(m)m.remove()}});
+  add(!!q1('.rpov'),()=>{const a=document.querySelectorAll('.rpov'),o=a[a.length-1];if(o){const b=o.querySelector('.btn.g');if(b)b.click();else o.remove()}});
+  add(sh1(q1('#pgxOv')),()=>{const o=q1('#pgxOv');if(!ck('#ovClose')){o.classList.remove('show');o.innerHTML=''}});
+  add(op1(q1('#ap')),()=>{if(!ck('#apBack')){const d=q1('#ap');if(d){d.hidden=true;d.innerHTML=''}}});
+  add(op1(q1('#pp')),()=>{if(!ck('#ppBack')){const d=q1('#pp');if(d)d.hidden=true}});
+  add(op1(q1('#xed')),()=>{if(!ck('#edCancel')){const d=q1('#xed');if(d)d.hidden=true}});
+  add(op1(q1('#ep')),()=>{if(!ck('#epX')){const d=q1('#ep');if(d)d.hidden=true}});
+  const stv=q1('#stv'),sws=stv&&stv.querySelector('.svws');
+  add(op1(stv)&&sws&&!sws.hidden,()=>{const x=stv.querySelector('.svwx');if(x)x.click();else sws.hidden=true});
+  const xv=q1('#xv'),xcs=xv&&xv.querySelector('.xvcs');
+  add(op1(xv)&&xcs&&!xcs.hidden,()=>{const x=xv.querySelector('.xvx');if(x)x.click();else xcs.hidden=true});
+  add(op1(stv),()=>{if(typeof svClose==='function')svClose();else stv.hidden=true});
+  add(op1(xv),()=>{if(typeof xvClose==='function')xvClose();else xv.hidden=true});
+  add(op1(q1('#svw')),()=>{if(!ck('#svwX')){const d=q1('#svw');if(d)d.hidden=true}});
+  add(op1(q1('#dsh')),()=>{if(!ck('#dshX')){const d=q1('#dsh');if(d)d.hidden=true}});
+  add(op1(q1('#lg')),()=>{if(!ck('#lgX')){const d=q1('#lg');if(d)d.hidden=true}});
+  add(op1(q1('#pg')),()=>{if(!ck('#pgX')){const d=q1('#pg');if(d)d.hidden=true}});
+  add(!!(q1('#ov')&&q1('#ov').classList.contains('show')),()=>{try{closeAll()}catch(e){}});
+  add(op1(q1('#sv')),()=>{const d=q1('#sv');if(d){d.hidden=true;d.innerHTML=''}});
+  add(op1(q1('#chat')),()=>{if(!ck('#chBack')){const d=q1('#chat');if(d)d.hidden=true}});
+  add(op1(q1('#call')),()=>{try{toast('أنهِ المكالمة أولًا')}catch(e){}});
+  return L;
+ }
+ var VS=[],backing=false,og=window.go;
+ if(typeof og==='function')window.go=function(t,keep){
+   try{const c=cv();if(!backing&&t&&t!==c){VS.push(c);if(VS.length>30)VS.shift()}}catch(e){}
+   return og.apply(this,arguments)};
+ function backView(){const c=cv();let prev=null;
+   while(VS.length){const x=VS.pop();if(x&&x!==c){prev=x;break}}
+   if(!prev)prev=(typeof PREV!=='undefined'&&PREV&&PREV!==c)?PREV:'home';
+   backing=true;try{go(prev)}finally{backing=false}}
  const NAV=makeNav({h:history,
-  depth:()=>(!$('#call').hidden?1:0)+(!$('#sv').hidden?1:0)+(!$('#pg').hidden?1:0)+(anyOv()?1:0)+(!$('#chat').hidden?1+(!$('#chThread').hidden?1:0):0)+(curView()!=='home'?1:0),
-  close:()=>{if(!$('#call').hidden){toast('أنهِ المكالمة أولًا');return}
-   if(!$('#sv').hidden){$('#sv').hidden=true;$('#sv').innerHTML='';return}
-   if(!$('#pg').hidden){$('#pgX').click();return}
-   if(anyOv()){closeAll();return}
-   if(!$('#chat').hidden){$('#chBack').click();return}
-   const v=curView();if(v!=='home')go(VU&&PREV&&PREV!==v?PREV:'home')},
-  base:()=>toast('اضغط رجوع مرة تانية للخروج')});
- history.replaceState({b:0},'');const gd=()=>{removeEventListener('pointerdown',gd,true);try{if(history.state&&history.state.b===0)history.pushState({b:1},'')}catch(e){}};addEventListener('pointerdown',gd,true);
+  depth:()=>layers().length+(cv()!=='home'?1:0),
+  close:()=>{const L=layers();if(L.length){L[0]();return}if(cv()!=='home')backView()},
+  base:()=>{try{toast('اضغط رجوع مرة تانية للخروج')}catch(e){}}});
+ history.replaceState({b:0},'');
+ const gd=()=>{removeEventListener('pointerdown',gd,true);try{if(history.state&&history.state.b===0)history.pushState({b:1},'')}catch(e){}};
+ addEventListener('pointerdown',gd,true);
  addEventListener('popstate',NAV.onPop);
- if(typeof MutationObserver!=='undefined'){let ty=0;new MutationObserver(()=>{clearTimeout(ty);ty=setTimeout(NAV.sync,30)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']})}
+ if(typeof MutationObserver!=='undefined'){let ty=0;new MutationObserver(()=>{clearTimeout(ty);ty=setTimeout(NAV.sync,40)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','class']})}
 }catch(e){}
 (async()=>{
  if(SUPA_URL.startsWith('PASTE')){$('#login').hidden=false;$('#gbtn').hidden=true;$('#lmsg').textContent='لم يتم إعداد Supabase بعد. اتبع ملف README.';return}
