@@ -2939,9 +2939,8 @@ function admUsersRender(list){
  var rows=(list||[]).map(function(u){
   var s=!!u.suspended;
   var name=(u.name&&String(u.name).trim())?u.name:nm(u.id);
-  return '<div class="card"><div style="display:flex;align-items:center;gap:9px">'+av(u.id)+'<div style="flex:1;min-width:0"><b style="font-size:14px">'+esc(name)+(s?' <span class="suspb">موقوف</span>':'')+'</b><small style="display:block;color:var(--tx2);font-size:12px;line-height:1.6;margin-top:2px">'+(s?('السبب: '+esc(u.reason||'بدون سبب مسجّل')):'نشط')+'</small></div></div>'
-   +(s?'<button class="btn g" data-admu="back" data-id="'+esc(u.id)+'">↩ رجّع الحساب</button>':'<button class="btn" data-admu="stop" data-id="'+esc(u.id)+'" style="background:#dc2626!important;background-image:none!important;color:#fff!important">⏸️ إيقاف الحساب</button>')
-   +'</div>';
+  var btn=s?'<button class="btn g" data-admu="back" data-id="'+esc(u.id)+'" style="flex:none;width:auto!important;padding:9px 13px;font-size:12.5px">↩ رجّع الحساب</button>':'<button class="btn" data-admu="stop" data-id="'+esc(u.id)+'" style="flex:none;width:auto!important;padding:9px 13px;font-size:12.5px;background:#dc2626!important;background-image:none!important;color:#fff!important">⏸️ إيقاف</button>';
+  return '<div class="card"><div style="display:flex;align-items:center;gap:9px">'+av(u.id)+'<div style="flex:1;min-width:0"><b style="font-size:14px">'+esc(name)+(s?' <span class="suspb">موقوف</span>':'')+'</b><small style="display:block;color:var(--tx2);font-size:12px;line-height:1.6;margin-top:2px">'+(s?('السبب: '+esc(u.reason||'بدون سبب مسجّل')):'نشط')+'</small></div>'+btn+'</div></div>';
  }).join('');
  w.innerHTML=head+(rows||'<div class="card" style="color:var(--tx2)">مفيش نتايج.</div>');
  var iq=document.getElementById('admUq');
@@ -3001,7 +3000,7 @@ function admContentRender(list){
   var t=String(x.x||'');
   return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:13.5px"><span class="admk '+(isP?'p':'c')+'">'+(isP?'منشور':'تعليق')+'</span> '+esc(x.name||nm(x.uid))+'</b><small style="color:var(--tx2)">'+admWhen(x.ts)+'</small></div>'
    +'<div style="font-size:13.5px;line-height:1.8;margin:6px 0 8px">'+(t?esc(t):'<i style="color:var(--tx2)">من غير نص (وسائط)</i>')+'</div>'
-   +'<div class="rpbt"><button class="btn" data-admd="1" data-col="'+esc(x.col)+'" data-id="'+esc(x.id)+'" style="background:#dc2626!important;background-image:none!important;color:#fff!important">🗑 احذف</button></div></div>';
+   +'<div class="rpbt"><button class="btn" data-admd="1" data-col="'+esc(x.col)+'" data-id="'+esc(x.id)+'" style="width:auto!important;padding:9px 15px;font-size:12.5px;background:#dc2626!important;background-image:none!important;color:#fff!important">🗑 احذف</button></div></div>';
  }).join('');
  w.innerHTML=head+(rows||'<div class="card" style="color:var(--tx2)">مفيش نتايج.</div>');
  var iq=document.getElementById('admCq');
