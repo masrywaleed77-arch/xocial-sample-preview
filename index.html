@@ -4544,7 +4544,7 @@ function renderPageDetail(){
  acts+='<button class="pgx-btn" id="pgAdmins">المتابعون</button>';
  if(role==='owner')acts+='<button class="pgx-btn2 pgx-danger" id="pgDelete">حذف الصفحة</button>';
  acts+=role?'<button class="pgx-btn2" data-pguf="'+cur.pg+'">إلغاء المتابعة</button>':'<button class="pgx-btn" data-pgf="'+cur.pg+'">متابعة</button>';
- acts+=(role?'<button class="pgx-btn" id="pgInbox">رسائل الصفحة</button>':'<button class="pgx-btn" data-pgmsg="'+cur.pg+'">رسالة</button>');
+ acts+=((role==='owner'||role==='admin')?'<button class="pgx-btn" id="pgInbox">رسائل الصفحة</button>':'<button class="pgx-btn" data-pgmsg="'+cur.pg+'">رسالة</button>');
  acts+='</div>';
  let composer='';
  if(role==='owner'||role==='admin')composer='<div class="pgx-composer"><textarea id="pgxTxt" placeholder="انشر باسم '+esc(p.name)+'..."></textarea>'+
