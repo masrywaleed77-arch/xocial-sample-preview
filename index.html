@@ -1930,7 +1930,8 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 .pgst b{font-size:19px}
 .pgst span{font-size:11.5px;color:var(--tx2)}
 .pgnum{width:9px;height:9px;border-radius:50%;background:#22d3ee;display:inline-block;flex:0 0 auto;margin-inline-start:auto;box-shadow:0 0 0 3px rgba(34,211,238,.16)}
-.pgx-cover.nocv{height:84px;opacity:.6}
+.pgx-cover.nocv{height:96px;opacity:1;background:linear-gradient(135deg,#1d3b3a,#2b2547)!important;position:relative;overflow:hidden}
+.pgx-cover.nocv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px)}
 .pgx-stats{padding:10px 16px 2px;color:var(--tx2);font-size:12.5px;text-align:right}
 .pgx-stats b{color:var(--tx);font-size:14px;margin-inline-end:3px}</style></head>
 <body>
@@ -2183,7 +2184,7 @@ function sendCm(id,v){OPEN.add(id);const d={pid:id,uid:me.id,x:v,ts:Date.now()};
 function setTheme(v){try{localStorage.setItem('xtheme',v)}catch(e){}document.documentElement.dataset.theme=v==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v}
 function themeMi(){const l=document.documentElement.dataset.theme==='light',b=$('#theme');if(b)b.innerHTML='<em><svg class="si s20"><use href="#i-'+(l?'moon':'sun')+'"></use></svg></em>'+(l?'الوضع الليلي':'الوضع النهاري')}
 try{setTheme(localStorage.getItem('xtheme')||'dark');themeMi()}catch(e){}
-async function openPermalink(){let m='';try{m=sessionStorage.getItem('xpost')||'';sessionStorage.removeItem('xpost')}catch(e){}m=m||location.hash;const y=/^#page=([\w-]{1,120})$/.exec(m);if(y){try{await window.XPages.loadAll();if(window.PGMSG&&PGMSG.open&&PGMSG.open(y[1]))return}catch(e){}toast('الصفحة غير متاحة أو اتحذفت');return}const x=/^#post=([\w-]{1,120})$/.exec(m);if(!x)return;const id=x[1];if(!S.posts[id]){const r=await sb.from('docs').select('id,data').eq('col','posts').eq('id',id).limit(1);if(r.data&&r.data[0])S.posts[id]=r.data[0].data}if(!S.posts[id]){toast('المنشور غير متاح أو اتحذف');return}PIN=id;need([S.posts[id].uid]);go('home')}
+async function openPermalink(){let m='';try{m=sessionStorage.getItem('xpost')||'';sessionStorage.removeItem('xpost')}catch(e){}m=m||location.hash;const y=/^#page=([\w-]{1,120})$/.exec(m);if(y){const _pid=y[1];let _ok=false;for(let _i=0;_i<15&&!_ok;_i++){try{await window.XPages.loadAll();_ok=!!(window.PGMSG&&PGMSG.open&&PGMSG.open(_pid))}catch(e){_ok=false}if(!_ok)await new Promise(function(r){setTimeout(r,200)});}if(!_ok){toast('الصفحة غير متاحة أو اتحذفت');return}[400,1200].forEach(function(d){setTimeout(function(){try{if(!document.querySelector('#pgBack')&&window.PGMSG)PGMSG.open(_pid)}catch(e){}},d)});return}const x=/^#post=([\w-]{1,120})$/.exec(m);if(!x)return;const id=x[1];if(!S.posts[id]){const r=await sb.from('docs').select('id,data').eq('col','posts').eq('id',id).limit(1);if(r.data&&r.data[0])S.posts[id]=r.data[0].data}if(!S.posts[id]){toast('المنشور غير متاح أو اتحذف');return}PIN=id;need([S.posts[id].uid]);go('home')}
 const rowFollow=(id,extra='')=>`<div class="row"><span class="ulink" data-uid="${esc(id)}">${av(id)}</span><div><b>${esc(nm(id))}</b>${N[id]&&N[id].private?' 🔒':''}</div>${fbBtn(id)}${extra}</div>`;
 let SRQT=0,SRD=null;
 function srRes(srv){const q=$('#srq').value.trim().toLowerCase(),r=$('#srr');if(!q){r.innerHTML='<div class="card" style="color:var(--tx2)">اكتب كلمة للبحث في كل الأشخاص والمنشورات على Xocial.</div>';return}
