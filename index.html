@@ -1683,7 +1683,7 @@ html[data-theme="light"] body{background:radial-gradient(120% 90% at 100% -10%,r
 }
 
 /* ---------- 5) صفحات/جروبات: غلاف هادئ ---------- */
-.pgx-cover{background:linear-gradient(160deg,#2e4a4f,#3d3554)!important}
+.pgx-cover.nocv{background:linear-gradient(160deg,#2e4a4f,#3d3554)!important}
 
 /* ---------- 6) شاشة الدخول ---------- */
 #login .gb{box-shadow:0 8px 20px rgba(77,182,166,.2)!important}
@@ -4413,12 +4413,12 @@ async function loadAll(){
  Object.values(D.gcm).forEach(c=>uids.add(c.uid));
  try{if(typeof need==='function')await need([...uids])}catch(e){}
  D.loaded=true;
- if(DEMO){await seed();await seedVideos()}
+ if(DEMO){await seed();await seedVideos();try{D.pages.pg1.cv='democv1';D.pages.pg2.cv='democv2'}catch(e){}}
 }
 async function seed(){
  if(Object.keys(D.pages).length||Object.keys(D.groups).length)return;
  const now=Date.now(),H=36e5;
- UC['demoimg1']='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyNTYzZWIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjMwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+2LXZiNix2Kkg2KrYrNix2YrYqNmK2Kk8L3RleHQ+PHRleHQgeD0iNDAwIiB5PSIyOTAiIGZpbGw9IiNkYmVhZmUiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7Yp9i22LrYtyDYudmE2YrZh9inINiq2YPYqNixPC90ZXh0Pjwvc3ZnPg==';
+ UC['democv1']='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzQwMCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScxJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMGVhNWE0Jy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjNmQyOGQ5Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzEyMDAnIGhlaWdodD0nNDAwJyBmaWxsPSd1cmwoI2cpJy8+PGNpcmNsZSBjeD0nOTgwJyBjeT0nNzAnIHI9JzE1MCcgZmlsbD0ncmdiYSgyNTUsMjU1LDI1NSwuMDgpJy8+PGNpcmNsZSBjeD0nMjIwJyBjeT0nMzQwJyByPScxMTAnIGZpbGw9J3JnYmEoMjU1LDI1NSwyNTUsLjA2KScvPjwvc3ZnPg==';UC['democv2']='data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzQwMCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScxJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjZjU5ZTBiJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjZWY0NDQ0Jy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzEyMDAnIGhlaWdodD0nNDAwJyBmaWxsPSd1cmwoI2cpJy8+PGNpcmNsZSBjeD0nOTgwJyBjeT0nNzAnIHI9JzE1MCcgZmlsbD0ncmdiYSgyNTUsMjU1LDI1NSwuMDgpJy8+PGNpcmNsZSBjeD0nMjIwJyBjeT0nMzQwJyByPScxMTAnIGZpbGw9J3JnYmEoMjU1LDI1NSwyNTUsLjA2KScvPjwvc3ZnPg==';UC['demoimg1']='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyNTYzZWIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjVjZjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0idXJsKCNnKSIvPjx0ZXh0IHg9IjQwMCIgeT0iMjMwIiBmaWxsPSIjZmZmIiBmb250LXNpemU9IjQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+2LXZiNix2Kkg2KrYrNix2YrYqNmK2Kk8L3RleHQ+PHRleHQgeD0iNDAwIiB5PSIyOTAiIGZpbGw9IiNkYmVhZmUiIGZvbnQtc2l6ZT0iMjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj7Yp9i22LrYtyDYudmE2YrZh9inINiq2YPYqNixPC90ZXh0Pjwvc3ZnPg==';
  const a='00000000-0000-4000-8000-0000000000a1',b='00000000-0000-4000-8000-0000000000b2';
  const rows=[
   ['pg','pg1',{uid:a,name:'مطبخ سارة',desc:'وصفات بيتي سهلة وسريعة كل يوم 🍲',cat:'مطعم',ts:now-40*H}],
