@@ -2330,9 +2330,9 @@ function vreqMenuSync(){
 }
 function vreqWho(r){
  try{
-  if(r.kind==='p'){const pg=D.pages[String(r.target).slice(2)];return pg?(pg.name||'صفحة'):'صفحة محذوفة'}
+  if(r.kind==='p'){const g=(window.XPGINFO&&window.XPGINFO(String(r.target).slice(2)))||null;return (g&&g.name)?g.name:'صفحة'}
   if(r.kind==='pl'){return (window.dirName&&window.dirName(String(r.target).slice(3)))||'مكان'}
-  return pname(String(r.target).slice(2));
+  return nm(String(r.target).slice(2));
  }catch(e){return '—'}
 }
 function vreqChecks(r){
@@ -2349,11 +2349,11 @@ function vreqChecks(r){
    const rep=REPORTS.filter(x=>x&&x.target_user===uid&&x.created_at&&(now-new Date(x.created_at).getTime())<D90).length;
    out.push(['مفيش بلاغات 3 شهور'+(REPORTS.length?' ('+rep+')':''),rep===0]);
   }else if(r.kind==='p'){
-   const pid=String(r.target).slice(2);const pg=D.pages[pid]||{};
+   const pid=String(r.target).slice(2);const pg=(window.XPGINFO&&window.XPGINFO(pid))||{};
    const ts=pg.ts||0;out.push(['30 يوم على المنصة',ts&&(now-ts)>30*864e5]);
    const posts=Object.values(S.posts||{}).filter(p=>p.pg===pid).length;
    out.push(['5 بوستات/ريلز ('+posts+')',posts>=5]);
-   const fol=Object.values(D.pgm||{}).filter(m=>m.pg===pid&&m.st!=='pending').length;
+   const fol=pg.fol||0;
    out.push(['1000 متابع ('+fol+')',fol>=1000]);
   }else{
    const info=(window.dirInfo&&window.dirInfo(String(r.target).slice(3)))||null;
@@ -2375,7 +2375,7 @@ function vreqPaint(){
    const chk=vreqChecks(r).map(function(c){const cls=c[1]===null?'':(c[1]?'ok':'no');return '<span class="'+cls+'">'+esc(c[0])+'</span>'}).join('');
    const kindTxt=r.kind==='u'?'حساب':r.kind==='p'?'صفحة':'مكان';
    return '<div class="vreqc'+(isDone?' vreqdone':'')+'"><h3>'+esc(vreqWho(r))+'<span class="vkind">'+kindTxt+'</span></h3>'
-    +'<div class="vwho">طلب من: '+esc(pname(r.uid))+' · '+ago(r.ts||Date.now())+'</div>'
+    +'<div class="vwho">طلب من: '+esc(nm(r.uid))+' · '+ago(r.ts||Date.now())+'</div>'
     +(isDone?'':'<div class="vchk">'+chk+'</div>')
     +(isDone?'<div class="vwho">'+(r.st==='approved'?'اتوافق عليه':'اترفض')+'</div>':'<div class="vact"><button class="vok" data-vact="ok" data-vid="'+esc(r.id)+'">موافقة</button><button class="vno2" data-vact="no" data-vid="'+esc(r.id)+'">رفض</button></div>')
     +'</div>';
@@ -4897,6 +4897,7 @@ function pageStats(pid){const p=D.pages[pid];if(!p)return;const n=pgFollowers(pi
  const o=document.createElement('div');o.className='rpov';o.innerHTML='<div class="rpbx"><b>لوحة '+esc(p.name)+'</b><div class="pgst"><div><b>'+n+'</b><span>متابع</span></div><div><b>'+ps.length+'</b><span>منشور</span></div><div><b>'+rx+'</b><span>تفاعل</span></div><div><b>'+cm+'</b><span>تعليق</span></div><div><b>'+un+'</b><span>رسالة جديدة</span></div></div><button class="btn primary" id="pgstX">تمام</button></div>';
  document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.id==='pgstX')o.remove()}}
 function openPageById(pid){if(!D.pages[pid])return false;cur.pg=pid;cur.ptab2='posts';go('page');renderPageDetail();return true}
+window.XPGINFO=function(pid){try{const p=D.pages[pid]||{};return {name:p.name||'',ts:p.ts||0,uid:p.uid||'',fol:pgFollowers(pid).length}}catch(e){return null}};
 window.PGMSG={name:pid=>{const p=D.pages[pid];return p?p.name:''},av:pid=>{const p=D.pages[pid];return p?p.av:''},mine:pid=>{const r=pgMyRole(pid);return r==='owner'||r==='admin'},open:openPageById};
 function pgFollowing(pid){return pgMyRole(pid)!==null}
 function gmMembers(gid){return Object.keys(D.gm).filter(k=>D.gm[k].gr===gid&&D.gm[k].st==='ok')}
