@@ -1799,6 +1799,7 @@ body.hdhide nav{transform:translateY(110%)!important}
 .rl-avw{display:inline-flex;flex:0 0 auto;cursor:pointer}
 .rl-aui{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;cursor:pointer}
 .rl-aui b,.rl-aui .xr-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl-fws{display:inline-flex;flex:0 0 auto}
 .rl-fw2{flex:0 0 auto;border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.2;color:#fff;background:linear-gradient(135deg,#3B82F6,#8B5CF6);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s var(--ease)}
 .rl-fw2:active{transform:scale(.94)}
 .rl-fw2.pend,.rl-fw2.on{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);box-shadow:none;cursor:default}
@@ -5251,18 +5252,17 @@ function rlFwState(kind,tid){
  const d=S.fw[kk(me.id)+'_'+kk(tid)];return !d?'none':(d.st==='pending'?'pending':'ok');
 }
 function rlIsPriv(uid){try{if(uid===me.id)return !!(me&&me.private);const p=(typeof N!=='undefined'&&N[uid])||null;return !!(p&&p.private)}catch(e){return false}}
-function rlFwHtml(kind,tid){
+function rlFwBtn(kind,tid){
  const st=rlFwState(kind,tid);
  if(st==='own')return '';
  if(st==='ok')return '<span class="rl-fw2 on">متابع ✓</span>';
  return '<button class="rl-fw2'+(st==='pending'?' pend':'')+'" data-rlfw="1" data-rlfk="'+esc(kind)+'" data-rlft="'+esc(tid)+'">'+(st==='pending'?'تم الطلب':'متابعة')+'</button>';
 }
-function rlFwPaint(btn,kind,tid){
- const st=rlFwState(kind,tid);
- if(st==='ok'){const s=document.createElement('span');s.className='rl-fw2 on';s.textContent='متابع ✓';btn.replaceWith(s);return}
- if(st==='own'){btn.remove();return}
- btn.className='rl-fw2'+(st==='pending'?' pend':'');
- btn.textContent=st==='pending'?'تم الطلب':'متابعة';
+function rlFwSync(kind,tid){
+ try{
+  const q='.rl-fws[data-rlfk="'+kind+'"][data-rlft="'+tid+'"]';
+  document.querySelectorAll(q).forEach(function(s){s.innerHTML=rlFwBtn(kind,tid)});
+ }catch(e){}
 }
 async function rlFollow(btn){
  const kind=btn.dataset.rlfk,tid=btn.dataset.rlft;if(!kind||!tid)return;
@@ -5284,7 +5284,7 @@ async function rlFollow(btn){
    }
   }
  }catch(e){toast('تعذّر الحفظ')}
- rlFwPaint(btn,kind,tid);
+ rlFwSync(kind,tid);
 }
 function rlCard(it){
  const p=it.p,store=it.g?D.grx:S.rx,mine=store[it.id+'_'+kk(me.id)];
@@ -5297,7 +5297,7 @@ function rlCard(it){
  let avh='';try{avh=(typeof avHtml==='function')?avHtml(name,av,'rl-av'):''}catch(e){avh=''}
  const longx=p.x&&String(p.x).length>64;
  const cap=p.x?('<p data-xcap="1">'+esc(p.x)+'</p>'+(longx?'<button class="xr-more" data-xmore="1">المزيد</button>':'')):'';
- return '<div class="reel xreel" data-xid="'+esc(it.id)+'" data-xg="'+it.g+'" data-xst="'+it.src.t+'" data-xsi="'+esc(it.src.id)+'"><video class="xr-v" muted loop playsinline preload="metadata" data-mid="'+esc(p.m.id)+'"></video><div class="xr-ld">جاري التحميل…</div><div class="rl-prog"><i></i></div><button class="xr-snd" data-xsnd="1" aria-label="الصوت">'+(RL.sound?'🔊':'🔇')+'</button><div class="rl-rail"><button data-xrl="1" class="'+(mine?'on':'')+'">'+(mine?esc(mine.e):'❤️')+'<small>'+cnt+'</small></button><button data-xcm="1"><svg class="si"><use href="#i-comment"/></svg><small>'+(ccnt||'')+'</small></button><button data-xsh="1"><svg class="si"><use href="#i-share"/></svg><small>شير</small></button><button data-xrs="1"><svg class="si"><use href="#i-globe"/></svg><small>المصدر</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-avw" data-xrs="1">'+avh+'</span><span class="rl-aui" data-xrs="1"><b>'+esc(name)+'</b><small class="xr-sub">'+esc([sub,ago(p.ts)].filter(Boolean).join(' · '))+'</small></span>'+rlFwHtml(fk,ft)+'</div>'+cap+'</div></div>';
+ return '<div class="reel xreel" data-xid="'+esc(it.id)+'" data-xg="'+it.g+'" data-xst="'+it.src.t+'" data-xsi="'+esc(it.src.id)+'"><video class="xr-v" muted loop playsinline preload="metadata" data-mid="'+esc(p.m.id)+'"></video><div class="xr-ld">جاري التحميل…</div><div class="rl-prog"><i></i></div><button class="xr-snd" data-xsnd="1" aria-label="الصوت">'+(RL.sound?'🔊':'🔇')+'</button><div class="rl-rail"><button data-xrl="1" class="'+(mine?'on':'')+'">'+(mine?esc(mine.e):'❤️')+'<small>'+cnt+'</small></button><button data-xcm="1"><svg class="si"><use href="#i-comment"/></svg><small>'+(ccnt||'')+'</small></button><button data-xsh="1"><svg class="si"><use href="#i-share"/></svg><small>شير</small></button><button data-xrs="1"><svg class="si"><use href="#i-globe"/></svg><small>المصدر</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-avw" data-xrs="1">'+avh+'</span><span class="rl-aui" data-xrs="1"><b>'+esc(name)+'</b><small class="xr-sub">'+esc([sub,ago(p.ts)].filter(Boolean).join(' · '))+'</small></span>'+'<span class="rl-fws" data-rlfk="'+esc(fk)+'" data-rlft="'+esc(ft)+'">'+rlFwBtn(fk,ft)+'</span>'+'</div>'+cap+'</div></div>';
 }
 function rlObserve(root){
  if(RL.obs)RL.obs.disconnect();
