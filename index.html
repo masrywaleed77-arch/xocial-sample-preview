@@ -2243,7 +2243,7 @@ const VFY=new Set();
 function vbn(id,kind,cls){
  try{
   if(!id)return '';
-  if(!VFY.has((kind==='p'?'p:':'u:')+id))return '';
+  if(!VFY.has((kind==='p'?'p:':kind==='pl'?'pl:':'u:')+id))return '';
   const s=(cls==='xl')?'#i-vb':'#i-vb-s';
   return '<svg class="vb'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" role="img" aria-label="موثّق"><use href="'+s+'"/></svg>';
  }catch(e){return ''}
