@@ -2066,7 +2066,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.54 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.55 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2097,6 +2097,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
     <div class="glass">
       <div class="avwrap"><div class="av big" id="pav"></div><span class="online" id="pOnl" hidden></span><button id="avBtn" aria-label="تغيير الصورة"><svg class="si"><use href="#i-camera"/></svg></button><input type="file" id="avFile" accept="image/jpeg,image/png,image/webp" hidden></div>
       <h2 id="pname"></h2>
+      <div class="puser" id="puser" hidden></div>
       <div class="psub" id="psub" hidden></div>
       <div class="pbio2" id="pbio2" hidden></div>
       <div class="pmeta" id="pmeta"></div>
@@ -2270,8 +2271,8 @@ let VU=null,PREV='home';
 const okAv=s=>typeof s==='string'&&s.length<40000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s);
 const avatarOf=u=>{const a=u===me.id?me.avatar:(N[u]&&N[u].avatar);return okAv(a)?a:''};
 function setAv(e,u){const a=avatarOf(u);e.style.background=a?`url(${a}) center/cover`:cl(u);e.textContent=a?'':(nm(u)[0]||'؟')}
-async function profs(f){for(const c of ['id,name,color,avatar,cover_path,private,loc,joined,bio,link','id,name,color,avatar,cover_path','id,name,color,avatar,private','id,name,color,avatar','id,name,color']){const x=await f(sb.from('profiles').select(c));if(!x.error)return x}return {data:[],error:{message:'profiles'}}}
-async function loadMyProfile(){try{let x;for(const c of ['avatar,cover_path,private,loc,bio,link,joined','avatar,cover_path','avatar,private','avatar']){x=await sb.from('profiles').select(c).eq('id',me.id).maybeSingle();if(!x.error)break}const d=x&&x.data;if(d){if(okAv(d.avatar))me.avatar=d.avatar;if(d.cover_path)me.cover_path=d.cover_path;me.private=!!d.private;if(d.loc)me.loc=d.loc;if(typeof d.bio==='string')me.bio=d.bio;if(typeof d.link==='string')me.link=d.link;if(d.joined)me.joined=d.joined;draw()}}catch(e){}}
+async function profs(f){for(const c of ['id,name,color,avatar,cover_path,private,loc,joined,bio,link,username','id,name,color,avatar,cover_path,private,loc,joined,bio,link','id,name,color,avatar,cover_path','id,name,color,avatar,private','id,name,color,avatar','id,name,color']){const x=await f(sb.from('profiles').select(c));if(!x.error)return x}return {data:[],error:{message:'profiles'}}}
+async function loadMyProfile(){try{let x;for(const c of ['avatar,cover_path,private,loc,bio,link,joined,username','avatar,cover_path,private,loc,bio,link,joined','avatar,cover_path','avatar,private','avatar']){x=await sb.from('profiles').select(c).eq('id',me.id).maybeSingle();if(!x.error)break}const d=x&&x.data;if(d){if(okAv(d.avatar))me.avatar=d.avatar;if(d.cover_path)me.cover_path=d.cover_path;me.private=!!d.private;if(d.loc)me.loc=d.loc;if(typeof d.bio==='string')me.bio=d.bio;if(typeof d.link==='string')me.link=d.link;if(typeof d.username==='string'){me.username=d.username;window.__xmVer=(window.__xmVer||0)+1}if(d.joined)me.joined=d.joined;draw()}}catch(e){}}
 function openUser(u){if(!u)return;window._chRet=null;$('#pg').hidden=true;PG=null;if(u===me.id){go('profile');return}const v=[...$$('.view')].find(x=>!x.hidden);PREV=v?v.id.slice(2):'home';VU=u;need([u]);go('profile',1)}
 function cropAvatar(file){return new Promise((res,rej)=>{const im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{
  const mk=S=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);return c};
@@ -2726,7 +2727,8 @@ function paint(force){
  const day=Date.now()-864e5;
  $('#stories').innerHTML='<div class="st new" id="newSt"><b>＋</b>قصتك</div>'+sorted('st').filter(([,s])=>!BLK.has(s.uid)&&s.ts>day).map(([id,s],i)=>`<div class="st${Object.values(S.sv||{}).some(v=>v.uid===me.id&&v.sid===id)?' seen':''}" data-s="${esc(id)}"><div class="r" style="background:${s.m&&s.m.k==='i'?`url(${MU(s.m.id)}) center/cover`:grads[s.g|0]}">${esc(nm(s.uid)[0])}</div>${esc(nm(s.uid))}</div>`).join('');
  setAv($('#cav'),me.id);setAv($('#dav'),me.id);setAv($('#pav'),pu);
- $('#pname').innerHTML=esc(nm(pu))+vbn(pu,'u','xl');fxProfile(pu);$('#dnm').textContent=me.name;
+ $('#pname').innerHTML=esc(nm(pu))+vbn(pu,'u','xl');
+ try{var _un=(pu===me.id)?(me.username||''):(((N[pu]||{}).username)||'');var _ue=$('#puser');if(_ue){_ue.textContent=_un?'@'+_un:'';_ue.hidden=!_un}}catch(e){}fxProfile(pu);$('#dnm').textContent=me.name;
  try{const _vb=$('#vreqBox');if(_vb){_vb.hidden=true;if(pu===me.id){const _b=vreqBoxHtml('u',me.id);if(_b){_vb.hidden=false;_vb.innerHTML=_b}}}}catch(e){}
  $('#album').innerHTML=mine.filter(([,p])=>p.m).map(([id,p])=>`<div data-a="${esc(id)}" style="${p.m.k==='i'?`background-image:url(${MU(p.m.id)})`:''}">${p.m.k==='v'?'▶':''}</div>`).join('')||'<div style="grid-column:1/-1;aspect-ratio:auto;padding:16px;color:var(--tx2)">لا توجد صور بعد</div>';
  const fo=Object.values(S.fw);
@@ -3302,7 +3304,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
  try{await admCheckSuspended()}catch(e){}
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.54</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.55</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -4457,6 +4459,7 @@ window.XV=xvOpen; /* للاختبار */
         '<div class="ep-card"><label class="ep-l" for="epName">الاسم</label>'+
           '<input id="epName" type="text" maxlength="40" placeholder="اسمك زي ما هيظهر للناس" autocomplete="name">'+
           '<div class="ep-err" id="epNameErr" hidden>الاسم مش ممكن يكون فاضي</div></div>'+
+        '<div class="ep-card"><label class="ep-l" for="epUser">اسم المستخدم (@)</label>'+'<div class="ep-urow"><span class="ep-uat">@</span><input id="epUser" type="text" maxlength="20" dir="ltr" placeholder="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'+'<div class="ep-hint" id="epUserHint">حروف إنجليزي صغيرة وأرقام ونقطة، من 3 لـ20 حرف</div>'+'<div class="ep-err" id="epUserErr" hidden></div></div>'+
         '<div class="ep-card"><label class="ep-l" for="epBio">النبذة</label>'+
           '<textarea id="epBio" maxlength="160" placeholder="اكتب سطرين عنك"></textarea>'+
           '<div class="ep-count" id="epCount"><span>أقصى حد 160 حرف</span><b><span id="epBN">0</span>/160</b></div>'+
@@ -4549,7 +4552,7 @@ window.XV=xvOpen; /* للاختبار */
     /* الحفظ الحقيقي في جدول profiles (الديمو بيحفظ محلي بس) */
     if(!(typeof DEMO!=='undefined'&&DEMO)){
       try{
-        var upd={name:n,bio:b,link:l,loc:lc};
+        var upd={name:n,bio:b,link:l,loc:lc};if(typeof window.__xun==='string')upd.username=window.__xun||null;
         var r=await sb.from('profiles').update(upd).eq('id',me.id).select('id');
         if(r&&r.error)throw r.error;
         if(r&&r.data&&!r.data.length)await sb.from('profiles').upsert(Object.assign({id:me.id,color:me.color,joined:me.joined||new Date().toISOString()},upd));
@@ -6210,7 +6213,7 @@ function xsugAttach(inpId,boxId){
       if(!ppl.length){hide();return}
       box.dataset.pos=String(c);
       box.innerHTML='<span class="xsugl">أشخاص</span>'+ppl.map(function(p){
-        return '<button class="xsug xmn" data-u="'+E(p.id)+'" data-n="'+E(p.name)+'">@'+E(p.name)+'</button>';
+        return '<button class="xsug xmn" data-u="'+E(p.id)+'" data-n="'+E(p.tok)+'">@'+E(p.tok)+'</button>';
       }).join('');
       box.hidden=false;return;
     }
@@ -6294,25 +6297,27 @@ window.xcf=xcf;
 /* ===== v90.53: المنشن @ ===== */
 function xatPeople(){
   var out=[];
-  function add(id,name){
-    if(!id||!name)return;
+  function add(id,name,un){
+    if(!id)return;
+    name=String(name||'').trim();un=String(un||'').trim();
+    if(!name&&!un)return;
     if(String(id)===String(me.id))return;
     for(var i=0;i<out.length;i++)if(out[i].id===id)return;
     var st='none';
     try{st=(typeof fwState==='function')?fwState(id):'none'}catch(e){}
-    out.push({id:id,name:String(name).trim(),pri:(st==='ok'?0:1)});
+    out.push({id:id,name:name||un,un:un,tok:un||name,pri:(st==='ok'?0:1)});
   }
-  try{((typeof PEOPLE!=='undefined')?PEOPLE:[]).forEach(function(p){add(p.id,p.name||(typeof nm==='function'?nm(p.id):''))})}catch(e){}
-  try{Object.keys(N||{}).forEach(function(id){add(id,(N[id]||{}).name)})}catch(e){}
-  out.sort(function(a,b){return a.pri-b.pri||String(a.name).localeCompare(String(b.name))});
+  try{((typeof PEOPLE!=='undefined')?PEOPLE:[]).forEach(function(p){add(p.id,p.name,p.username)})}catch(e){}
+  try{Object.keys(N||{}).forEach(function(id){var p=N[id]||{};add(id,p.name,p.username)})}catch(e){}
+  out.sort(function(a,b){return a.pri-b.pri||String(a.tok).localeCompare(String(b.tok))});
   return out;
 }
 function xatList(q){
   q=String(q||'').toLowerCase();
   var all=xatPeople(),out=[];
   for(var i=0;i<all.length;i++){
-    var n=all[i].name.toLowerCase();
-    if(!q||n.indexOf(q)>=0)out.push(all[i]);
+    var t=String(all[i].tok||'').toLowerCase(),n=String(all[i].name||'').toLowerCase();
+    if(!q||t.indexOf(q)===0||n.indexOf(q)>=0)out.push(all[i]);
     if(out.length>=6)break;
   }
   return out;
@@ -6335,31 +6340,41 @@ var XMENT=null,XMKEY='';
 function xmentLink(s){
   var E=(typeof esc==='function')?esc:function(x){return String(x)};
   var key='';
-  try{key=((typeof PEOPLE!=='undefined')?PEOPLE.length:0)+'|'+(Object.keys(N||{}).length)}catch(e){}
+  try{
+    var _nn=0,_nu=0;
+    ((typeof PEOPLE!=='undefined')?PEOPLE:[]).forEach(function(p){if(!p)return;_nn++;if(p.username)_nu++});
+    var _n3=0,_n2=0;
+    Object.keys(N||{}).forEach(function(k){var p=N[k]||{};_n3++;if(p.username)_n2++});
+    key=String((me&&me.username)||'')+'|'+_nn+':'+_nu+'|'+_n3+':'+_n2+'|'+(window.__xmVer||0);
+  }catch(e){}
   if(!XMENT||XMKEY!==key){
-    var names=[],seen={};
-    function add(n){
-      n=String(n||'').trim();
-      if(n.length<2)return;
-      var e=E(n);
-      if(seen[e])return;seen[e]=1;names.push(e);
+    var pairs=[],seen={};
+    function add(tok,uid){
+      tok=String(tok||'').trim();
+      if(tok.length<2||!uid)return;
+      var k=tok.toLowerCase();
+      if(seen[k])return;seen[k]=1;
+      pairs.push([E(tok),uid]);
     }
-    try{add(me.name)}catch(e){}
-    try{((typeof PEOPLE!=='undefined')?PEOPLE:[]).forEach(function(p){add(p.name)})}catch(e){}
-    try{Object.keys(N||{}).forEach(function(id){add((N[id]||{}).name)})}catch(e){}
-    names.sort(function(a,b){return b.length-a.length});
-    XMENT={re:names.length?new RegExp('@('+names.join('|')+')','gi'):null,map:{}};
-    try{
-      ((typeof PEOPLE!=='undefined')?PEOPLE:[]).forEach(function(p){if(p.name)XMENT.map[String(p.name).trim()]=p.id});
-      Object.keys(N||{}).forEach(function(id){var n=(N[id]||{}).name;if(n&&!XMENT.map[String(n).trim()])XMENT.map[String(n).trim()]=id});
-    }catch(e){}
+    function addP(p){
+      if(!p||!p.id)return;
+      var un=String(p.username||'').trim();
+      if(un)add(un,p.id);
+      add(p.name,p.id);
+    }
+    try{addP({id:me.id,name:me.name,username:me.username})}catch(e){}
+    try{((typeof PEOPLE!=='undefined')?PEOPLE:[]).forEach(addP)}catch(e){}
+    try{Object.keys(N||{}).forEach(function(id){addP({id:id,name:(N[id]||{}).name,username:(N[id]||{}).username})})}catch(e){}
+    pairs.sort(function(a,b){return b[0].length-a[0].length});
+    XMENT={re:pairs.length?new RegExp('@('+pairs.map(function(p){return p[0]}).join('|')+')','gi'):null,map:{}};
+    pairs.forEach(function(p){var k=p[0].toLowerCase();if(!XMENT.map[k])XMENT.map[k]=p[1]});
     XMKEY=key;
   }
   if(!XMENT.re)return s;
-  return s.replace(XMENT.re,function(m,name){
-    var uid=XMENT.map[name]||XMENT.map[name.replace(/\s+/g,' ').trim()];
+  return s.replace(XMENT.re,function(m,tok){
+    var uid=XMENT.map[String(tok).toLowerCase()];
     if(!uid)return m;
-    return '<span class="mnt" data-u="'+E(uid)+'">@'+name+'</span>';
+    return '<span class="mnt" data-u="'+E(uid)+'">@'+tok+'</span>';
   });
 }
 document.addEventListener('click',function(e){
@@ -6458,6 +6473,184 @@ setTimeout(function(){
   if(b) b.onclick = function(e){ e.preventDefault(); xedClose(); };
 }, 0);
 window.xedOpen = xedOpen; window.xedSave = xedSave; window.xedClose = xedClose;
+</script>
+
+<style>
+/* ===== v90.55: @username ===== */
+.puser{font-size:13.5px;color:var(--tx2);margin:2px 0 0;unicode-bidi:isolate;letter-spacing:.2px}
+#ep .ep-urow{display:flex;flex-direction:row-reverse;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.xsug[data-u],.mnt,.puser{unicode-bidi:isolate}
+.xsug[data-u],.mnt,.puser{direction:ltr}
+#ep .ep-urow:focus-within{border-color:rgba(77,182,166,.55);box-shadow:0 0 0 3px rgba(77,182,166,.14)}
+#ep .ep-uat{color:var(--tx2);font-weight:700}
+#ep #epUser{flex:1;border:0!important;background:transparent!important;box-shadow:none!important;padding:11px 0;text-align:left;font-size:15px}
+#ep .ep-hint{font-size:11.5px;color:var(--tx2);margin:6px 2px 0;line-height:1.5}
+#ep .ep-hint.ok{color:#2bb8a3}
+#ep .ep-hint.bad{color:#ef4444}
+#xunBar{position:fixed;left:12px;right:12px;bottom:84px;z-index:88;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#xunBar .xb-t{flex:1;font-size:13px;line-height:1.6;color:var(--tx)}
+#xunBar .xb-a{display:flex;align-items:center;gap:6px}
+#xunBar .btn.primary{width:auto!important;padding:8px 14px;font-size:13px}
+#xunBar .xb-x{background:transparent;border:0;color:var(--tx2);font-size:20px;line-height:1;padding:4px 6px;cursor:pointer}
+</style>
+<script id="xun-js">
+/* ===== v90.55: @username — شاشة التعديل + فحص التوفر ===== */
+var xunT = 0, xunTaken = false;
+var XUN_RE = /^[a-z0-9]([a-z0-9._]{1,18})[a-z0-9]$/;
+var XUN_RESERVED = ['admin','support','xocial','root','system','help','api'];
+function xunEl(id){return document.getElementById(id)}
+function xunHint(txt, cls){
+  var h = xunEl('epUserHint');
+  if(!h) return;
+  h.textContent = txt || 'حروف إنجليزي صغيرة وأرقام ونقطة، من 3 لـ20 حرف';
+  h.className = 'ep-hint' + (cls ? ' ' + cls : '');
+}
+function xunTakenLocal(v){
+  try{
+    if(typeof N === 'undefined') return false;
+    var keys = Object.keys(N);
+    for(var i=0;i<keys.length;i++){
+      var k = keys[i];
+      if(String(k) === String(me.id)) continue;
+      var u = String((N[k]||{}).username||'').toLowerCase();
+      if(u && u === v) return true;
+    }
+  }catch(e){}
+  return false;
+}
+function xunCheck(){
+  var u = xunEl('epUser');
+  if(!u) return;
+  var v = String(u.value||'').trim().toLowerCase();
+  u.value = v;
+  window.__xun = '';
+  xunTaken = false;
+  var er = xunEl('epUserErr'); if(er) er.hidden = true;
+  if(!v){ xunHint(''); return; }
+  if(!XUN_RE.test(v)){
+    xunHint('صيغة غلط: 3–20 حرف، يبدأ وينتهي بحرف أو رقم، ويسمح بـ . و _', 'bad');
+    return;
+  }
+  if(XUN_RESERVED.indexOf(v) >= 0){ xunTaken = true; xunHint('الاسم ده محجوز، جرّب غيره', 'bad'); return; }
+  if(typeof DEMO !== 'undefined' && DEMO){
+    if(xunTakenLocal(v)){ xunTaken = true; xunHint('الاسم ده محجوز، جرّب غيره', 'bad'); }
+    else { window.__xun = v; xunHint('متاح ✓', 'ok'); }
+    return;
+  }
+  xunHint('بنتأكد من الاسم...');
+  var t = ++xunT;
+  try{
+    sb.from('profiles').select('id').eq('username', v).neq('id', me.id).limit(1).then(function(r){
+      if(t !== xunT) return;
+      if(r && r.error){ xunHint('مش قادر أتأكد دلوقتي، جرّب تاني', 'bad'); return; }
+      if(r && r.data && r.data.length){ xunTaken = true; xunHint('الاسم ده محجوز، جرّب غيره', 'bad'); }
+      else { window.__xun = v; xunHint('متاح ✓', 'ok'); }
+    }).catch(function(){ if(t === xunT) xunHint('مش قادر أتأكد دلوقتي، جرّب تاني', 'bad'); });
+  }catch(e){ xunHint('مش قادر أتأكد دلوقتي، جرّب تاني', 'bad'); }
+}
+function xunSync(){
+  var ep = xunEl('ep'), u = xunEl('epUser');
+  if(!ep || !u) return;
+  if(ep.hidden){ u.dataset.filled = ''; return; }
+  if(u.dataset.filled === '1') return;
+  u.dataset.filled = '1';
+  u.value = (typeof me !== 'undefined' && me && me.username) ? me.username : '';
+  if(!u._xunBound){
+    u._xunBound = 1;
+    u.addEventListener('input', function(){ clearTimeout(u._xunT); u._xunT = setTimeout(xunCheck, 450); });
+    u.addEventListener('blur', xunCheck);
+  }
+  xunCheck();
+}
+setInterval(xunSync, 350);
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest && e.target.closest('#epSave');
+  if(!b) return;
+  var u = xunEl('epUser');
+  if(!u) return;
+  var v = String(u.value||'').trim().toLowerCase();
+  if(v && !XUN_RE.test(v)){
+    var er = xunEl('epUserErr');
+    if(er){ er.textContent = 'صيغة الاسم غلط: 3–20 حرف إنجليزي صغير أو رقم أو . _، ويبدأ وينتهي بحرف أو رقم'; er.hidden = false; }
+    e.preventDefault(); e.stopPropagation(); u.focus(); return;
+  }
+  if(v && xunTaken){
+    var er2 = xunEl('epUserErr');
+    if(er2){ er2.textContent = 'الاسم ده محجوز، اختار غيره'; er2.hidden = false; }
+    e.preventDefault(); e.stopPropagation(); u.focus(); return;
+  }
+  window.__xun = v;
+  if(typeof me !== 'undefined' && me && v){ me.username = v; window.__xmVer = (window.__xmVer||0) + 1; }
+}, true);
+/* أسماء مستخدمين للبيانات التجريبية (ديمو فقط) */
+(function(){
+  var MAP = {'سارة':'sara','أحمد':'ahmed','ليلى':'layla','منى':'mona','خالد':'khaled','عمر':'omar','نور':'nour','يوسف':'youssef'};
+  var n = 0, done = false;
+  function unFor(name){
+    var k = String(name||'').trim();
+    if(MAP[k]) return MAP[k];
+    return 'user' + (++n);
+  }
+  function seed(){
+    try{
+      if(typeof DEMO === 'undefined' || !DEMO) return true;
+      if(typeof N === 'undefined' || typeof me === 'undefined') return false;
+      var keys = Object.keys(N);
+      if(!keys.length) return false;
+      var byId = {};
+      keys.forEach(function(k){
+        var p = N[k];
+        if(!p) return;
+        if(!p.username) p.username = unFor(p.name);
+        byId[String(k)] = p.username;
+      });
+      try{ ((typeof PEOPLE !== 'undefined') ? PEOPLE : []).forEach(function(p){
+        if(!p || !p.id) return;
+        if(!p.username) p.username = byId[String(p.id)] || unFor(p.name);
+      }); }catch(e){}
+      if(!me.username) me.username = 'walid';
+      window.__xmVer = (window.__xmVer||0) + 1;
+      if(!done){ done = true; try{ if(typeof draw === 'function') draw(); }catch(e){} }
+      return true;
+    }catch(e){ return true; }
+  }
+  var iv = setInterval(function(){ if(seed()) clearInterval(iv); }, 400);
+})();
+window.xunCheck = xunCheck;
+/* لو المستخدم لسه من غير @username: تنبيه صغير تحت، مش إجباري */
+(function(){
+  var shown = false;
+  function hide(){ var b = document.getElementById('xunBar'); if(b) b.remove(); shown = false; }
+  function show(){
+    if(shown || document.getElementById('xunBar')) return;
+    if(!(typeof me !== 'undefined' && me && me.id)) return;
+    if(typeof me.username !== 'string' || me.username) return;
+    var epEl = document.getElementById('ep');
+    if(epEl && !epEl.hidden) return;
+    try{ if(localStorage.getItem('xunSkip') === '1') return; }catch(e){}
+    shown = true;
+    var d = document.createElement('div');
+    d.id = 'xunBar';
+    d.innerHTML = '<div class="xb-t">اختار اسم المستخدم بتاعك (@) عشان الناس تعمل منشن ليك</div>' +
+      '<div class="xb-a"><button class="btn primary" id="xunGo">اختار الاسم</button>' +
+      '<button class="xb-x" id="xunLater" aria-label="بعدين">×</button></div>';
+    document.body.appendChild(d);
+    var g = document.getElementById('xunGo');
+    if(g) g.onclick = function(){
+      hide();
+      try{ if(typeof window.epOpen === 'function') window.epOpen(); }catch(e){}
+      setTimeout(function(){ var u = document.getElementById('epUser'); if(u){ try{ u.scrollIntoView({block:'center'}); u.focus(); }catch(e){} } }, 450);
+    };
+    var x = document.getElementById('xunLater');
+    if(x) x.onclick = function(){ try{ localStorage.setItem('xunSkip','1'); }catch(e){} hide(); };
+  }
+  setInterval(function(){
+    try{
+      if(typeof me !== 'undefined' && me && me.username) { hide(); return; }
+      if(typeof N !== 'undefined' && Object.keys(N).length) show();
+    }catch(e){}
+  }, 900);
+})();
 </script>
 </body>
 </html>
