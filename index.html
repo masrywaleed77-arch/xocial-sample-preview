@@ -1951,7 +1951,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.23 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.24 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2750,8 +2750,47 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.23</span>'}
- as={upload:async b=>{const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.24</span>'}
+async function vCompress(f){
+  try{
+    if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
+    if(f.size<3*1024*1024)return f;
+    if(!window.MediaRecorder)return f;
+    try{if(typeof toast==='function')toast('جاري تجهيز الفيديو...')}catch(e){}
+    var v=document.createElement('video');v.playsInline=true;v.muted=true;v.preload='auto';
+    v.src=URL.createObjectURL(f);
+    await new Promise(function(res,rej){var t=setTimeout(function(){rej(new Error('meta'))},9000);v.onloadedmetadata=function(){clearTimeout(t);res()};v.onerror=function(){clearTimeout(t);rej(new Error('load'))}});
+    var W=v.videoWidth,H=v.videoHeight;if(!W||!H)return f;
+    var s=Math.min(1,1280/W,720/H),cw=Math.round(W*s/2)*2,ch=Math.round(H*s/2)*2;
+    var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var cx=cv.getContext('2d');
+    if(!cv.captureStream)return f;
+    var st=cv.captureStream(30);
+    try{var vs=v.captureStream?v.captureStream():null;if(vs&&vs.getAudioTracks){vs.getAudioTracks().forEach(function(t){try{st.addTrack(t)}catch(e){}})}}catch(e){}
+    var cand=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'],mt=null;
+    for(var i=0;i<cand.length;i++){try{if(MediaRecorder.isTypeSupported(cand[i])){mt=cand[i];break}}catch(e){}}
+    if(!mt)return f;
+    var rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:1600000,audioBitsPerSecond:96000});
+    var chunks=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    var done=new Promise(function(res){rec.onstop=res});
+    rec.start(1000);
+    var dur=isFinite(v.duration)&&v.duration>0?v.duration:60;
+    v.playbackRate=dur>180?4:(dur>60?2.5:1.6);
+    try{await v.play()}catch(e){}
+    var t0=Date.now(),lim=Math.min(240000,dur*1000*1.5+25000);
+    while(!v.ended&&Date.now()-t0<lim){try{cx.drawImage(v,0,0,cw,ch)}catch(e){}await new Promise(function(r){setTimeout(r,33)})}
+    try{rec.stop()}catch(e){}
+    await done;
+    try{URL.revokeObjectURL(v.src)}catch(e){}
+    var typ=mt.split(';')[0],out=new Blob(chunks,{type:typ});
+    if(!out.size||out.size>=f.size)return f;
+    var ext=(typ==='video/mp4')?'mp4':'webm';
+    var nm=String(f.name||'video').replace(/\.[^.]+$/,'')+'-720.'+ext;
+    try{if(typeof toast==='function')toast('تم ضغط الفيديو ('+Math.round(f.size/1048576)+' ميجا ← '+Math.round(out.size/1048576)+' ميجا)')}catch(e){}
+    return new File([out],nm,{type:typ});
+  }catch(e){return f}
+}
+
+ as={upload:async b=>{b=await vCompress(b);const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
  $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
  ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
 })();
