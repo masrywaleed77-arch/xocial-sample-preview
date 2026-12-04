@@ -2066,7 +2066,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.53 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.54 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2306,7 +2306,7 @@ document.addEventListener('click',e=>{const u=e.target.closest('.ulink');if(u&&u
 
 function badFile(f){const ok=['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm','video/quicktime'];if(!ok.includes(f.type))return 'نوع الملف غير مدعوم (صور JPG/PNG/WEBP/GIF أو فيديو MP4/WEBM فقط)';if(f.type.startsWith('video')&&f.size>20*1048576)return 'الفيديو أكبر من ٢٠ ميجا';if(f.type.startsWith('image')&&f.size>15*1048576)return 'الصورة أكبر من ١٥ ميجا';return ''}
 let CMPOST=null;
-function cmx(id){const ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]);return top.map(([cid,c])=>`<div class="cmp" data-cid="${esc(cid)}"><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b>${vbn(c.uid,'u')}</span> ${rich(c.x)} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button> <button class="clk${S.rx[cid+'_'+kk(me.id)]?' on':''}" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-thumb"/></svg> إعجاب${Object.values(S.rx).filter(x=>x.pid===cid).length?` · ${Object.values(S.rx).filter(x=>x.pid===cid).length}`:''}</button></div>`+ce.filter(([,r])=>r.rp===cid).map(([rcid,r])=>`<div class="cmp rpl" data-cid="${esc(rcid)}"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b>${vbn(r.uid,'u')}</span> ${esc(r.x)} <button class="clk${S.rx[rcid+'_'+kk(me.id)]?' on':''}" data-c="${esc(rcid)}"><svg class="si s20"><use href="#i-thumb"/></svg> إعجاب${Object.values(S.rx).filter(x=>x.pid===rcid).length?` · ${Object.values(S.rx).filter(x=>x.pid===rcid).length}`:''}</button></div>`).join('')).join('')}
+function cmx(id){const ce=Object.entries(S.cm).filter(([,c])=>c.pid===id&&!BLK.has(c.uid)).sort((a,b)=>a[1].ts-b[1].ts),top=ce.filter(([,c])=>!c.rp||!S.cm[c.rp]);return top.map(([cid,c])=>`<div class="cmp" data-cid="${esc(cid)}"><span class="ulink" data-uid="${esc(c.uid)}">${av(c.uid,'xs')}<b>${esc(nm(c.uid))}</b>${vbn(c.uid,'u')}</span> ${rich(c.x)}${c.ed?'<span class="cedmk">· معدّل</span>':''}${c.uid===me.id?'<button class="xced" data-xced="'+esc(cid)+'" data-xcol="cm" data-xd="'+esc(JSON.stringify(c))+'"><svg class="si s20"><use href="#i-pencil"/></svg></button>':''} <button class="rpb" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-reply"/></svg> رد</button> <button class="clk${S.rx[cid+'_'+kk(me.id)]?' on':''}" data-c="${esc(cid)}"><svg class="si s20"><use href="#i-thumb"/></svg> إعجاب${Object.values(S.rx).filter(x=>x.pid===cid).length?` · ${Object.values(S.rx).filter(x=>x.pid===cid).length}`:''}</button></div>`+ce.filter(([,r])=>r.rp===cid).map(([rcid,r])=>`<div class="cmp rpl" data-cid="${esc(rcid)}"><span class="ulink" data-uid="${esc(r.uid)}">${av(r.uid,'xs')}<b>${esc(nm(r.uid))}</b>${vbn(r.uid,'u')}</span> ${esc(r.x)}${r.ed?'<span class="cedmk">· معدّل</span>':''}${r.uid===me.id?'<button class="xced" data-xced="'+esc(rcid)+'" data-xcol="cm" data-xd="'+esc(JSON.stringify(r))+'"><svg class="si s20"><use href="#i-pencil"/></svg></button>':''} <button class="clk${S.rx[rcid+'_'+kk(me.id)]?' on':''}" data-c="${esc(rcid)}"><svg class="si s20"><use href="#i-thumb"/></svg> إعجاب${Object.values(S.rx).filter(x=>x.pid===rcid).length?` · ${Object.values(S.rx).filter(x=>x.pid===rcid).length}`:''}</button></div>`).join('')).join('')}
 function paintCmSheet(){const id=CMPOST;if(!id||!S.posts[id])return;const list=$('#cmList');list.innerHTML=cmx(id)||'<div style="padding:18px;text-align:center;color:var(--tx2);font-size:14px">لسه مفيش تعليقات. كون أول واحد يعلّق 👇</div>';const rp=RP[id]&&S.cm[RP[id]],bar=$('#cmRpBar');if(rp){bar.hidden=false;bar.innerHTML='↩ ردًّا على '+esc(nm(rp.uid))+' <button class="rpx">× إلغاء</button>';$('#cmInp').placeholder='اكتب ردّك...'}else{bar.hidden=true;$('#cmInp').placeholder='اكتب تعليقًا...'}}
 function openCmSheet(id){closeAll();CMPOST=id;paintCmSheet();$('#cmSheet').classList.add('show');$('#ov').classList.add('show')}
 function sendCm(id,v){OPEN.add(id);const d={pid:id,uid:me.id,x:v,ts:Date.now()};if(RP[id]&&S.cm[RP[id]])d.rp=RP[id];delete RP[id];put('cm',rid(),d)}
@@ -3302,7 +3302,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
  try{await admCheckSuspended()}catch(e){}
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.53</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.54</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -6370,6 +6370,94 @@ document.addEventListener('click',function(e){
   if(u&&typeof openUser==='function')openUser(u);
 },true);
 window.xatList=xatList;window.xmenIns=xmenIns;window.xmentLink=xmentLink;
+</script>
+
+<style>
+/* ===== v90.54: تعديل التعليق ===== */
+.cedmk{font-size:11.5px;color:var(--tx2);margin:0 5px;font-style:normal;white-space:nowrap}
+.xced{background:transparent;border:0;color:var(--tx2);padding:2px 6px;cursor:pointer;line-height:0;vertical-align:middle;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.xced:active{opacity:.55}
+.xedov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(3,7,18,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:18px}
+.xedov[hidden]{display:none!important}
+.xedbx{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.xedt{display:block;font-size:15px;font-weight:700;margin:0 2px 10px;color:var(--tx)}
+#xedTa{width:100%;min-height:96px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--tx);font:inherit;font-size:15px;resize:none;outline:0;box-sizing:border-box}
+#xedTa:focus{border-color:rgba(77,182,166,.55);box-shadow:0 0 0 3px rgba(77,182,166,.14)}
+.xedb{display:flex;gap:8px;margin-top:12px}
+.xedb button{flex:1;padding:11px 12px;border-radius:14px;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.xedsave{background:linear-gradient(160deg,#2bb8a3,#1c8f7e);color:#04120f}
+.xedcan{background:var(--card2);color:var(--tx)}
+</style>
+<div class="xedov" id="xedOv" hidden>
+  <div class="xedbx" role="dialog" aria-modal="true" aria-labelledby="xedT">
+    <b class="xedt" id="xedT">تعديل التعليق</b>
+    <textarea id="xedTa" maxlength="300" rows="3" placeholder="اكتب تعليقك..."></textarea>
+    <div class="xedb"><button class="xedsave" id="xedSave" type="button">حفظ</button><button class="xedcan" id="xedCan" type="button">إلغاء</button></div>
+  </div>
+</div>
+<script id="xced-js">
+/* ===== v90.54: تعديل التعليق ===== */
+var XED = null;
+function xedEl(id){return document.getElementById(id)}
+function xedOpen(cid, col, data, row){
+  XED = {cid:cid, col:col||'cm', d:data||{}, row:row||null};
+  var ta = xedEl('xedTa');
+  ta.value = (XED.d.x||'');
+  xedEl('xedOv').hidden = false;
+  setTimeout(function(){ try{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){} }, 60);
+}
+function xedClose(){
+  XED = null;
+  var ov = xedEl('xedOv'); if(ov) ov.hidden = true;
+}
+function xedSave(){
+  if(!XED) return;
+  var v = String(xedEl('xedTa').value||'').replace(/^\s+|\s+$/g, '');
+  if(!v){ if(typeof toast==='function') toast('التعليق مينفعش يبقى فاضي'); return; }
+  var cur = XED, old = cur.d.x||'';
+  if(v === old){ xedClose(); return; }
+  var d = Object.assign({}, cur.d, {x:v, ed:1});
+  xedClose();
+  if(cur.col === 'cm' && typeof put === 'function'){
+    put('cm', cur.cid, d);
+  } else {
+    try{
+      sb.from('docs').upsert({col:cur.col, id:cur.cid, ts:d.ts||Date.now(), data:d}).then(function(r){
+        if(r && r.error && typeof toast==='function') toast('تعذّر الحفظ: '+r.error.message);
+      });
+    }catch(e){ if(typeof toast==='function') toast('تعذّر الحفظ'); }
+  }
+}
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest && e.target.closest('.xced[data-xced]');
+  if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var data = {};
+  try{ data = JSON.parse(b.getAttribute('data-xd')||'{}'); }catch(err){ data = {}; }
+  xedOpen(b.getAttribute('data-xced'), b.getAttribute('data-xcol')||'cm', data, b.closest('.cmp,.xrcmr'));
+}, true);
+document.addEventListener('click', function(e){
+  var ov = xedEl('xedOv');
+  if(!ov || ov.hidden) return;
+  if(e.target === ov){ e.preventDefault(); xedClose(); }
+}, false);
+document.addEventListener('keydown', function(e){
+  var ov = xedEl('xedOv');
+  if(!ov || ov.hidden) return;
+  if(e.key === 'Escape'){ xedClose(); }
+  else if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); xedSave(); }
+});
+document.addEventListener('DOMContentLoaded', function(){
+  var a = xedEl('xedSave'), b = xedEl('xedCan');
+  if(a) a.onclick = function(e){ e.preventDefault(); xedSave(); };
+  if(b) b.onclick = function(e){ e.preventDefault(); xedClose(); };
+});
+setTimeout(function(){
+  var a = xedEl('xedSave'), b = xedEl('xedCan');
+  if(a) a.onclick = function(e){ e.preventDefault(); xedSave(); };
+  if(b) b.onclick = function(e){ e.preventDefault(); xedClose(); };
+}, 0);
+window.xedOpen = xedOpen; window.xedSave = xedSave; window.xedClose = xedClose;
 </script>
 </body>
 </html>
