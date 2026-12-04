@@ -1904,7 +1904,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.6 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.7 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2102,6 +2102,9 @@ function cropAvatar(file){return new Promise((res,rej)=>{const im=new Image(),ur
  if(d.length>39900){q=.6;d=mk(384).toDataURL('image/jpeg',q);while(d.length>38000&&q>.35){q-=.06;d=mk(384).toDataURL('image/jpeg',q)}}
  URL.revokeObjectURL(url);
  d.length<=39900?res(d):rej(new Error('الصورة كبيرة بعد الضغط، جرّب صورة أبسط'))};im.onerror=()=>rej(new Error('تعذّر قراءة الصورة'));im.src=url})}
+function visNow(){try{return (me&&me.private)?'followers':'public'}catch(e){return 'public'}}
+function myKindPost(kind){try{var PS=S.posts||{},best=null;Object.keys(PS).forEach(function(k){var p=PS[k];if(p&&p.uid===me.id&&p.kind===kind&&!p.rp&&(!best||p.ts>PS[best].ts))best=k});return best}catch(e){return null}}
+function cropAvatarHQ(file){return new Promise(function(res,rej){var im=new Image(),url=URL.createObjectURL(file);im.onload=function(){var Z=1024,c=document.createElement('canvas');c.width=c.height=Z;var g=c.getContext('2d'),m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,Z,Z);URL.revokeObjectURL(url);c.toBlob(function(b){if(!b)return rej(new Error('تعذّر معالجة الصورة'));res({blob:b,data:c.toDataURL('image/jpeg',.86)})},'image/jpeg',.88)};im.onerror=function(){rej(new Error('تعذّر قراءة الصورة'))};im.src=url})}
 async function saveAvatar(file){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('اختار صورة JPG أو PNG أو WEBP');if(file.size>10*1048576)return toast('الصورة أكبر من ١٠ ميجا');
  let d;try{d=await cropAvatar(file)}catch(e){return toast(e.message)}
@@ -2110,10 +2113,11 @@ async function saveAvatar(file){
   toast(/42703|PGRST204/.test(_em)?'ميزة الصورة محتاجة تحديث بسيط في قاعدة البيانات ولسه ما اتنفذش':/23514/.test(_em)?'الصورة أكبر من المسموح في قاعدة البيانات — جرّب صورة أبسط':'تعذّر حفظ الصورة: '+r.error.message);return}
  if(!(r.data&&r.data.length)){toast('تعذّر حفظ الصورة (مفيش صلاحية)');return}
  me.avatar=d;draw();toast('تم تحديث صورتك');
- try{let mid;
-  if(typeof DEMO!=='undefined'&&DEMO){mid='demoav-'+Date.now();window.DEMO_MEDIA=window.DEMO_MEDIA||{};DEMO_MEDIA[mid]=d}
-  else{const bl=await (await fetch(d)).blob();const up=await as.upload(bl);mid=up.id}
-  put('posts',rid(),{uid:me.id,ts:Date.now(),x:'',kind:'avatar',m:{k:'i',id:mid},visibility:'public'});
+ try{let mid;const hq=await cropAvatarHQ(file);
+  if(typeof DEMO!=='undefined'&&DEMO){mid='demoav-'+Date.now();window.DEMO_MEDIA=window.DEMO_MEDIA||{};DEMO_MEDIA[mid]=hq.data}
+  else{const up=await as.upload(hq.blob);mid=up.id}
+  const _oldA=myKindPost('avatar');
+  put('posts',_oldA||rid(),{uid:me.id,ts:Date.now(),x:'',kind:'avatar',m:{k:'i',id:mid},visibility:visNow()});
  }catch(e){}}
 $('#avBtn').onclick=()=>$('#avFile').click();$('#avFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'صورة الملف الشخصي',ratio:1,onDone:function(l){saveAvatar(l[0])}})}else saveAvatar(f)};
 function chOpenProfile(){if($('#chThread').hidden||!cur)return;const u=cur;$('#chat').hidden=true;openUser(u);window._chRet=u}
@@ -2275,7 +2279,7 @@ async function saveCover(file){
  if(up.error){toast(/bucket|not found|404/i.test(up.error.message||'')?'ميزة الغلاف محتاجة تحديث قاعدة البيانات (ملف 02-cover.sql) ولسه ما اتنفذش':'تعذّر رفع الغلاف: '+up.error.message);return}
  const r=await sb.from('profiles').update({cover_path:path}).eq('id',me.id).select('id');
  if(r.error||!(r.data&&r.data.length)){try{await sb.storage.from('covers').remove([path])}catch(e){}toast(r.error&&/cover_path|42703|column/i.test((r.error.message||'')+(r.error.code||''))?'ميزة الغلاف محتاجة تحديث قاعدة البيانات (ملف 02-cover.sql) ولسه ما اتنفذش':'تعذّر حفظ الغلاف'+(r.error?': '+r.error.message:' (مفيش صلاحية)'));return}
- const old=me.cover_path;me.cover_path=path;if(old&&old!==path){try{sb.storage.from('covers').remove([old])}catch(e){}}paintCover(me.id);toast('تم تحديث الغلاف');try{const _b=await (await fetch(await coverUrl(path))).blob(),_u=await as.upload(_b);put('posts',rid(),{uid:me.id,ts:Date.now(),x:'',kind:'cover',m:{k:'i',id:_u.id},visibility:'public'})}catch(e){}}
+ const old=me.cover_path;me.cover_path=path;if(old&&old!==path){try{sb.storage.from('covers').remove([old])}catch(e){}}paintCover(me.id);toast('تم تحديث الغلاف');try{const _b=await (await fetch(await coverUrl(path))).blob(),_u=await as.upload(_b);const _oldC=myKindPost('cover');put('posts',_oldC||rid(),{uid:me.id,ts:Date.now(),x:'',kind:'cover',m:{k:'i',id:_u.id},visibility:visNow()})}catch(e){}}
 /* المكالمات والتسجيل الصوتي */
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}],TURN=[];
 const AUDIO_C={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000},VIDEO_C=f=>({width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30},facingMode:f||'user'});
@@ -3501,8 +3505,8 @@ window.XV=xvOpen; /* للاختبار */
         var mid;
         if(typeof DEMO!=='undefined'&&DEMO){mid='democv-'+Date.now();window.DEMO_MEDIA=window.DEMO_MEDIA||{};DEMO_MEDIA[mid]=src}
         else{var bl=await (await fetch(src)).blob();var up=await as.upload(bl);mid=up.id}
-        var pid=rid();
-        put('posts',pid,{uid:me.id,ts:Date.now(),x:'',kind:'cover',m:{k:'i',id:mid},visibility:'public'});
+        var pid=findPost(me.id)||rid();
+        put('posts',pid,{uid:me.id,ts:Date.now(),x:'',kind:'cover',m:{k:'i',id:mid},visibility:(me&&me.private?'followers':'public')});
         try{toast('اتنشر الغلاف كمنشور')}catch(e){}
         b.remove();
         setTimeout(function(){window.XV([{src:src,name:'cover.jpg'}],0,{pid:pid})},250);
