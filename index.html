@@ -3512,7 +3512,7 @@ window.XV=xvOpen; /* للاختبار */
 
 /* ---------- v90.2: الضغط على الغلاف يفتحه زي بوست (تفاعل وتعليقات) ---------- */
 (function(){
-  function coverSrc(c){var bg=c.style.backgroundImage||getComputedStyle(c).backgroundImage||'';var m=/url\(["']?(.+?)["']?\)/.exec(bg);return m?m[1].replace(/\\"/g,'"'):''}
+  function coverSrc(c){var cv=c.querySelector('.cvimg');if(cv){if(cv.tagName==='IMG'&&cv.src)return cv.src;var b2=cv.style.backgroundImage||'';var m2=/url\(["']?(.+?)["']?\)/.exec(b2);if(m2)return m2[1].replace(/\\"/g,'"')}var bg=c.style.backgroundImage||getComputedStyle(c).backgroundImage||'';var m=/url\(["']?(.+?)["']?\)/.exec(bg);return m?m[1].replace(/\\"/g,'"'):''}
   function findPost(pu){try{var PS=S.posts||{};return Object.keys(PS).filter(function(k){return PS[k].uid===pu&&PS[k].kind==='cover'&&!PS[k].rp}).sort(function(a,b){return PS[b].ts-PS[a].ts})[0]||null}catch(e){return null}}
   function addPub(src){
     var X=window.XVEL&&window.XVEL();if(!X)return;
