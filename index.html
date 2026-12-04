@@ -2011,7 +2011,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.43 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.44 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2329,6 +2329,7 @@ function vreqMenuSync(){
   const c=document.getElementById('vreqN');if(c)c.textContent=n?String(n):'';
  }catch(e){}
 }
+function vreqWhen(ts){try{if(!ts)return '';const d=new Date(ts);if(isNaN(d.getTime()))return '';let h=d.getHours(),m=d.getMinutes();const ap=h<12?'ص':'م';h=h%12;if(h===0)h=12;return h+':'+String(m).padStart(2,'0')+' '+ap}catch(e){return ''}}
 function vreqWho(r){
  try{
   if(r.kind==='p'){const g=(window.XPGINFO&&window.XPGINFO(String(r.target).slice(2)))||null;return (g&&g.name)?g.name:'صفحة'}
@@ -2378,7 +2379,7 @@ function vreqPaint(){
    return '<div class="vreqc'+(isDone?' vreqdone':'')+'"><h3>'+esc(vreqWho(r))+'<span class="vkind">'+kindTxt+'</span></h3>'
     +'<div class="vwho">طلب من: '+esc(nm(r.uid))+' · '+ago(r.ts||Date.now())+'</div>'
     +(isDone?'':'<div class="vchk">'+chk+'</div>')
-    +(isDone?'<div class="vwho">'+(r.st==='approved'?'اتوافق عليه':'اترفض')+'</div>':'<div class="vact"><button class="vok" data-vact="ok" data-vid="'+esc(r.id)+'">موافقة</button><button class="vno2" data-vact="no" data-vid="'+esc(r.id)+'">رفض</button></div>')
+    +(isDone?'<div class="vwho">'+(r.st==='approved'?'اتوافق عليه':'اترفض')+(r.by&&nm(r.by)?' · '+esc(nm(r.by)):'')+(vreqWhen(r.tsx)?' · '+vreqWhen(r.tsx):'')+'</div>':'<div class="vact"><button class="vok" data-vact="ok" data-vid="'+esc(r.id)+'">موافقة</button><button class="vno2" data-vact="no" data-vid="'+esc(r.id)+'">رفض</button></div>')
     +'</div>';
   };
   v.innerHTML='<div class="pghd">طلبات التوثيق</div>'
@@ -3086,7 +3087,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.43</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.44</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -4844,7 +4845,7 @@ async function loadAll(){
  D.loaded=true;
  if(DEMO){await seed();await seedVideos();try{D.pages.pg1.cv='democv1';D.pages.pg2.cv='democv2'}catch(e){}}
 if(DEMO){['u:00000000-0000-4000-8000-0000000000a1','u:00000000-0000-4000-8000-0000000000b2','p:pg1','pl:fk100113','pl:osmn570069165'].forEach(function(k){VFY.add(k)})}else{vfyLoad()}
-if(DEMO){ISADM=true;VREQ['vd1']={id:'vd1',target:'u:00000000-0000-4000-8000-0000000000c3',kind:'u',uid:'00000000-0000-4000-8000-0000000000c3',st:'pending',ts:Date.now()-36e5};VREQ['vd2']={id:'vd2',target:'p:pg2',kind:'p',uid:me.id,st:'pending',ts:Date.now()-72e5};VREQ['vd3']={id:'vd3',target:'pl:fk173',kind:'pl',uid:'00000000-0000-4000-8000-0000000000a1',st:'pending',ts:Date.now()-108e5};vreqMenuSync()}else{vreqLoad()}
+if(DEMO){ISADM=true;VREQ['vd1']={id:'vd1',target:'u:00000000-0000-4000-8000-0000000000c3',kind:'u',uid:'00000000-0000-4000-8000-0000000000c3',st:'pending',ts:Date.now()-36e5};VREQ['vd2']={id:'vd2',target:'p:pg2',kind:'p',uid:me.id,st:'pending',ts:Date.now()-72e5};VREQ['vd3']={id:'vd3',target:'pl:fk173',kind:'pl',uid:'00000000-0000-4000-8000-0000000000a1',st:'pending',ts:Date.now()-108e5};VREQ['vd4']={id:'vd4',target:'u:00000000-0000-4000-8000-0000000000a1',kind:'u',uid:'00000000-0000-4000-8000-0000000000a1',st:'approved',ts:Date.now()-864e5*2,by:me.id,tsx:Date.now()-864e5*2+36e5};vreqMenuSync()}else{vreqLoad()}
 }
 async function seed(){
  if(Object.keys(D.pages).length||Object.keys(D.groups).length)return;
