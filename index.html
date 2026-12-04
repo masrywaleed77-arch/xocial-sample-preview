@@ -1867,15 +1867,17 @@ html[data-theme="light"] #v-profile .glass::before{box-shadow:0 14px 36px rgba(1
 .xvpub{position:absolute;inset-inline:16px;bottom:22px;z-index:5;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(20,28,38,.88);color:#fff;font:700 14px/1.5 inherit;text-align:center}
 
 /* v90.3: الأفاتار على الجنب (مش في نص الغلاف) + نص البروفايل يبدأ من اليمين */
-#v-profile .avwrap{position:static!important;left:auto!important;top:auto!important;transform:none!important;margin:0!important;margin-inline-start:16px!important;margin-inline-end:auto!important}
-#v-profile .glass>h2,#v-profile .glass>.psub,#v-profile .glass>.pbio2,#v-profile .glass>.pmeta{text-align:start;padding-inline:16px}
-#v-profile .glass>h2{margin-top:8px}
-#v-profile .pmeta{justify-content:flex-start}
+#v-profile .glass{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:12px;row-gap:0;margin-top:0;padding-top:14px}
+#v-profile .glass::before{-webkit-mask-image:none!important;mask-image:none!important}
+#v-profile .glass>*{width:100%;min-width:0}
+#v-profile .glass>.avwrap{width:auto;flex:0 0 auto;position:relative!important;top:-46px!important;left:auto!important;transform:none!important;margin:0!important;margin-inline-start:16px!important;margin-inline-end:0!important}
+#v-profile .glass>.pfid{width:0;flex:1 1 0;display:flex;flex-direction:column;padding-inline-end:16px;padding-top:10px;text-align:start}
+#v-profile .glass>.pfid>h2{margin:0}
+#v-profile .glass>.pbio2,#v-profile .glass>.pmeta,#v-profile .glass>p{padding-inline:16px;text-align:start;margin-top:10px}
 #v-profile .pbtns{justify-content:flex-start;padding-inline:16px}
-#v-profile .pbtns #ofl{justify-content:flex-start}
-#v-profile #editMe{max-width:none;margin:0;width:100%}
-#v-profile .pstats{margin-inline:16px;max-width:none}
-#v-profile .pact2{margin-inline:16px;max-width:none;width:auto}
+#v-profile #editMe{flex:1 1 auto;width:100%;max-width:none;margin:0}
+#v-profile .pstats{margin-inline:16px;width:calc(100% - 32px);max-width:none}
+#v-profile .pact2{margin-inline:16px;width:calc(100% - 32px);max-width:none}
 #v-profile .plinks{justify-content:flex-start;padding-inline:16px}
 #v-profile #followBtns{text-align:start;padding-inline:16px}
 
@@ -3167,6 +3169,15 @@ function decorate(){
       t.replaceChild(sp,last);t.dataset.xn='1';
     }
   });
+  /* v90.3: تجميع الاسم والوصف جانب الأفاتار */
+  var _pg=document.querySelector('#v-profile .glass');
+  if(_pg){
+    var _pn=_pg.querySelector(':scope>h2'),_ps=_pg.querySelector(':scope>.psub');
+    if(_pn&&_ps&&!_pg.querySelector(':scope>.pfid')){
+      var _pw=document.createElement('div');_pw.className='pfid';
+      _pg.insertBefore(_pw,_pn);_pw.appendChild(_pn);_pw.appendChild(_ps);
+    }
+  }
   /* أزرار البروفايل: إزالة الإيموجي من العناوين مع إبقاء النص */
   qq('.pf .btn').forEach(function(b){
     var raw=(b.textContent||'').trim();
