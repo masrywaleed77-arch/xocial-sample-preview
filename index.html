@@ -3017,9 +3017,16 @@ async function admContentLoad(q,kind){
   admContentRender(r.data||[]);
  }catch(e){w.innerHTML='<div class="card" style="color:var(--tx2)">حصلت مشكلة في التحميل.</div>'}
 }
+function admConfirm(t,s2,y,fn){
+ var o=document.createElement('div');o.className='rpov';o.id='admCf';
+ o.innerHTML='<div class="rpbx"><b>'+esc(t)+'</b>'+(s2?'<small>'+esc(s2)+'</small>':'')+'<button class="btn" id="admCy" style="background:#dc2626!important;background-image:none!important;color:#fff!important">'+esc(y)+'</button><button class="btn g" id="admCn">لأ، رجوع</button></div>';
+ document.body.appendChild(o);
+ document.getElementById('admCn').onclick=function(){o.remove()};
+ document.getElementById('admCy').onclick=function(){o.remove();fn()};
+}
 async function admDeleteContent(col,id){
  var isP=col==='posts';
- cfm(isP?'حذف المنشور؟':'حذف التعليق؟',isP?'هيتمسح المنشور وكل تعليقاته نهائيًا.':'هيتمسح التعليق وردوده نهائيًا.',isP?'احذف المنشور':'احذف التعليق',async function(){
+ admConfirm(isP?'حذف المنشور؟':'حذف التعليق؟',isP?'هيتمسح المنشور وكل تعليقاته نهائيًا.':'هيتمسح التعليق وردوده نهائيًا.',isP?'احذف المنشور':'احذف التعليق',async function(){
   if(typeof DEMO!=='undefined'&&DEMO){
    if(isP){delete S.posts[id];Object.keys(S.cm||{}).forEach(function(k2){if(S.cm[k2]&&S.cm[k2].pid===id)delete S.cm[k2]})}
    else{delete S.cm[id];Object.keys(S.cm||{}).forEach(function(k2){if(S.cm[k2]&&S.cm[k2].rp===id)delete S.cm[k2]})}
