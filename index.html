@@ -5270,12 +5270,12 @@ async function rlFollow(btn){
   if(kind==='pg'){
    const k=tid+'_'+kk(me.id);
    if(D.pgm[k]){await delDoc('pgm',k);delete D.pgm[k];toast('اتلغت متابعة الصفحة')}
-   else{const g=rlGate('fw');if(!g.ok){toast(g.msg);return}const d={pg:tid,uid:me.id,role:'follower',st:'ok',ts:Date.now()};const r=await putDoc('pgm',k,d);if(r&&r.error){toast('تعذّر الحفظ');return}D.pgm[k]=d;toast('بقيت بتتابع الصفحة');snd2('like')}
+   else{const g=rlGate('fw');if(!g.ok){toast('استنى لحظة قبل ما تتابع حد تاني');return}const d={pg:tid,uid:me.id,role:'follower',st:'ok',ts:Date.now()};const r=await putDoc('pgm',k,d);if(r&&r.error){toast('تعذّر الحفظ');return}D.pgm[k]=d;toast('بقيت بتتابع الصفحة');snd2('like')}
   }else{
    const k=kk(me.id)+'_'+kk(tid);
    if(S.fw[k]){await delDoc('fw',k);delete S.fw[k];toast('اتلغت المتابعة')}
    else{
-    const g=rlGate('fw');if(!g.ok){toast(g.msg);return}
+    const g=rlGate('fw');if(!g.ok){toast('استنى لحظة قبل ما تتابع حد تاني');return}
     const v={a:me.id,b:tid,ts:Date.now()};
     if(rlIsPriv(tid))v.st='pending';
     const r=await putDoc('fw',k,v);if(r&&r.error){toast('تعذّر الحفظ');return}
