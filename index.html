@@ -5069,13 +5069,13 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
 <script id="xp-js">
 /* ===== v90.4: حضور حقيقي — أونلاين بالنقطة الخضراء، وغير كده آخر ظهور ===== */
 (function(){
-  var DEMO=false;try{DEMO=(typeof DEMO!=='undefined'&&DEMO)}catch(e){}
+  var ISDEMO=false;try{ISDEMO=(typeof DEMO!=='undefined'&&!!DEMO)}catch(e){}
   var ONLINE={},LAST={},ch=null,started=false,cur=null,beatT=0,tries=0;
   function $(s){return document.querySelector(s)}
   function meId(){try{return (typeof me!=='undefined'&&me&&me.id)||null}catch(e){return null}}
   function hasSb(){try{return (typeof sb!=='undefined')&&sb&&typeof sb.channel==='function'}catch(e){return false}}
-  function isOn(u,isMe){ if(DEMO) return !!isMe; return !!(u&&ONLINE[u]) }
-  function lastOf(u){ if(DEMO) return (cur&&cur.me)?0:(Date.now()-5*60000); return (u&&LAST[u])||0 }
+  function isOn(u,isMe){ if(ISDEMO) return !!isMe; return !!(u&&ONLINE[u]) }
+  function lastOf(u){ if(ISDEMO) return (cur&&cur.me)?0:(Date.now()-5*60000); return (u&&LAST[u])||0 }
   function human(ts){
     if(!ts) return '';
     var d=Math.max(0,Date.now()-ts),m=Math.floor(d/60000);
@@ -5095,22 +5095,22 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
     if(!box){box=document.createElement('div');box.id='pLast';sub.parentNode.insertBefore(box,sub.nextSibling)}
     if(on){box.className='plast on';box.textContent='متصل الآن';box.hidden=false}
     else{var t=human(lastOf(u));if(t){box.className='plast';box.textContent=t;box.hidden=false}else{box.hidden=true}}
-    if(!on&&!DEMO) loadLast(u);
+    if(!on&&!ISDEMO) loadLast(u);
   }
   function loadLast(u){
-    if(!u||LAST[u]||!hasSb()||DEMO) return;
+    if(!u||LAST[u]||!hasSb()||ISDEMO) return;
     try{sb.from('docs').select('data').eq('col','presence').eq('id',u).limit(1).then(function(r){
       var d=r&&r.data&&r.data[0]&&r.data[0].data;if(d&&d.at){LAST[u]=+d.at;paint()}
     },function(){})}catch(e){}
   }
   function beat(){
-    if(DEMO) return;
+    if(ISDEMO) return;
     var u=meId();if(!u||!hasSb()) return;
     var now=Date.now();if(now-beatT<45000) return;beatT=now;
     try{sb.from('docs').upsert({col:'presence',id:u,uid:u,ts:now,data:{at:now}}).then(function(){},function(){})}catch(e){}
   }
   function start(){
-    if(started||DEMO||!hasSb()) return;
+    if(started||ISDEMO||!hasSb()) return;
     var u=meId();if(!u) return;
     started=true;
     try{
@@ -5131,7 +5131,7 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
     });
     window.addEventListener('pagehide',beat);
   }
-  window.XPresence={paint:paint,start:start,isOn:isOn,online:function(){return ONLINE},last:function(){return LAST}};
+  window.XPresence={paint:paint,start:start,isOn:isOn,online:function(){return ONLINE},last:function(){return LAST},dbg:function(){return {demo:ISDEMO,cur:cur}}};
   function hook(){
     if(!window.profxRender||window.profxRender.__xp) return !!window.profxRender;
     var orig=window.profxRender;
