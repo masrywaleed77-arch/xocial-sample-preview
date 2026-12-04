@@ -2003,22 +2003,23 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 :root[data-theme="light"] .pgx-cover.nocv{background:linear-gradient(135deg,#e6f4f1,#ece7f7)!important}
 :root[data-theme="light"] .pgx-cover.nocv::after{background:repeating-linear-gradient(45deg,rgba(15,23,42,.045) 0 10px,transparent 10px 20px)}
 .pgx-stats{padding:10px 16px 2px;color:var(--tx2);font-size:12.5px;text-align:right}
-.pgx-stats b{color:var(--tx);font-size:14px;margin-inline-end:3px}<style>
+.pgx-stats b{color:var(--tx);font-size:14px;margin-inline-end:3px}</style><style>
 /* v90.45 — شارة المؤسس */
-.fxc{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-inline-start:4px;vertical-align:-.16em;border-radius:4px;background:rgba(246,211,101,.20);border:1px solid rgba(246,211,101,.60);flex:0 0 auto}
+.fxc{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-inline-start:4px;vertical-align:-.18em;border-radius:4px;background:rgba(246,211,101,.20);border:1px solid rgba(246,211,101,.60);flex:0 0 auto}
 .fxc svg{width:10px;height:10px;display:block;fill:#f8dd7e}
 #pname .fxc{width:18px;height:18px}
 #pname .fxc svg{width:12px;height:12px}
-.fxpill{display:inline-flex;align-items:center;gap:4px;background:rgba(246,211,101,.15);border:1px solid rgba(246,211,101,.55);border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:.08em;font-size:10.5px;font-weight:800;line-height:1.6;color:#f8dd7e;white-space:nowrap}
+#v-profile .glass h2#pname{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:center}
+.fxpill{display:inline-flex;align-items:center;gap:4px;background:rgba(246,211,101,.15);border:1px solid rgba(246,211,101,.55);border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:.08em;font-size:10.5px;font-weight:800;line-height:1.6;color:#f8dd7e;white-space:nowrap;max-width:100%}
 .fxpill i{width:5px;height:5px;border-radius:50%;background:#f8dd7e;display:block;flex:0 0 auto}
 .fxpp{display:flex;justify-content:center;margin-top:7px}
-b:has(> .fxc),#pname:has(.fxc){background:linear-gradient(90deg,#fce9a3,#e5b53c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fxgold{background:linear-gradient(90deg,#fce9a3,#e5b53c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #pav.fxring,.av.fxring{box-shadow:0 0 0 2px var(--card),0 0 0 4.5px #eec14f,0 0 13px rgba(246,211,101,.45)}
-:root[data-theme="light"] .fxc{background:rgba(140,95,0,.13);border-color:rgba(140,95,0,.62)}
+:root[data-theme="light"] .fxc{background:rgba(140,95,0,.16);border-color:rgba(140,95,0,.65)}
 :root[data-theme="light"] .fxc svg{fill:#7d5400}
-:root[data-theme="light"] .fxpill{background:#fff4d6;border-color:rgba(140,95,0,.55);color:#6f4b00}
+:root[data-theme="light"] .fxpill{background:#fff4d6;border-color:rgba(140,95,0,.58);color:#6f4b00}
 :root[data-theme="light"] .fxpill i{background:#a5730a}
-:root[data-theme="light"] b:has(> .fxc),:root[data-theme="light"] #pname:has(.fxc){background:linear-gradient(90deg,#a5730a,#754c00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme="light"] .fxgold{background:linear-gradient(90deg,#a5730a,#754c00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 :root[data-theme="light"] #pav.fxring,:root[data-theme="light"] .av.fxring{box-shadow:0 0 0 2px var(--card),0 0 0 4.5px #a5730a,0 0 10px rgba(165,115,10,.28)}
 </style></head>
 <body>
@@ -2282,8 +2283,8 @@ var FX_FOUNDER='a53c79d1-b4b1-494c-8390-f5671c13265d';
 function fxId(u){try{if(!u)return false;if(typeof DEMO!=='undefined'&&DEMO)return u===me.id;return u===FX_FOUNDER}catch(e){return false}}
 function fxCrown(id){if(!fxId(id))return '';return '<span class="fxc" role="img" aria-label="مؤسس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 3 5-6 5 6 4-3v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z"/></svg></span>'}
 function fxPill(id){if(!fxId(id))return '';return '<span class="fxpill"><i></i>مؤسس Xocial</span>'}
-function fxScan(){try{qq('.ph [data-uid]').forEach(function(s){var u=s.getAttribute('data-uid');if(!fxId(u))return;var a=s.querySelector('.av');if(a&&a.offsetWidth>=38)a.classList.add('fxring')})}catch(e){}}
-function fxProfile(u){try{var p=document.getElementById('pav');if(p){if(fxId(u))p.classList.add('fxring');else p.classList.remove('fxring')}var box=document.getElementById('fxpp');if(!box){box=document.createElement('div');box.id='fxpp';box.className='fxpp';var hd=document.getElementById('pname');if(hd&&hd.parentNode)hd.parentNode.insertBefore(box,hd.nextSibling)}box.innerHTML=fxId(u)?'<span class="fxpill"><i></i>مؤسس Xocial</span>':'';box.hidden=!fxId(u)}catch(e){}}
+function fxScan(){try{qq('.fxc').forEach(function(c){if(c.dataset.fxg==='1')return;var pr=c.previousElementSibling;if(pr&&pr.textContent&&pr.textContent.trim()){pr.classList.add('fxgold');c.dataset.fxg='1'}});qq('.ph [data-uid]').forEach(function(s){var u=s.getAttribute('data-uid');if(!fxId(u))return;var a=s.querySelector('.av');if(a&&a.offsetWidth>=38)a.classList.add('fxring')})}catch(e){}}
+function fxProfile(u){try{var p=document.getElementById('pav');if(p){if(fxId(u))p.classList.add('fxring');else p.classList.remove('fxring')}var hd=document.getElementById('pname');if(hd){if(fxId(u))hd.classList.add('fxgold');else hd.classList.remove('fxgold')}var box=document.getElementById('fxpp');if(!box){box=document.createElement('div');box.id='fxpp';box.className='fxpp';if(hd&&hd.parentNode)hd.parentNode.insertBefore(box,hd.nextSibling)}box.innerHTML=fxId(u)?'<span class="fxpill"><i></i>مؤسس Xocial</span>':'';box.hidden=!fxId(u)}catch(e){}}
 function vbn(id,kind,cls){
  try{
   if(!id)return '';
