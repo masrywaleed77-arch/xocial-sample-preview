@@ -4459,7 +4459,7 @@ function sharePage(pid){const p=D.pages[pid];if(!p)return;const url=location.ori
 function pageStats(pid){const p=D.pages[pid];if(!p)return;const n=pgFollowers(pid).length;const ps=Object.entries(S.posts||{}).filter(function(e){return e[1].pg===pid});const ids=ps.map(function(e){return e[0]});const rx=Object.values(S.rx||{}).filter(function(r){return ids.indexOf(r.pid)>=0}).length;const cm=Object.values(S.cm||{}).filter(function(c){return ids.indexOf(c.pid)>=0}).length;const un=window.pgUnreadCount?window.pgUnreadCount(pid):0;
  const o=document.createElement('div');o.className='rpov';o.innerHTML='<div class="rpbx"><b>لوحة '+esc(p.name)+'</b><div class="pgst"><div><b>'+n+'</b><span>متابع</span></div><div><b>'+ps.length+'</b><span>منشور</span></div><div><b>'+rx+'</b><span>تفاعل</span></div><div><b>'+cm+'</b><span>تعليق</span></div><div><b>'+un+'</b><span>رسالة جديدة</span></div></div><button class="btn primary" id="pgstX">تمام</button></div>';
  document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.id==='pgstX')o.remove()}}
-function openPageById(pid){if(!D.pages[pid])return false;cur.pg=pid;cur.ptab2='posts';go('pages');renderPageDetail();return true}
+function openPageById(pid){if(!D.pages[pid])return false;cur.pg=pid;cur.ptab2='posts';go('page');renderPageDetail();return true}
 window.PGMSG={name:pid=>{const p=D.pages[pid];return p?p.name:''},av:pid=>{const p=D.pages[pid];return p?p.av:''},mine:pid=>{const r=pgMyRole(pid);return r==='owner'||r==='admin'},open:openPageById};
 function pgFollowing(pid){return pgMyRole(pid)!==null}
 function gmMembers(gid){return Object.keys(D.gm).filter(k=>D.gm[k].gr===gid&&D.gm[k].st==='ok')}
