@@ -1994,7 +1994,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.41 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.42 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2553,7 +2553,8 @@ function chPaint(){
   const _mgr=CURPG&&pgMine(CURPG);
  $('#chTitle').innerHTML=CURPG?(_mgr?('<span class="chrav">'+av(cur,'xs')+'</span>'+esc(nm(cur))+'<span class="pgchip">'+esc(pgName(CURPG))+'</span>'):('<span class="chrav">'+av(PGP+CURPG,'xs')+'</span>'+esc(pgName(CURPG))+'<span class="pgchip">صفحة</span>')):(`<span class="chrav ${_hs.length?(_hUn?'un':'se'):''}">${av(cur,'xs')}</span>`+esc(nm(cur)));
  }else{
-  const ids=new Set(PEOPLE.map(p=>p.id));Object.values(S.ms).forEach(m=>{if(isPgId(m.from)||isPgId(m.to))return;ids.add(m.from===me.id?m.to:m.from)});ids.delete(me.id);
+  const _last={};Object.values(S.ms).forEach(m=>{if(isPgId(m.from)||isPgId(m.to))return;const o=m.from===me.id?m.to:m.from;if(!o||o===me.id)return;if(!_last[o]||(m.ts||0)>(_last[o].ts||0))_last[o]=m});
+  const ids=new Set(Object.keys(_last));PEOPLE.forEach(p=>{try{if(p.id!==me.id&&isFriend(p.id))ids.add(p.id)}catch(e){}});ids.delete(me.id);
   const _pgt={};Object.values(S.ms).forEach(m=>{const a=isPgId(m.from)?{pid:pgOf(m.from),uid:m.to}:isPgId(m.to)?{pid:pgOf(m.to),uid:m.from}:null;if(!a||!a.uid||!a.pid)return;if(a.uid!==me.id&&!pgMine(a.pid))return;const k=a.pid+'|'+a.uid,o=_pgt[k]||(_pgt[k]={pid:a.pid,uid:a.uid,ts:0,x:''});if((m.ts||0)>o.ts){o.ts=m.ts||0;o.x=m.x||(m.m?'📎 مرفق':'')}});
   const _pgl=Object.values(_pgt).sort((a,b)=>b.ts-a.ts);
   const _pgsec=_pgl.length?('<div class="pghd">رسائل الصفحات</div>'+_pgl.map(p=>{const mg=pgMine(p.pid),ot=mg?p.uid:PGP+p.pid,un=pgUnread(p.pid,p.uid);return '<div class="row" data-pgn="'+esc(p.pid)+'" data-pgu="'+esc(p.uid)+'" style="cursor:pointer">'+av(ot)+'<div><b>'+esc(nm(ot))+'<span class="pgchip">'+esc(mg?pgName(p.pid):'صفحة')+'</span></b><small>'+esc(p.x||'ابدأ المحادثة')+'</small></div>'+(un?'<span class="pgnum"></span>':'')+'</div>'}).join('')):'';
@@ -2562,7 +2563,8 @@ function chPaint(){
   const _myS=_byU[me.id]||[];delete _byU[me.id];
   const _ring=u=>{const a=_byU[u]||[];return a.length?(a.some(([id])=>!_svw.has(id))?'un':'se'):''};
   const _mst='<div id="mst">'+(_myS.length?`<div class="st own" data-s="${_myS[0][0]}"><div class="r" style="background:${cl(me.id)}">${esc(nm(me.id)[0]||'؟')}</div>قصتك<small class="vc">👁 ${Object.values(S.sv||{}).filter(v=>_myS.some(([id])=>id===v.sid)).length} مشاهدة</small></div>`:`<div class="st add" id="mstNew"><div class="r">＋</div>قصتك</div>`)+Object.keys(_byU).map(u=>{const a=_byU[u],un=a.find(([id])=>!_svw.has(id));return `<div class="st${un?'':' seen'}" data-s="${un?un[0]:a[0][0]}"><div class="r" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</div>${esc(nm(u))}</div>`}).join('')+'</div>';
-  $('#chList').innerHTML=_mst+_pgsec+([...ids].filter(u=>!(window.CHX&&CHX.isBlocked(u))).map(u=>{const l=Object.values(S.ms).filter(m=>!isPgId(m.from)&&!isPgId(m.to)&&(m.from===u||m.to===u)).sort((a,b)=>b.ts-a.ts)[0];const rg=_ring(u);return `<div class="row" data-n="${esc(u)}" style="cursor:pointer">${rg?`<span class="chr ${rg}">${av(u)}</span>`:av(u)}<div><b>${esc(nm(u))}${isFriend(u)?'':' 🔒'}</b><small>${l?esc(l.x||(l.m&&l.m.k==='a'?'🎤 رسالة صوتية':'📎 مرفق')):'ابدأ المحادثة'}</small></div></div>`}).join('')||'<div class="card" style="color:var(--tx2)">لا توجد محادثات. عندما ينضم أصحابك سيظهرون هنا.</div>');
+  const _ord=[...ids].filter(u=>!(window.CHX&&CHX.isBlocked(u))).sort((a,b)=>{const ta=(_last[a]&&_last[a].ts)||0,tb=(_last[b]&&_last[b].ts)||0;if(ta!==tb)return tb-ta;return String(nm(a)).localeCompare(String(nm(b)),'ar')});
+  $('#chList').innerHTML=_mst+_pgsec+(_ord.map(u=>{const l=_last[u];const rg=_ring(u);return `<div class="row" data-n="${esc(u)}" style="cursor:pointer">${rg?`<span class="chr ${rg}">${av(u)}</span>`:av(u)}<div><b>${esc(nm(u))}${isFriend(u)?'':' 🔒'}</b><small>${l?esc(l.x||(l.m&&l.m.k==='a'?'🎤 رسالة صوتية':'📎 مرفق')):(isFriend(u)?'صديق — ابدأ محادثة':'')}</small></div></div>`}).join('')||'<div class="card" style="color:var(--tx2)">لا توجد محادثات بعد. ابدأ محادثة من بروفايل أي حد أو من البحث.</div>');
   const _mn=$('#mstNew');if(_mn)_mn.onclick=e=>{e.stopPropagation();openSheet('story')};
  }
 }
@@ -2938,7 +2940,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.41</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.42</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
