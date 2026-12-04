@@ -3141,7 +3141,7 @@ function decorate(){
     var label=raw.replace(/^[^\p{L}\p{N}]+/u,'').trim()||raw;
     var name='dots';
     Object.keys(ICO).forEach(function(c){if(b.classList.contains(c))name=ICO[c]});
-    b.innerHTML=ic(name);var sp=document.createElement('span');var mm=label.match(/^(.*?)(\d+)$/);if(mm&&mm[1]){sp.textContent=mm[1];b.appendChild(sp);var bn=document.createElement('b');bn.className='n';bn.textContent=mm[2];b.appendChild(bn)}else{sp.textContent=label;b.appendChild(sp)}
+    var _em=b.querySelector('.emo'),_et=_em?_em.textContent:'';b.innerHTML=_et?'<span class="emo"></span>':ic(name);if(_et)b.firstChild.textContent=_et;var sp=document.createElement('span');var mm=label.match(/^(.*?)(\d+)$/);if(mm&&mm[1]){sp.textContent=mm[1];b.appendChild(sp);var bn=document.createElement('b');bn.className='n';bn.textContent=mm[2];b.appendChild(bn)}else{sp.textContent=label;b.appendChild(sp)}
   });
   /* اسم القصة تحت الدائرة: تغليفه في span لقصّه لو طويل */
   qq('#stories .st[data-s]').forEach(function(t){
