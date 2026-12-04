@@ -2793,7 +2793,12 @@ async function vCompress(f){
 /* v90.25: فيديوهات مضغوطة على الجهاز (webm) مابيكونش فيها مدة، فالمشغل بيقف عند 0. الحل: نخلي المتصفح يحسبها. */
 (function(){
   if(window.__xsDurFix)return; window.__xsDurFix=1;
-  function needs(v){return v&&v.tagName==='VIDEO'&&(!isFinite(v.duration)||isNaN(v.duration))&&!v.__xsDur}
+  function needs(v){
+    if(!v||v.tagName!=='VIDEO'||v.__xsDur)return false;
+    if(v.readyState<1)return false;
+    if(!(v.currentSrc||v.getAttribute('src')||v.querySelector('source')))return false;
+    return (!isFinite(v.duration)||isNaN(v.duration));
+  }
   function probe(v){
     try{
       v.__xsDur=1;
@@ -2812,7 +2817,14 @@ async function vCompress(f){
     }catch(e){}
   }
   function scan(){
-    try{var a=document.getElementsByTagName('video');for(var i=0;i<a.length;i++){if(needs(a[i]))probe(a[i])}}catch(e){}
+    try{
+      var a=document.getElementsByTagName('video');
+      for(var i=0;i<a.length;i++){
+        var v=a[i];
+        if(needs(v))probe(v);
+        else if(v&&v.__xsDur&&v.currentTime>1e90&&isFinite(v.duration)){try{v.currentTime=0}catch(e){}}
+      }
+    }catch(e){}
   }
   ['loadedmetadata','durationchange','canplay'].forEach(function(ev){
     document.addEventListener(ev,function(e){var v=e.target;if(needs(v))probe(v)},true);
