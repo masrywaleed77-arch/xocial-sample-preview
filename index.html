@@ -1923,7 +1923,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.9 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.10 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2696,7 +2696,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.9</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.10</span>'}
  as={upload:async b=>{const ext=((b.type||'').split('/')[1]||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',path=me.id+'/'+rid()+'.'+ext,x=await sb.storage.from('media').upload(path,b,{contentType:b.type});if(x.error)throw x.error;return{id:path}}};
  $('#logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
  ['posts','rx','cm','ms','st','fw'].forEach(sub);setTimeout(()=>{['qa','sv','saves'].forEach(sub)},1500);loadPeople();loadMyProfile();loadBlocks();initCalls();paint(1);setInterval(draw,30000);openPermalink();
@@ -3559,7 +3559,7 @@ window.XV=xvOpen; /* للاختبار */
     {id:'vivid',n:'حيوي',p:{sat:1.4,con:1.1}},
     {id:'vin',n:'فينتاج',p:{sep:.3,con:1.12,bri:.94,sat:1.15}}
   ];
-  var RATIOS=[{id:'free',n:'حر',r:0},{id:'1',n:'مربع',r:1},{id:'0.8',n:'4:5',r:.8},{id:'1.78',n:'16:9',r:1.7778},{id:'1.91',n:'غلاف',r:1.91}];
+  var RATIOS=[{id:'free',n:'حر',r:0},{id:'1',n:'مربع',r:1},{id:'0.8',n:'4:5',r:.8},{id:'1.78',n:'16:9',r:1.7778}];
   var st={list:[],i:0,img:null,zoom:1,ox:0,oy:0,rot:0,angle:0,ratio:0,fid:'orig',inten:100,adj:{b:100,c:100,s:100,sh:0,sharp:0},cb:null,el:null,full:false};
 
   function el(id){return document.getElementById(id)}
@@ -3751,10 +3751,7 @@ window.XV=xvOpen; /* للاختبار */
   function persist(){
     try{localStorage.setItem(KEY,JSON.stringify({name:me.name||'',bio:me.bio||'',link:me.link||'',loc:me.loc||'',avatar:me.avatar||'',cover:me.coverLocal||''}))}catch(e){}
   }
-  function applyCover(){
-    var c=q('#v-profile .cover');
-    if(c&&me.coverLocal)c.style.backgroundImage='url("'+String(me.coverLocal).replace(/"/g,'%22')+'")';
-  }
+  function applyCover(){var c=q('#v-profile .cover');if(!c||!me.coverLocal)return;var U='url("'+String(me.coverLocal).replace(/"/g,'%22')+'")';c.style.setProperty('--cvu',U);c.style.backgroundImage='none';var o=c.querySelector('.cvimg');if(o)o.remove();var im=document.createElement('img');im.className='cvimg';im.alt='';im.src=me.coverLocal;c.appendChild(im);c.classList.add('hasimg')}
   /* الغلاف المحلي (ديمو) فوق paintCover بتاعة التطبيق */
   var pc=window.paintCover;
   if(typeof pc==='function'){window.paintCover=function(u){var r=pc.apply(this,arguments);try{if(u===me.id)applyCover()}catch(e){}return r}}
@@ -3794,7 +3791,7 @@ window.XV=xvOpen; /* للاختبار */
     el('epSave').onclick=function(){save()};
     el('epCovB').onclick=function(){el('epCovF').click()};
     el('epAvB').onclick=function(){el('epAvF').click()};
-    el('epCovF').onchange=function(){var f=this.files[0];this.value='';if(!f)return;crop(f,1200,400,.86).then(function(u){st.cover=u;preview()}).catch(function(){toast&&toast('تعذّر قراءة الصورة')})};
+    el('epCovF').onchange=function(){var f=this.files[0];this.value='';if(!f)return;function whole(file,cb){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var W=im.width,H=im.height,MW=1200,MH=1400;if(W>MW){H=Math.round(H*MW/W);W=MW}if(H>MH){W=Math.round(W*MH/H);H=MH}var c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);URL.revokeObjectURL(u);cb(c.toDataURL('image/jpeg',.86))};im.onerror=function(){URL.revokeObjectURL(u);toast&&toast('تعذّر قراءة الصورة')};im.src=u}if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:0,full:1,onDone:function(l){whole(l[0],function(d){st.cover=d;preview()})}})}else{whole(f,function(d){st.cover=d;preview()})}};
     el('epAvF').onchange=function(){var f=this.files[0];this.value='';if(!f)return;crop(f,320,320,.86,1).then(function(u){st.av=u;preview()}).catch(function(){toast&&toast('تعذّر قراءة الصورة')})};
   }
   function crop(file,W,H,qual,square){
@@ -5220,5 +5217,13 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
 })();
 
 </script>
+<style id="v910-css">
+/* v90.10: كاب لطول الغلاف + إزالة شريط البلور تحت الصورة + تدرّج سفلي يجلس عليه الأفاتار */
+#v-profile .cover.hasimg{padding-bottom:0}
+#v-profile .cover.hasimg .cvimg{max-height:min(42vh,400px)}
+#v-profile .cover.hasimg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(8,12,22,0),rgba(8,12,22,.5));pointer-events:none;z-index:2;border-radius:0 0 26px 26px}
+#v-profile .pf2>.glass{position:relative;z-index:3}
+
+</style>
 </body>
 </html>
