@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#030712"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Xocial">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="%230E141B"/><g transform="translate(10,10) scale(.8)"><path d="M20 4h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H34l-15 12V54h-0a15 15 0 0 1-11-15V19A15 15 0 0 1 20 4z" fill="%23F27A16"/><path d="M48 40h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H78v12l-15-12H48a15 15 0 0 1-15-15V55a15 15 0 0 1 15-15z" fill="%23E42A6B"/><path d="M30 30l40 40M70 30L30 70" stroke="%23fff" stroke-width="8.5" stroke-linecap="round" fill="none"/></g></svg>'>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="%230E141B"/><g transform="translate(10,10) scale(.8)"><path d="M20 4h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H34l-15 12V54h-0a15 15 0 0 1-11-15V19A15 15 0 0 1 20 4z" fill="%233B82F6"/><path d="M48 40h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H78v12l-15-12H48a15 15 0 0 1-15-15V55a15 15 0 0 1 15-15z" fill="%238B5CF6"/><path d="M30 30l40 40M70 30L30 70" stroke="%23fff" stroke-width="8.5" stroke-linecap="round" fill="none"/></g></svg>'>
 
 <meta charset="utf-8">
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
@@ -730,7 +730,11 @@ header .xprev{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.0
 #v-reels .xreel .rl-rail{position:absolute;z-index:2}
 #v-reels .xreel .rl-au{cursor:pointer;flex-wrap:wrap}
 .xr-sub{opacity:.8;font-size:11.5px}
-.xr-empty{padding:90px 24px;text-align:center;color:var(--tx2,#9aa3b2);font-size:14px;line-height:2}
+.xr-empty{padding:78px 24px;text-align:center;color:var(--tx2,#9aa3b2);font-size:14px;line-height:2}
+.xr-empty .xre-ic{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;background:rgba(127,127,127,.10);border:1px solid rgba(127,127,127,.18)}
+.xr-empty .xre-ic .si{width:30px;height:30px;color:var(--tx2,#9aa3b2)}
+.xr-empty b{display:block;font-size:16.5px;font-weight:800;color:var(--tx,#eef2f7);margin:14px 0 8px}
+.xr-empty p{margin:0 auto;max-width:250px;font-size:13px;line-height:1.95;color:var(--tx2,#9aa3b2)}
 .pgx-vhint{display:block;margin-top:6px;color:var(--tx2,#8b95a5);font-size:11.5px;line-height:1.7}
 /* v90.36 — ريلز: شيت التعليقات، شير، دبل تاتش، كابشن قابل للفتح */
 #v-reels .reel p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1791,6 +1795,13 @@ body.hdhide nav{transform:translateY(110%)!important}
 .rl-au{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .rl-av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.85)}
 .rl-au b{font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#v-reels .xreel .rl-au{flex-wrap:nowrap;cursor:default;align-items:center;gap:9px}
+.rl-avw{display:inline-flex;flex:0 0 auto;cursor:pointer}
+.rl-aui{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto;cursor:pointer}
+.rl-aui b,.rl-aui .xr-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl-fw2{flex:0 0 auto;border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.2;color:#fff;background:linear-gradient(135deg,#3B82F6,#8B5CF6);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s var(--ease)}
+.rl-fw2:active{transform:scale(.94)}
+.rl-fw2.pend,.rl-fw2.on{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);box-shadow:none;cursor:default}
 .rl-fw.g{opacity:.7}
 .rl-fw{margin-inline-start:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:4px 12px;font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
 #v-reels .reel p{margin:0;font-size:13.5px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.65);max-width:78%}
@@ -1971,11 +1982,11 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.7 12 3.5l8.5 7.2V20a1 1 0 0 1-1 1h-4.6v-6.6H9.1V21H4.5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.8"/><path d="M5.5 4.5h11.7l-2 4 2 4H5.5z"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20.2c0-3.4 2.8-5.8 6.2-5.8s6.2 2.4 6.2 5.8"/><circle cx="17.2" cy="9.2" r="2.4"/><path d="M17.2 14.4c2.6 0 4.4 1.9 4.4 4.4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.4 20.6c0-3.9 3.4-6.6 7.6-6.6s7.6 2.7 7.6 6.6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="m16.2 16.2 4 4"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3.6 10.6 14"/><path d="M21 3.6 14.2 21l-3.6-7-7-3.6z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.6a6 6 0 1 0-12 0c0 5.6-2 7.4-2 7.4h16s-2-1.8-2-7.4"/><path d="M10.3 19.6a2 2 0 0 0 3.4 0"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><circle cx="9" cy="9.8" r="1.7"/><path d="m20.6 16.4-4.4-4.4-8.6 7.6"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M21 18.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.4a2 2 0 0 1 2-2h3.2L10 4.6h4l1.8 2.8H19a2 2 0 0 1 2 2z"/><circle cx="12" cy="13.4" r="3.6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5.2 6.6 9H3.4v6h3.2l4.4 3.8z"/><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.4a8 8 0 0 1 0 11.2"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20.2 5 16 15.6 5.4l3 3L8 19.2z"/><path d="m14.4 6.6 3 3"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.4 6.8h15.2"/><path d="M9.4 6.8V4.2h5.2v2.6"/><path d="M6.4 6.8 7.4 20h9.2l1-13.2"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M9.2 6.6 4 11.8l5.2 5.2"/><path d="M4 11.8h9.2a6.4 6.4 0 0 1 6.4 6.4v.8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.6" width="14.4" height="9.8" rx="2.4"/><path d="M8.2 10.6V7.8a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.6 12h16.8"/><path d="M12 3.5c2.4 2.4 3.6 5.4 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.4-3.6-8.5S9.6 5.9 12 3.5z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 6.6"/></symbol><symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.4 11.8a7.6 7.6 0 0 1-7.6 7.6c-1.3 0-2.6-.3-3.7-.9L4.4 20l1.6-4.2a7.6 7.6 0 1 1 14.4-4z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M14 4.4h5.6V10"/><path d="M19.6 4.4 11.4 12.6"/><path d="M18 14.4V19a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 19V7.8a1.4 1.4 0 0 1 1.4-1.4h4.4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M11.4 3.4 13.2 9l5.6 1.8-5.6 1.8-1.8 5.6-1.8-5.6L4 10.8 9.6 9z"/><path d="M18.8 15.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z"/></symbol><symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7.6 20.4V10l3.8-6.4 1.5 1.2c.6.5.9 1.3.7 2.1l-.9 3.3h5.2a2 2 0 0 1 2 2.4l-1.3 6.6a2 2 0 0 1-2 1.6z"/><path d="M7.6 10.2H4.4v10.2h3.2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 20h15"/><path d="M8 20v-6"/><path d="M12 20V8"/><path d="M16 20v-9"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14"/><path d="M16 5v14"/><path d="M3 12h18"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17.1h.01"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.5 8.5 0 1 0 20 14.3z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.2M12 18.4v2.2M3.4 12h2.2M18.4 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 9.8v4.4l3.4.6 8.1 4.2V5L7.4 9.2z"/><path d="M15.5 8.4a4 4 0 0 1 0 7.2"/><path d="M7.4 14.8V19"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.9 9.7 4.2l1 3-1.9 1.4a10.4 10.4 0 0 0 5.6 5.6l1.4-1.9 3 1 .3 2.5a2 2 0 0 1-2.1 2.2A13.6 13.6 0 0 1 4.9 6a2 2 0 0 1 2.3-2.1z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M18.4 8.6 10 17a3.2 3.2 0 0 1-4.5-4.5l8.2-8.2a2.2 2.2 0 0 1 3.1 3.1l-8.1 8.1a1.1 1.1 0 0 1-1.6-1.6l7.4-7.4"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.2" y="3.6" width="5.6" height="10" rx="2.8"/><path d="M5.9 11.6a6.1 6.1 0 0 0 12.2 0"/><path d="M12 17.7V20.5"/></symbol></svg>
 
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1e40af"/></linearGradient><linearGradient id="gy" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA53A"/><stop offset="1" stop-color="#F06A12"/></linearGradient><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C97"/><stop offset="1" stop-color="#DE1F63"/></linearGradient><g id="xlogo"><path d="M20 4h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H34l-15 12V54h-0a15 15 0 0 1-11-15V19A15 15 0 0 1 20 4z" fill="url(#go)"/><path d="M48 40h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H78v12l-15-12H48a15 15 0 0 1-15-15V55a15 15 0 0 1 15-15z" fill="url(#gp)"/><path d="M30 30l40 40M70 30L30 70" stroke="#fff" stroke-width="8.5" stroke-linecap="round" fill="none"/></g></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1e40af"/></linearGradient><linearGradient id="gy" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#6D28D9"/></linearGradient><g id="xlogo"><path d="M20 4h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H34l-15 12V54h-0a15 15 0 0 1-11-15V19A15 15 0 0 1 20 4z" fill="url(#go)"/><path d="M48 40h32a15 15 0 0 1 15 15v20a15 15 0 0 1-15 15H78v12l-15-12H48a15 15 0 0 1-15-15V55a15 15 0 0 1 15-15z" fill="url(#gp)"/><path d="M30 30l40 40M70 30L30 70" stroke="#fff" stroke-width="8.5" stroke-linecap="round" fill="none"/></g></defs></svg>
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.37 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.40 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2899,7 +2910,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.37</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.40</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -5233,18 +5244,60 @@ async function rlCounts(items){
  if(i0.length){const c=await sb.from('docs').select('id,data').eq('col','cm').in('data->>pid',i0);(c.data||[]).forEach(x=>S.cm[x.id]=x.data)}
  if(i1.length){const c=await sb.from('docs').select('id,data').eq('col','gcm').in('data->>pid',i1);(c.data||[]).forEach(x=>D.gcm[x.id]=x.data)}
 }
+function rlFwState(kind,tid){
+ if(!tid)return 'own';
+ if(kind==='pg'){try{const r=(typeof pgMyRole==='function')?pgMyRole(tid):null;if(r==='owner'||r==='admin')return 'own';return D.pgm[tid+'_'+kk(me.id)]?'ok':'none'}catch(e){return 'none'}}
+ if(tid===me.id)return 'own';
+ const d=S.fw[kk(me.id)+'_'+kk(tid)];return !d?'none':(d.st==='pending'?'pending':'ok');
+}
+function rlIsPriv(uid){try{if(uid===me.id)return !!(me&&me.private);const p=(typeof N!=='undefined'&&N[uid])||null;return !!(p&&p.private)}catch(e){return false}}
+function rlFwHtml(kind,tid){
+ const st=rlFwState(kind,tid);
+ if(st==='own')return '';
+ if(st==='ok')return '<span class="rl-fw2 on">متابع ✓</span>';
+ return '<button class="rl-fw2'+(st==='pending'?' pend':'')+'" data-rlfw="1" data-rlfk="'+esc(kind)+'" data-rlft="'+esc(tid)+'">'+(st==='pending'?'تم الطلب':'متابعة')+'</button>';
+}
+function rlFwPaint(btn,kind,tid){
+ const st=rlFwState(kind,tid);
+ if(st==='ok'){const s=document.createElement('span');s.className='rl-fw2 on';s.textContent='متابع ✓';btn.replaceWith(s);return}
+ if(st==='own'){btn.remove();return}
+ btn.className='rl-fw2'+(st==='pending'?' pend':'');
+ btn.textContent=st==='pending'?'تم الطلب':'متابعة';
+}
+async function rlFollow(btn){
+ const kind=btn.dataset.rlfk,tid=btn.dataset.rlft;if(!kind||!tid)return;
+ try{
+  if(kind==='pg'){
+   const k=tid+'_'+kk(me.id);
+   if(D.pgm[k]){await delDoc('pgm',k);delete D.pgm[k];toast('اتلغت متابعة الصفحة')}
+   else{const g=rlGate('fw');if(!g.ok){toast(g.msg);return}const d={pg:tid,uid:me.id,role:'follower',st:'ok',ts:Date.now()};const r=await putDoc('pgm',k,d);if(r&&r.error){toast('تعذّر الحفظ');return}D.pgm[k]=d;toast('بقيت بتتابع الصفحة');snd2('like')}
+  }else{
+   const k=kk(me.id)+'_'+kk(tid);
+   if(S.fw[k]){await delDoc('fw',k);delete S.fw[k];toast('اتلغت المتابعة')}
+   else{
+    const g=rlGate('fw');if(!g.ok){toast(g.msg);return}
+    const v={a:me.id,b:tid,ts:Date.now()};
+    if(rlIsPriv(tid))v.st='pending';
+    const r=await putDoc('fw',k,v);if(r&&r.error){toast('تعذّر الحفظ');return}
+    S.fw[k]=v;
+    toast(v.st==='pending'?'اتبعت طلب متابعة لـ'+pname(tid):'بقيت بتتابع '+pname(tid));snd2('like');
+   }
+  }
+ }catch(e){toast('تعذّر الحفظ')}
+ rlFwPaint(btn,kind,tid);
+}
 function rlCard(it){
  const p=it.p,store=it.g?D.grx:S.rx,mine=store[it.id+'_'+kk(me.id)];
  const cnt=Object.values(store).filter(r=>r.pid===it.id).length;
  const cstore=it.g?D.gcm:S.cm,ccnt=Object.values(cstore||{}).filter(r=>r.pid===it.id).length;
- let name,sub='',av='';
- if(it.src.t==='pg'){const pg=D.pages[it.src.id];name=pg?pg.name:'صفحة';av=pg&&(pg.av||pg.avatar||pg.img)}
- else if(it.src.t==='gr'){const gr=D.groups[it.src.id];name=(gr&&gr.name)||'جروب';sub=' · '+pname(it.p.uid);av=gr&&(gr.av||gr.avatar||gr.img)}
- else{name=pname(it.p.uid);const pr=(typeof N!=='undefined'&&N[it.p.uid])||{};av=pr.av||pr.avatar||pr.img}
+ let name,sub='',av='',fk='',ft='';
+ if(it.src.t==='pg'){const pg=D.pages[it.src.id];name=pg?pg.name:'صفحة';av=pg&&(pg.av||pg.avatar||pg.img);fk='pg';ft=it.src.id}
+ else if(it.src.t==='gr'){const gr=D.groups[it.src.id];name=pname(it.p.uid);sub='في '+((gr&&gr.name)||'جروب');const pr2=(typeof N!=='undefined'&&N[it.p.uid])||{};av=pr2.av||pr2.avatar||pr2.img;fk='u';ft=it.p.uid}
+ else{name=pname(it.p.uid);const pr=(typeof N!=='undefined'&&N[it.p.uid])||{};av=pr.av||pr.avatar||pr.img;fk='u';ft=it.p.uid}
  let avh='';try{avh=(typeof avHtml==='function')?avHtml(name,av,'rl-av'):''}catch(e){avh=''}
  const longx=p.x&&String(p.x).length>64;
  const cap=p.x?('<p data-xcap="1">'+esc(p.x)+'</p>'+(longx?'<button class="xr-more" data-xmore="1">المزيد</button>':'')):'';
- return '<div class="reel xreel" data-xid="'+esc(it.id)+'" data-xg="'+it.g+'" data-xst="'+it.src.t+'" data-xsi="'+esc(it.src.id)+'"><video class="xr-v" muted loop playsinline preload="metadata" data-mid="'+esc(p.m.id)+'"></video><div class="xr-ld">جاري التحميل…</div><div class="rl-prog"><i></i></div><button class="xr-snd" data-xsnd="1" aria-label="الصوت">'+(RL.sound?'🔊':'🔇')+'</button><div class="rl-rail"><button data-xrl="1" class="'+(mine?'on':'')+'">'+(mine?esc(mine.e):'❤️')+'<small>'+cnt+'</small></button><button data-xcm="1"><svg class="si"><use href="#i-comment"/></svg><small>'+(ccnt||'')+'</small></button><button data-xsh="1"><svg class="si"><use href="#i-share"/></svg><small>شير</small></button><button data-xrs="1"><svg class="si"><use href="#i-globe"/></svg><small>المصدر</small></button></div><div class="rl-cap"><div class="rl-au" data-xrs="1">'+avh+'<b>'+esc(name)+'</b><small class="xr-sub">'+esc(sub)+' · '+ago(p.ts)+'</small></div>'+cap+'</div></div>';
+ return '<div class="reel xreel" data-xid="'+esc(it.id)+'" data-xg="'+it.g+'" data-xst="'+it.src.t+'" data-xsi="'+esc(it.src.id)+'"><video class="xr-v" muted loop playsinline preload="metadata" data-mid="'+esc(p.m.id)+'"></video><div class="xr-ld">جاري التحميل…</div><div class="rl-prog"><i></i></div><button class="xr-snd" data-xsnd="1" aria-label="الصوت">'+(RL.sound?'🔊':'🔇')+'</button><div class="rl-rail"><button data-xrl="1" class="'+(mine?'on':'')+'">'+(mine?esc(mine.e):'❤️')+'<small>'+cnt+'</small></button><button data-xcm="1"><svg class="si"><use href="#i-comment"/></svg><small>'+(ccnt||'')+'</small></button><button data-xsh="1"><svg class="si"><use href="#i-share"/></svg><small>شير</small></button><button data-xrs="1"><svg class="si"><use href="#i-globe"/></svg><small>المصدر</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-avw" data-xrs="1">'+avh+'</span><span class="rl-aui" data-xrs="1"><b>'+esc(name)+'</b><small class="xr-sub">'+esc([sub,ago(p.ts)].filter(Boolean).join(' · '))+'</small></span>'+rlFwHtml(fk,ft)+'</div>'+cap+'</div></div>';
 }
 function rlObserve(root){
  if(RL.obs)RL.obs.disconnect();
@@ -5268,7 +5321,7 @@ async function rlShow(){
   RL.t=Date.now();
  }
  if($('#v-reels').hidden)return;
- root.innerHTML=RL.items.length?RL.items.map(rlCard).join(''):'<div class="xr-empty">لسه مفيش ريلز.<br><small>انشر فيديو في صفحة أو جروب عام أو من حسابك (عام)، وهيظهر هنا.</small></div>';
+ root.innerHTML=RL.items.length?RL.items.map(rlCard).join(''):'<div class="xr-empty"><div class="xre-ic"><svg class="si"><use href="#i-film"/></svg></div><b>لسه مفيش ريلز</b><p>انشر فيديو من حسابك (عام) أو من صفحة أو جروب عام، وهيظهر هنا.</p></div>';
  root.scrollTop=0;if(RL.items.length)rlObserve(root);
  rlCmMount();
 }
@@ -5362,6 +5415,7 @@ function rlBind(){
  document.addEventListener('click',e=>{
   const root=$('#v-reels');if(!root||!root.contains(e.target))return;
   const card=e.target.closest('.xreel');if(!card)return;
+  const fw3=e.target.closest('[data-rlfw]');if(fw3){rlFollow(fw3);return}
   if(e.target.closest('[data-xrl]')){rlReact(card);return}
   if(e.target.closest('[data-xrs]')){rlOpenSrc(card);return}
   if(e.target.closest('[data-xcm]')){rlCmOpen(card.dataset.xid,card.dataset.xg==='1');return}
