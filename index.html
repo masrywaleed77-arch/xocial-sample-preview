@@ -1805,6 +1805,23 @@ body.hdhide nav{transform:translateY(110%)!important}
 .vb{width:1em;height:1em;display:inline-block;flex:0 0 auto;vertical-align:-.15em;margin-inline-start:4px;font-size:16px}
 .vb.lg{font-size:20px}
 .vb.xl{font-size:24px}
+.vreqbox{margin:10px 0 0;display:flex;justify-content:center}
+.vreqb{border:0;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563EB,#8B5CF6);cursor:pointer}
+.vreqb:active{transform:scale(.96)}
+.vreqp{font-size:12.5px;color:var(--tx2);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.vreqc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 14px}
+.vreqc h3{margin:0 0 6px;font-size:15px}
+.vreqc .vwho{font-size:12.5px;color:var(--tx2);margin-bottom:8px}
+.vreqc .vchk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vreqc .vchk span{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.vreqc .vchk span.ok{color:#10b981;border-color:rgba(16,185,129,.4)}
+.vreqc .vchk span.no{color:#ef4444;border-color:rgba(239,68,68,.4)}
+.vreqc .vact{display:flex;gap:8px}
+.vreqc .vact button{flex:1;border:0;border-radius:12px;padding:10px;font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.vreqc .vok{background:linear-gradient(135deg,#10b981,#0ea5a4);color:#fff}
+.vreqc .vno2{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.vreqc .vkind{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(37,99,235,.15);color:#60a5fa;margin-inline-start:6px}
+.vreqdone{opacity:.7}
 #pname .vb{vertical-align:-.1em}
 .rl-aui b .vb{vertical-align:-.18em;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
 .rl-fw2{flex:0 0 auto;border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.2;color:#fff;background:linear-gradient(135deg,#3B82F6,#8B5CF6);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .15s var(--ease)}
@@ -1994,7 +2011,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.42 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.43 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2018,6 +2035,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <section class="view" id="v-groups" hidden><div class="card soon"><svg class="si"><use href="#i-users"/></svg><b>الجروبات</b><p>قريبًا. محتاجة جداول وصلاحيات جديدة في قاعدة البيانات، وهنراجعها معاك الأول قبل ما نفعّلها.</p></div></section>
 <section class="view" id="v-friends" hidden></section>
 <section class="view" id="v-notifs" hidden></section>
+  <section class="view" id="v-vreq" hidden></section>
 <section class="view" id="v-profile" hidden>
   <div class="pf2">
     <div class="cover"><button class="btn g" id="pback" hidden>→ رجوع</button><button id="cvBtn" aria-label="تغيير الغلاف" hidden><svg class="si"><use href="#i-image"/></svg></button><input type="file" id="cvFile" accept="image/jpeg,image/png,image/webp" hidden></div>
@@ -2027,6 +2045,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
       <div class="psub" id="psub" hidden></div>
       <div class="pbio2" id="pbio2" hidden></div>
       <div class="pmeta" id="pmeta"></div>
+      <div id="vreqBox" class="vreqbox" hidden></div>
       <p id="pstat" hidden></p>
       <div class="pstats" id="pstats" hidden></div>
       <div class="pbtns">
@@ -2090,6 +2109,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-help"/></svg></em>المساعدة والدعم (قريبًا)</button>
   <button class="mi" id="theme"><em><svg class="si s20"><use href="#i-moon"/></svg></em>الوضع الليلي (النهاري قريبًا)</button>
   <button class="mi" id="setBtn"><em><svg class="si s20"><use href="#i-gear"/></svg></em>الإعدادات</button>
+  <button class="mi" id="vreqMenu" hidden><em><svg class="si s20"><use href="#i-check"/></svg></em>طلبات التوثيق<span id="vreqN" class="pgnum"></span></button>
   <button class="mi" id="inviteBtn"><em><svg class="si s20"><use href="#i-mega"/></svg></em>ادعُ أصدقاءك</button>
   <button class="btn g" id="logout">تسجيل الخروج</button>
 </aside>
@@ -2249,6 +2269,130 @@ function vbn(id,kind,cls){
  }catch(e){return ''}
 }
 window.vbPl=function(id,sz){return vbn(id,'pl',sz&&sz>=20?'lg':'')};
+const ADMINS=new Set();let ISADM=false;const VREQ={};let REPORTS=[];
+function vreqKey(kind,target){return (kind==='p'?'p:':kind==='pl'?'pl:':'u:')+target}
+function vreqState(key){try{for(const k in VREQ){const r=VREQ[k];if(r&&r.target===key&&r.st==='pending')return 'pending'}return ''}catch(e){return ''}}
+function vreqBoxHtml(kind,target){
+ try{
+  const key=vreqKey(kind,target);
+  if(VFY.has(key))return '';
+  if(vreqState(key)==='pending')return '<div class="vreqbox"><span class="vreqp">طلب التوثيق قيد المراجعة</span></div>';
+  const lbl=kind==='p'?'الصفحة':kind==='pl'?'المكان':'حسابي';
+  return '<div class="vreqbox"><button class="vreqb" data-vreq="'+kind+'" data-vt="'+esc(target)+'">اطلب توثيق '+lbl+'</button></div>';
+ }catch(e){return ''}
+}
+async function vreqAsk(kind,target){
+ try{
+  const key=vreqKey(kind,target);
+  if(vreqState(key)==='pending'){toast('الطلب مرسل ومستني المراجعة');return}
+  const id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const row={id:id,target:key,kind:kind,uid:me.id,st:'pending',ts:Date.now()};
+  if(DEMO){VREQ[id]=row;toast('اتبعث طلب التوثيق (معاينة)');draw();return}
+  const r=await sb.from('vreq').insert({id:id,target:key,kind:kind,uid:me.id});
+  if(r&&r.error){toast('تعذّر إرسال الطلب');return}
+  VREQ[id]=row;toast('اتبعث طلب التوثيق، وهيراجعه الأدمن');draw();
+ }catch(e){toast('تعذّر إرسال الطلب')}
+}
+async function vreqAct(id,approve){
+ try{
+  const r0=VREQ[id];if(!r0)return;
+  const st=approve?'approved':'rejected';
+  if(!DEMO){
+   const r=await sb.from('vreq').update({st:st}).eq('id',id);
+   if(r&&r.error){toast('تعذّر الحفظ');return}
+  }
+  r0.st=st;
+  if(approve)VFY.add(r0.target);else VFY.delete(r0.target);
+  if(!DEMO)await vfyLoad();
+  vreqPaint();draw();
+  toast(approve?'اتوثق ✓':'اترفض');
+ }catch(e){toast('تعذّر الحفظ')}
+}
+async function vreqLoad(){
+ try{
+  if(typeof sb==='undefined'||!sb||DEMO)return;
+  const a=await sb.from('admins').select('uid');
+  if(a&&!a.error&&a.data)a.data.forEach(x=>ADMINS.add(x.uid));
+  ISADM=ADMINS.has(me.id);
+  const r=await sb.from('vreq').select('*');
+  if(r&&!r.error&&r.data)r.data.forEach(x=>{VREQ[x.id]=x});
+  if(ISADM){const rp=await sb.from('reports').select('target_user,target_id,created_at,status');if(rp&&!rp.error&&rp.data)REPORTS=rp.data}
+  vreqPaint();
+ }catch(e){}
+}
+function vreqMenuSync(){
+ try{
+  const m=document.getElementById('vreqMenu');if(!m)return;
+  m.hidden=!ISADM;
+  const n=Object.values(VREQ).filter(r=>r&&r.st==='pending').length;
+  const c=document.getElementById('vreqN');if(c)c.textContent=n?String(n):'';
+ }catch(e){}
+}
+function vreqWho(r){
+ try{
+  if(r.kind==='p'){const pg=D.pages[String(r.target).slice(2)];return pg?(pg.name||'صفحة'):'صفحة محذوفة'}
+  if(r.kind==='pl'){return (window.dirName&&window.dirName(String(r.target).slice(3)))||'مكان'}
+  return pname(String(r.target).slice(2));
+ }catch(e){return '—'}
+}
+function vreqChecks(r){
+ const out=[];const D90=90*864e5,now=Date.now();
+ try{
+  if(r.kind==='u'){
+   const uid=String(r.target).slice(2);const pr=N[uid]||{};
+   const joined=pr.joined?new Date(pr.joined).getTime():0;
+   out.push(['30 يوم على المنصة',joined&&(now-joined)>30*864e5]);
+   const posts=Object.values(S.posts||{}).filter(p=>p.uid===uid).length;
+   out.push(['5 بوستات/ريلز ('+posts+')',posts>=5]);
+   const fol=Object.values(S.fw||{}).filter(f=>f.b===uid&&f.st!=='pending').length;
+   out.push(['500 متابع ('+fol+')',fol>=500]);
+   const rep=REPORTS.filter(x=>x&&x.target_user===uid&&x.created_at&&(now-new Date(x.created_at).getTime())<D90).length;
+   out.push(['مفيش بلاغات 3 شهور'+(REPORTS.length?' ('+rep+')':''),rep===0]);
+  }else if(r.kind==='p'){
+   const pid=String(r.target).slice(2);const pg=D.pages[pid]||{};
+   const ts=pg.ts||0;out.push(['30 يوم على المنصة',ts&&(now-ts)>30*864e5]);
+   const posts=Object.values(S.posts||{}).filter(p=>p.pg===pid).length;
+   out.push(['5 بوستات/ريلز ('+posts+')',posts>=5]);
+   const fol=Object.values(D.pgm||{}).filter(m=>m.pg===pid&&m.st!=='pending').length;
+   out.push(['1000 متابع ('+fol+')',fol>=1000]);
+  }else{
+   const info=(window.dirInfo&&window.dirInfo(String(r.target).slice(3)))||null;
+   out.push(['له عنوان',!!(info&&info.ad)]);
+   out.push(['له صورة',!!(info&&info.im)]);
+   out.push(['مكان من الدليل العام — العمر مش محسوب',null]);
+  }
+ }catch(e){}
+ return out;
+}
+function vreqPaint(){
+ try{
+  vreqMenuSync();
+  const v=document.getElementById('v-vreq');if(!v)return;
+  const all=Object.values(VREQ).filter(Boolean);
+  const pend=all.filter(r=>r.st==='pending').sort((a,b)=>(a.ts||0)-(b.ts||0));
+  const done=all.filter(r=>r.st!=='pending').sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,8);
+  const card=function(r,isDone){
+   const chk=vreqChecks(r).map(function(c){const cls=c[1]===null?'':(c[1]?'ok':'no');return '<span class="'+cls+'">'+esc(c[0])+'</span>'}).join('');
+   const kindTxt=r.kind==='u'?'حساب':r.kind==='p'?'صفحة':'مكان';
+   return '<div class="vreqc'+(isDone?' vreqdone':'')+'"><h3>'+esc(vreqWho(r))+'<span class="vkind">'+kindTxt+'</span></h3>'
+    +'<div class="vwho">طلب من: '+esc(pname(r.uid))+' · '+ago(r.ts||Date.now())+'</div>'
+    +(isDone?'':'<div class="vchk">'+chk+'</div>')
+    +(isDone?'<div class="vwho">'+(r.st==='approved'?'اتوافق عليه':'اترفض')+'</div>':'<div class="vact"><button class="vok" data-vact="ok" data-vid="'+esc(r.id)+'">موافقة</button><button class="vno2" data-vact="no" data-vid="'+esc(r.id)+'">رفض</button></div>')
+    +'</div>';
+  };
+  v.innerHTML='<div class="pghd">طلبات التوثيق</div>'
+   +(ISADM?'':'<div class="card" style="color:var(--tx2)">الشاشة دي للأدمن بس.</div>')
+   +(pend.length?pend.map(r=>card(r,false)).join(''):'<div class="card" style="color:var(--tx2)">مفيش طلبات معلقة.</div>')
+   +(done.length?'<div class="pghd">آخر القرارات</div>'+done.map(r=>card(r,true)).join(''):'');
+ }catch(e){}
+}
+document.addEventListener('click',function(e){
+ const b=e.target.closest&&e.target.closest('[data-vreq]');
+ if(b){e.preventDefault();e.stopPropagation();vreqAsk(b.dataset.vreq,b.dataset.vt);return}
+ const a=e.target.closest&&e.target.closest('[data-vact]');
+ if(a){e.preventDefault();e.stopPropagation();vreqAct(a.dataset.vid,a.dataset.vact==='ok');return}
+},true);
+
 async function vfyLoad(){
  try{
   if(typeof sb==='undefined'||!sb)return;
@@ -2519,6 +2663,7 @@ function paint(force){
  $('#stories').innerHTML='<div class="st new" id="newSt"><b>＋</b>قصتك</div>'+sorted('st').filter(([,s])=>!BLK.has(s.uid)&&s.ts>day).map(([id,s],i)=>`<div class="st${Object.values(S.sv||{}).some(v=>v.uid===me.id&&v.sid===id)?' seen':''}" data-s="${esc(id)}"><div class="r" style="background:${s.m&&s.m.k==='i'?`url(${MU(s.m.id)}) center/cover`:grads[s.g|0]}">${esc(nm(s.uid)[0])}</div>${esc(nm(s.uid))}</div>`).join('');
  setAv($('#cav'),me.id);setAv($('#dav'),me.id);setAv($('#pav'),pu);
  $('#pname').innerHTML=esc(nm(pu))+vbn(pu,'u','xl');$('#dnm').textContent=me.name;
+ try{const _vb=$('#vreqBox');if(_vb){_vb.hidden=true;if(pu===me.id){const _b=vreqBoxHtml('u',me.id);if(_b){_vb.hidden=false;_vb.innerHTML=_b}}}}catch(e){}
  $('#album').innerHTML=mine.filter(([,p])=>p.m).map(([id,p])=>`<div data-a="${esc(id)}" style="${p.m.k==='i'?`background-image:url(${MU(p.m.id)})`:''}">${p.m.k==='v'?'▶':''}</div>`).join('')||'<div style="grid-column:1/-1;aspect-ratio:auto;padding:16px;color:var(--tx2)">لا توجد صور بعد</div>';
  const fo=Object.values(S.fw);
  $('#pstat').textContent=isMe?`${fo.filter(f=>f.b===me.id&&f.st!=='pending').length} متابع · ${fo.filter(f=>f.a===me.id&&f.st!=='pending').length} يتابع · ${mine.length} منشورات`:`${mine.length} منشورات ظاهرة لك${N[pu]&&N[pu].private?' · 🔒 حساب خاص':''}`;
@@ -2624,7 +2769,7 @@ function openPageThread(pid,uid){if(!pid||!uid)return;CURPG=pid;cur=uid;pgSeenSe
 function openPageChat(pid){if(!pid)return;openPageThread(pid,me.id)}
 function openPageInbox(pid){CURPG=null;$('#chat').hidden=false;$('#chList').hidden=false;$('#chThread').hidden=true;$('#chTitle').textContent='الرسائل';chPaint()}
 window.openPageThread=openPageThread;window.openPageChat=openPageChat;window.openPageInbox=openPageInbox;
-function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs'){window._prevSN=ls('seenN');ls('seenN',Date.now());}if(t==='friends')loadPeople();draw()}
+function go(t,keep){if(!keep)VU=null;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));closeAll();scrollTo(0,0);if(t==='notifs'){window._prevSN=ls('seenN');ls('seenN',Date.now());}if(t==='friends')loadPeople();if(t==='vreq')vreqPaint();draw()}
 $$('nav button,.mi[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));
 document.addEventListener('click',e=>{const g=e.target.closest('.sc [data-go]');if(g)go(g.dataset.go)});
 window.renderReels=function(){const rlx=S.rlx||(S.rlx={});$('#v-reels').innerHTML=[0,1,2].map(i=>{const u=(typeof PEOPLE!=='undefined'&&PEOPLE[i])?PEOPLE[i].id:me.id;const my=rlx[i];return `<div class="reel" style="background:${grads[i]}"><div class="rl-prog"><i></i></div><div class="rl-rxs" hidden>${E.map(e=>`<button data-rle="${e}" data-rli="${i}">${e}</button>`).join('')}</div><div class="rl-rail"><button data-rli="${i}" class="${my?'on':''}">${my?my.e:'❤️'}<small>${124-i*37+(my?1:0)}</small></button><button data-rcm="${i}">💬<small>${18-i*6}</small></button><button data-rsh="${i}">↗<small>مشاركة</small></button></div><div class="rl-cap"><div class="rl-au"><span class="rl-av" style="background:${cl(u)}">${esc(nm(u)[0]||'؟')}</span><b>${esc(nm(u))}</b><button class="rl-fw ${fwState(u)==='none'?'':'g'}" data-rfw="${esc(u)}">${fwState(u)==='none'?'متابعة':(fwState(u)==='pending'?'تم الطلب':'أتابعه')}</button></div><p>ريل تجريبي — الفيديوهات القصيرة قريبًا، وده شكلها النهائي.</p></div></div>`}).join('')};
@@ -2940,7 +3085,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.42</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.43</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -4251,6 +4396,8 @@ window.XV=xvOpen; /* للاختبار */
   function tokHit(hay,q){var ts=q.split(' ');for(var i=0;i<ts.length;i++){var t=ts[i];if(!t)continue;if(hay.indexOf(t)>-1)continue;var s=SYN[t];if(s&&hay.indexOf(s)>-1)continue;if(t.length>3&&t.indexOf('ال')===0&&hay.indexOf(t.slice(2))>-1)continue;return false}return true}
   window.dirSearch=function(q){var n=norm(q);if(n.length<2)return[];var out=[];for(var i=0;i<PLACES.length&&out.length<8;i++){var p=PLACES[i];var hay=norm(cityOf(p.c).t+' '+p.n+' '+catOf(p.k).t+' '+(p.tg||'')+' '+(p.ad||''));if(tokHit(hay,n))out.push({id:p.id,n:p.n,k:catOf(p.k).t,c:cityOf(p.c).t})}return out};
   window.dirOpenPlace=function(id){if(window.go)window.go('dir');setTimeout(function(){openPlace(id)},60)};
+  window.dirName=function(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return PLACES[i].n;return ''};
+  window.dirInfo=function(id){for(var i=0;i<PLACES.length;i++)if(PLACES[i].id===id)return {n:PLACES[i].n,ad:PLACES[i].ad||'',im:(PLACES[i].im||[]).length,c:cityOf(PLACES[i].c).t};return null};
   function filtered(){
     var q=norm(st.q);
     var list=PLACES.filter(function(p){
@@ -4353,7 +4500,7 @@ window.XV=xvOpen; /* للاختبار */
         '<div class="pp-body">'+
           '<div class="pp-stats">'+
             '<span class="pp-pill"><svg class="si"><use href="#i-compass"/></svg>'+E(ct)+'، الشرقية</span>'+
-            '<span class="pp-pill">التقييم مش متاح</span>'+
+            '<span class="pp-pill">التقييم مش متاح</span>'+vreqBoxHtml('pl',p.id)+
           '</div>'+
           '<div class="pp-row"><svg class="si"><use href="#i-compass"/></svg><div><b>العنوان</b><small>'+(p.ad?E(p.ad)+'، '+E(ct)+'، الشرقية':'مش متاح في الدليل — تأكد قبل ما تروح')+'</small></div></div>'+
           '<div class="pp-row"><svg class="si"><use href="#i-phone"/></svg><div><b>التليفون</b><small dir="ltr">'+(p.ph?E(p.ph):'مش متاح')+'</small></div></div>'+
@@ -4696,6 +4843,7 @@ async function loadAll(){
  D.loaded=true;
  if(DEMO){await seed();await seedVideos();try{D.pages.pg1.cv='democv1';D.pages.pg2.cv='democv2'}catch(e){}}
 if(DEMO){['u:00000000-0000-4000-8000-0000000000a1','u:00000000-0000-4000-8000-0000000000b2','p:pg1','pl:fk100113','pl:osmn570069165'].forEach(function(k){VFY.add(k)})}else{vfyLoad()}
+if(DEMO){ISADM=true;VREQ['vd1']={id:'vd1',target:'u:00000000-0000-4000-8000-0000000000c3',kind:'u',uid:'00000000-0000-4000-8000-0000000000c3',st:'pending',ts:Date.now()-36e5};VREQ['vd2']={id:'vd2',target:'p:pg2',kind:'p',uid:me.id,st:'pending',ts:Date.now()-72e5};VREQ['vd3']={id:'vd3',target:'pl:fk173',kind:'pl',uid:'00000000-0000-4000-8000-0000000000a1',st:'pending',ts:Date.now()-108e5};vreqMenuSync()}else{vreqLoad()}
 }
 async function seed(){
  if(Object.keys(D.pages).length||Object.keys(D.groups).length)return;
@@ -4859,7 +5007,7 @@ function renderPageDetail(){
  let head='<div class="pgx-cover'+(cover?'':' nocv')+'" style="'+(cover?'background-image:url('+cover+')':'')+'"></div>'+
   '<div class="pgx-dhead">'+avHtml(p.name,p.av,'pgx-dav')+'<div><h2>'+esc(p.name)+vbn(cur.pg,'p','lg')+'</h2><small>'+esc(p.cat||'عام')+' · '+n+' متابع</small></div></div>'+
   '<div class="pgx-stats"><b>'+n+'</b> متابع · <b>'+Object.values(S.posts||{}).filter(function(x){return x.pg===cur.pg}).length+'</b> منشور · منذ '+esc(new Date(p.ts||Date.now()).toLocaleDateString('ar-EG',{month:'long',year:'numeric'}))+'</div>'+
-  (p.desc?'<p class="pgx-desc">'+esc(p.desc)+'</p>':'');
+  (p.desc?'<p class="pgx-desc">'+esc(p.desc)+'</p>':'')+((D.pages[cur.pg]&&D.pages[cur.pg].uid===me.id)?vreqBoxHtml('p',cur.pg):'');
  let acts='<div class="pgx-dacts">';
  if(role==='owner'||role==='admin')acts+='<button class="pgx-btn" id="pgEdit">تعديل الصفحة</button>';
  acts+='<button class="pgx-btn" id="pgAdmins">المتابعون</button>';
