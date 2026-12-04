@@ -2357,7 +2357,7 @@ function initCalls(){
  $('#cMute').onclick=e=>{if(!LS)return;LS.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.textContent=LS.getAudioTracks()[0]&&LS.getAudioTracks()[0].enabled?'الميكروفون مفعّل':'الميكروفون مغلق'};
  $('#cCam').onclick=e=>{if(!LS)return;LS.getVideoTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.textContent=LS.getVideoTracks()[0]&&LS.getVideoTracks()[0].enabled?'الكاميرا مفعّلة':'الكاميرا مغلقة'};
  setInterval(()=>{$('#callA').hidden=$('#callV').hidden=$('#chThread').hidden||!cur},500)}
-$('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:2.58,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
+$('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:2.24,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost,cmid=b.dataset.ncomment;$('#dsh').hidden=true;$('#svw').hidden=true;openPostFromNotif(id,cmid)}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
  else if(t.closest('#stPriv'))setPrivate(!me.private);else if(t.closest('#inviteBtn')||t.closest('#inviteBtn2')||t.closest('#stInvite')){closeAll();shareApp()}});
