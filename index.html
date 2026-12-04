@@ -2066,7 +2066,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.57 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.58 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3171,7 +3171,7 @@ $('#fi').onchange=e=>{const fs=[].slice.call(e.target.files||[]);e.target.value=
  try{var _o=$('#prevImg');if(_o){URL.revokeObjectURL(_o.src);_o.remove()}}catch(e){}
  $('#prev').style.color='';$('#prev').textContent=MFILES.length?('مرفق '+xNum(MFILES.length)+' من ٤ — دوس على × عشان تشيل أي واحد'):'';
  xMgPaint();};
-const shrink=f=>new Promise(res=>{if(f.type==='image/gif')return res(f);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.82)};im.onerror=()=>res(f);im.src=u});
+const shrink=f=>new Promise(res=>{if(f.type==='image/gif')return res(f);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1080/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.78)};im.onerror=()=>res(f);im.src=u});
 $('#publish').onclick=async()=>{const v=$('#newTxt').value.trim();if(!v&&!FILE&&!(typeof MFILES!=='undefined'&&MFILES.length))return;
  const b=$('#publish');b.disabled=true;let m=null,msArr=null;
  if(FILE||(typeof MFILES!=='undefined'&&MFILES.length)){try{
@@ -3324,7 +3324,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
  try{await admCheckSuspended()}catch(e){}
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.57</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.58</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -6697,11 +6697,11 @@ function xMgShrink(f){
     if(f.type==='image/gif'||!f.type||f.type.indexOf('image')!==0)return res(f);
     var u=URL.createObjectURL(f),im=new Image();
     im.onload=function(){
-      var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      var k=Math.min(1,1080/Math.max(im.width,im.height)),c=document.createElement('canvas');
       c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
       c.getContext('2d').drawImage(im,0,0,c.width,c.height);
       URL.revokeObjectURL(u);
-      c.toBlob(function(b){res(b||f)},'image/jpeg',.84);
+      c.toBlob(function(b){res(b||f)},'image/jpeg',.78);
     };
     im.onerror=function(){URL.revokeObjectURL(u);res(f)};
     im.src=u;
