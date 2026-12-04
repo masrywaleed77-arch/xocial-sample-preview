@@ -1866,6 +1866,19 @@ html[data-theme="light"] #v-profile .glass::before{box-shadow:0 14px 36px rgba(1
 #v-profile .cover{cursor:pointer}
 .xvpub{position:absolute;inset-inline:16px;bottom:22px;z-index:5;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(20,28,38,.88);color:#fff;font:700 14px/1.5 inherit;text-align:center}
 
+/* v90.3: الأفاتار على الجنب (مش في نص الغلاف) + نص البروفايل يبدأ من اليمين */
+#v-profile .avwrap{position:static!important;left:auto!important;top:auto!important;transform:none!important;margin:0!important;margin-inline-start:16px!important;margin-inline-end:auto!important}
+#v-profile .glass>h2,#v-profile .glass>.psub,#v-profile .glass>.pbio2,#v-profile .glass>.pmeta{text-align:start;padding-inline:16px}
+#v-profile .glass>h2{margin-top:8px}
+#v-profile .pmeta{justify-content:flex-start}
+#v-profile .pbtns{justify-content:flex-start;padding-inline:16px}
+#v-profile .pbtns #ofl{justify-content:flex-start}
+#v-profile #editMe{max-width:none;margin:0;width:100%}
+#v-profile .pstats{margin-inline:16px;max-width:none}
+#v-profile .pact2{margin-inline:16px;max-width:none;width:auto}
+#v-profile .plinks{justify-content:flex-start;padding-inline:16px}
+#v-profile #followBtns{text-align:start;padding-inline:16px}
+
 </style>
 </head>
 <body>
@@ -1875,7 +1888,7 @@ html[data-theme="light"] #v-profile .glass::before{box-shadow:0 14px 36px rgba(1
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.2 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.3 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
