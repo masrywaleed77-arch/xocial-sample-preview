@@ -1881,6 +1881,14 @@ html[data-theme="light"] #v-profile .glass::before{box-shadow:0 14px 36px rgba(1
 #v-profile .plinks{justify-content:flex-start;padding-inline:16px}
 #v-profile #followBtns{text-align:start;padding-inline:16px}
 
+/* ===== v90.4: سطر الحضور (متصل الآن / آخر ظهور) ===== */
+#v-profile .plast{font-size:10.5px;color:var(--pf-tx2);margin-top:4px;line-height:1.6;font-weight:400;display:flex;align-items:center;gap:5px;justify-content:flex-start}
+#v-profile .plast.on{color:#34d399}
+#v-profile .plast.on::before{content:'';width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 5px rgba(52,211,153,.55);flex:none}
+html[data-theme="light"] #v-profile .plast{color:#64748b}
+html[data-theme="light"] #v-profile .plast.on{color:#0f766e}
+html[data-theme="light"] #v-profile .plast.on::before{background:#10b981;box-shadow:none}
+
 </style>
 </head>
 <body>
@@ -1890,7 +1898,7 @@ html[data-theme="light"] #v-profile .glass::before{box-shadow:0 14px 36px rgba(1
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.3 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.4 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -5055,6 +5063,88 @@ window.profxRender=function(pu,isMe,mine,fc,fg){
   }
  }catch(e){}
 };
+})();
+
+</script>
+<script id="xp-js">
+/* ===== v90.4: حضور حقيقي — أونلاين بالنقطة الخضراء، وغير كده آخر ظهور ===== */
+(function(){
+  var DEMO=false;try{DEMO=(typeof DEMO!=='undefined'&&DEMO)}catch(e){}
+  var ONLINE={},LAST={},ch=null,started=false,cur=null,beatT=0,tries=0;
+  function $(s){return document.querySelector(s)}
+  function meId(){try{return (typeof me!=='undefined'&&me&&me.id)||null}catch(e){return null}}
+  function hasSb(){try{return (typeof sb!=='undefined')&&sb&&typeof sb.channel==='function'}catch(e){return false}}
+  function isOn(u,isMe){ if(DEMO) return !!isMe; return !!(u&&ONLINE[u]) }
+  function lastOf(u){ if(DEMO) return (cur&&cur.me)?0:(Date.now()-5*60000); return (u&&LAST[u])||0 }
+  function human(ts){
+    if(!ts) return '';
+    var d=Math.max(0,Date.now()-ts),m=Math.floor(d/60000);
+    if(m<1) return 'آخر ظهور قبل لحظات';
+    if(m<60) return 'آخر ظهور قبل '+m+' دقيقة';
+    var h=Math.floor(m/60);if(h<24) return 'آخر ظهور قبل '+h+' ساعة';
+    var dd=Math.floor(h/24);if(dd===1) return 'آخر ظهور أمس';
+    if(dd<30) return 'آخر ظهور قبل '+dd+' يوم';
+    try{return 'آخر ظهور '+new Date(ts).toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}catch(e){return 'آخر ظهور قريب'}
+  }
+  function paint(){
+    if(!cur) return;
+    var u=cur.u,on=isOn(u,cur.me),dot=$('#pOnl'),sub=$('#psub');
+    if(dot) dot.hidden=!on;
+    if(!sub) return;
+    var box=$('#pLast');
+    if(!box){box=document.createElement('div');box.id='pLast';sub.parentNode.insertBefore(box,sub.nextSibling)}
+    if(on){box.className='plast on';box.textContent='متصل الآن';box.hidden=false}
+    else{var t=human(lastOf(u));if(t){box.className='plast';box.textContent=t;box.hidden=false}else{box.hidden=true}}
+    if(!on&&!DEMO) loadLast(u);
+  }
+  function loadLast(u){
+    if(!u||LAST[u]||!hasSb()||DEMO) return;
+    try{sb.from('docs').select('data').eq('col','presence').eq('id',u).limit(1).then(function(r){
+      var d=r&&r.data&&r.data[0]&&r.data[0].data;if(d&&d.at){LAST[u]=+d.at;paint()}
+    },function(){})}catch(e){}
+  }
+  function beat(){
+    if(DEMO) return;
+    var u=meId();if(!u||!hasSb()) return;
+    var now=Date.now();if(now-beatT<45000) return;beatT=now;
+    try{sb.from('docs').upsert({col:'presence',id:u,uid:u,ts:now,data:{at:now}}).then(function(){},function(){})}catch(e){}
+  }
+  function start(){
+    if(started||DEMO||!hasSb()) return;
+    var u=meId();if(!u) return;
+    started=true;
+    try{
+      ch=sb.channel('xp-presence',{config:{presence:{key:u}}});
+      ch.on('presence',{event:'sync'},function(){
+        var s={},st={};
+        try{s=ch.presenceState()||{}}catch(e){}
+        for(var k in s){var arr=s[k]||[];for(var i=0;i<arr.length;i++){var m=arr[i];if(m&&m.uid)st[m.uid]=1}}
+        ONLINE=st;paint();
+      });
+      ch.subscribe(function(s){if(s==='SUBSCRIBED'){try{ch.track({uid:u,at:Date.now()})}catch(e){}}});
+    }catch(e){}
+    beat();
+    setInterval(beat,60000);
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden){try{if(ch&&ch.track)ch.track({uid:meId(),at:Date.now()})}catch(e){}}
+      beat();
+    });
+    window.addEventListener('pagehide',beat);
+  }
+  window.XPresence={paint:paint,start:start,isOn:isOn,online:function(){return ONLINE},last:function(){return LAST}};
+  function hook(){
+    if(!window.profxRender||window.profxRender.__xp) return !!window.profxRender;
+    var orig=window.profxRender;
+    var w=function(pu,isMe){var r=orig.apply(this,arguments);cur={u:pu,me:!!isMe};paint();return r};
+    w.__xp=1;window.profxRender=w;return true;
+  }
+  hook();
+  var iv=setInterval(function(){
+    hook();start();
+    if(started||++tries>300) clearInterval(iv);
+  },1000);
+  if(document.readyState!=='loading'){hook();start()}
+  else document.addEventListener('DOMContentLoaded',function(){hook();start()});
 })();
 
 </script>
