@@ -2066,7 +2066,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.51 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.52 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2803,7 +2803,7 @@ document.addEventListener('click',e=>{
   else if(t.closest('.cmb'))openCmSheet(id)
   else if(t.closest('.sm'))summ(id);
   else if(t.closest('.cs')){const i=a.querySelector('.cm input'),v=i.value.trim();if(v){i.value='';i.blur();OPEN.add(id);sendCm(id,v)}}
-  else if(t.closest('.dl'))del('posts',id);
+  else if(t.closest('.dl'))xcf('تحذف المنشور؟','مش هتقدر ترجعه تاني، وكل تعليقاته هتتمسح.','احذف المنشور',function(){del('posts',id)});
   return}
  if(t.closest('#cmSheet')){
   if(t.closest('.clk')){const b=t.closest('.clk'),cid=b.dataset.c,k=cid+'_'+kk(me.id);S.rx[k]?del('rx',k):put('rx',k,{pid:cid,uid:me.id,e:'👍',ts:Date.now()});const n=Object.values(S.rx).filter(x=>x.pid===cid).length,on=!!S.rx[k];$$('.clk[data-c="'+cid+'"]').forEach(x=>{x.classList.toggle('on',on);x.innerHTML='<svg class="si s20"><use href="#i-thumb"/></svg> إعجاب'+(n?' · '+n:'')})}
@@ -3302,7 +3302,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
  try{await admCheckSuspended()}catch(e){}
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.51</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.52</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -4855,7 +4855,7 @@ window.CHX=(function(){
  function theme(){const c=$('#chat');if(!c)return;const t=THEMES[themeIdx()]||THEMES[0];
   c.style.setProperty('--chbg',t.bg||'var(--bg)');c.style.setProperty('--chme',t.me||'var(--bl)');c.style.setProperty('--chmetx',t.metx||'#fff');c.style.setProperty('--chth',t.th||'var(--card2)');c.style.setProperty('--chthtx',t.thtx||'var(--tx)')}
  function closeAll(){[back,menu,sheet].forEach(e=>{if(e)e.remove()});back=menu=sheet=null}
- function cfm(t,s2,y,fn){const o=document.createElement('div');o.className='rpov';const E=window.esc||(x=>String(x));o.innerHTML='<div class="rpbx"><b>'+E(t)+'</b>'+(s2?'<small>'+E(s2)+'</small>':'')+'<button class="btn g pmd" id="cfY">'+E(y)+'</button><button class="btn primary" id="cfN">لأ، رجوع</button></div>';document.body.appendChild(o);const cl=()=>o.remove();o.onclick=e=>{if(e.target===o)cl()};o.querySelector('#cfN').onclick=cl;o.querySelector('#cfY').onclick=()=>{cl();fn()}}
+ function cfm(t,s2,y,fn){return window.xcf(t,s2,y,fn)}
  function mkBack(){closeAll();back=document.createElement('div');back.className='chx-back';back.onclick=closeAll;document.body.appendChild(back)}
  function chH(){const c=document.getElementById('chat');const h=c&&!c.hidden?c.querySelector('.ch'):null;return h?h.getBoundingClientRect().bottom:0}
  function place(el,x,y){document.body.appendChild(el);const r=el.getBoundingClientRect();const hb=chH()+6;el.style.left=Math.min(Math.max(8,x),Math.max(8,innerWidth-r.width-8))+'px';el.style.top=Math.min(Math.max(hb,y),Math.max(hb,innerHeight-r.height-8))+'px'}
@@ -5371,7 +5371,7 @@ async function saveGroup(gid){
  closeOv();toast(gid?'اتحفظت التعديلات':'اتعمل الجروب');cur.gr=id;go('group');renderGroupDetail();
 }
 async function deletePage(){
- if(!confirm('متأكد إنك عايز تحذف الصفحة؟ كل منشوراتها هتتحذف.'))return;
+ if(!(await xcf('تحذف الصفحة؟','كل منشورات الصفحة هتتحذف، ومفيش رجوع.','احذف الصفحة')))return;
  if(!DEMO){const r=await sb.rpc('pg_delete_page',{p_pg:cur.pg});if(r&&r.error){toast('مش مسموح');return}}
  else{
   for(const k of pgFollowers(cur.pg)){await delDoc('pgm',k)}
@@ -5384,7 +5384,7 @@ async function deletePage(){
  toast('اتحذفت الصفحة');go('pages');renderPages();
 }
 async function deleteGroup(){
- if(!confirm('متأكد إنك عايز تحذف الجروب؟ كل منشوراته هتتحذف.'))return;
+ if(!(await xcf('تحذف الجروب؟','كل منشورات الجروب هتتحذف، ومفيش رجوع.','احذف الجروب')))return;
  if(!DEMO){const r=await sb.rpc('gr_delete_group',{p_gr:cur.gr});if(r&&r.error){toast('مش مسموح');return}}
  else{
   for(const k of Object.keys(D.gm))if(D.gm[k].gr===cur.gr){await delDoc('gm',k)}
@@ -5458,7 +5458,7 @@ function bind(){
   else if(x=t.closest('[data-pk]')){const card=x.closest('.pgx-post');const r=card&&card.querySelector('.pgx-rxs');if(r)r.hidden=!r.hidden}
   else if(x=t.closest('[data-pe]')){await reactPost(x.dataset.pe,x.dataset.g==='1',x.dataset.e)}
   else if(x=t.closest('[data-cms]')){await sendComment(x.dataset.cms,x.dataset.g==='1',x.closest('.pgx-post'))}
-  else if(x=t.closest('[data-pdel]')){if(confirm('تحذف المنشور ده؟'))await deletePost(x.dataset.pdel,x.dataset.g==='1')}
+  else if(x=t.closest('[data-pdel]')){if(await xcf('تحذف المنشور؟','مش هتقدر ترجعه تاني.','احذف المنشور'))await deletePost(x.dataset.pdel,x.dataset.g==='1')}
   else if(x=t.closest('[data-pgadm]')){const k=x.dataset.pgadm;const r=await rpcCall('pg_set_role',{p_pg:cur.pg,p_member:D.pgm[k].uid,p_role:'admin'});if(r.error)return;D.pgm[k].role='admin';if(DEMO)await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
   else if(x=t.closest('[data-pgunadm]')){const k=x.dataset.pgunadm;const r=await rpcCall('pg_set_role',{p_pg:cur.pg,p_member:D.pgm[k].uid,p_role:'follower'});if(r.error)return;D.pgm[k].role='follower';if(DEMO)await putDoc('pgm',k,D.pgm[k]);pageAdmins()}
   else if(x=t.closest('[data-gracc]')){const k=x.dataset.gracc;const r=await rpcCall('gr_respond',{p_gr:cur.gr,p_member:D.gm[k].uid,p_accept:true});if(r.error)return;D.gm[k].st='ok';if(DEMO)await putDoc('gm',k,D.gm[k]);snd2('like');groupReqs();renderGroupDetail()}
@@ -6229,5 +6229,43 @@ function xsugAttach(inpId,boxId){
 }
 function xsugInit(){xsugAttach('newTxt','xsugPost');xsugAttach('cmInp','xsugCm')}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',xsugInit);else xsugInit();
-</script></body>
+</script><style>
+/* ===== v90.52: نافذة تأكيد قبل الحذف ===== */
+.rpov.xcfov{align-items:center!important;justify-content:center!important;z-index:300!important;background:rgba(0,0,0,.58)!important}
+.xcfbx{background:var(--card)!important;width:calc(100% - 36px)!important;max-width:360px!important;border-radius:18px!important;padding:18px 16px 14px!important;display:flex!important;flex-direction:column!important;gap:9px!important;border:1px solid var(--line)!important;box-shadow:0 20px 54px rgba(0,0,0,.45)!important;animation:xcfIn .16s ease-out}
+@keyframes xcfIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.xcfbx b{font-size:16.5px!important;font-weight:800!important;color:var(--tx)!important;line-height:1.5}
+.xcfbx small{font-size:13px!important;line-height:1.95!important;color:var(--tx2)!important}
+.xcfbtns{display:flex!important;gap:10px!important;margin-top:6px!important}
+.xcfbtns .btn{flex:1 1 0!important;width:auto!important;margin:0!important;min-height:46px!important;border-radius:13px!important;font-size:14.5px!important;font-weight:800!important;box-shadow:none!important}
+.xcfbtns .btn.xcfno{background:var(--card2)!important;background-image:none!important;color:var(--tx)!important;border:1px solid var(--line)!important}
+.xcfbtns .btn.xcfyes{background:#dc2626!important;background-image:none!important;color:#fff!important;border:0!important;box-shadow:0 6px 16px rgba(220,38,38,.26)!important}
+.xcfbtns .btn:active{transform:scale(.985)}
+</style>
+<script id="xcf-js">
+/* ===== v90.52: تأكيد قبل أي حذف ===== */
+function xcf(t,s2,y,fn){
+  if(document.getElementById('xcfOv'))return Promise.resolve(false);
+  var E=(typeof esc==='function')?esc:function(x){return String(x==null?'':x)};
+  return new Promise(function(res){
+    var o=document.createElement('div');
+    o.className='rpov xcfov';o.id='xcfOv';
+    o.innerHTML='<div class="rpbx xcfbx" role="dialog" aria-modal="true" aria-labelledby="xcfT"><b id="xcfT">'+E(t)+'</b>'
+      +(s2?'<small>'+E(s2)+'</small>':'')
+      +'<div class="xcfbtns"><button type="button" class="btn xcfno" id="xcfN">إلغاء</button>'
+      +'<button type="button" class="btn xcfyes" id="xcfY">'+E(y)+'</button></div></div>';
+    document.body.appendChild(o);
+    var done=false;
+    function close(ok){if(done)return;done=true;o.remove();document.removeEventListener('keydown',onKey);res(ok)}
+    function onKey(e){if(e.key==='Escape')close(false)}
+    document.addEventListener('keydown',onKey);
+    o.addEventListener('click',function(e){if(e.target===o)close(false)});
+    var n=o.querySelector('#xcfN'),y2=o.querySelector('#xcfY');
+    n.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();close(false)});
+    y2.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();close(true)});
+  }).then(function(ok){if(ok&&fn){try{fn()}catch(e){}}return ok});
+}
+window.xcf=xcf;
+</script>
+</body>
 </html>
