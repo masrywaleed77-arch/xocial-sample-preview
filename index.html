@@ -2324,7 +2324,7 @@ async function vreqLoad(){
 function vreqMenuSync(){
  try{
   const m=document.getElementById('vreqMenu');if(!m)return;
-  m.hidden=!ISADM;
+  m.hidden=!ISADM;m.onclick=function(){go('vreq')};
   const n=Object.values(VREQ).filter(r=>r&&r.st==='pending').length;
   const c=document.getElementById('vreqN');if(c)c.textContent=n?String(n):'';
  }catch(e){}
