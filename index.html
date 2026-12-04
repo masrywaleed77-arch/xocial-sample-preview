@@ -740,7 +740,7 @@ header .xprev{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.0
 @keyframes xrh{0%{transform:scale(.35);opacity:0}22%{transform:scale(1.18);opacity:1}58%{transform:scale(.98);opacity:1}100%{transform:scale(1.4);opacity:0}}
 .xrcm{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.58);display:flex;align-items:flex-end}
 .xrcm[hidden]{display:none}
-.xrcmb{background:#0d151a;color:#e8eef2;border-radius:18px 18px 0 0;width:100%;max-height:74%;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.55)}
+.xrcmb{background:#0d151a;color:#e8eef2;border-radius:18px 18px 0 0;width:100%;max-height:74%;min-height:56%;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.55)}
 .xrcmh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
 .xrcmh b{font-size:15px;color:#fff}
 .xrcmx{background:none;border:0;color:#e8eef2;font-size:18px;cursor:pointer;padding:4px 8px}
@@ -1782,7 +1782,9 @@ body.hdhide nav{transform:translateY(110%)!important}
   position:relative;display:flex;flex-direction:column;justify-content:flex-end;
   padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));text-align:right;
 }
-.rl-rail{position:absolute;inset-inline-end:10px;bottom:90px;display:flex;flex-direction:column;gap:16px;z-index:2}
+.rl-rail{position:absolute;inset-inline-end:10px;bottom:122px;display:flex;flex-direction:column;gap:15px;z-index:2}
+#v-reels .rl-rail .si{width:25px;height:25px;color:#fff;filter:drop-shadow(0 1px 5px rgba(0,0,0,.65))}
+#v-reels .rl-rail button{color:#fff}
 .rl-rail button{background:none;border:0;color:#fff;font-size:26px;display:flex;flex-direction:column;align-items:center;gap:3px;text-shadow:0 1px 6px rgba(0,0,0,.6);cursor:pointer;transition:transform .15s var(--ease)}
 .rl-rail button:active{transform:scale(.82)}
 .rl-rail small{font-size:11px;font-weight:700}
@@ -1973,7 +1975,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.36 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.37 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -2897,7 +2899,7 @@ sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStat
  const u=session.user,md=u.user_metadata||{},PAL=['#6a4cff','#e91e63','#00a884','#ff9800','#2d88ff','#9c27b0'];
  me={id:u.id,name:String(md.full_name||md.name||(u.email||'مستخدم').split('@')[0]).slice(0,40),color:PAL[parseInt(u.id.slice(0,4),16)%6],joined:u.created_at||null};
  await sb.from('profiles').upsert({id:me.id,name:me.name,color:me.color,joined:me.joined||new Date().toISOString()});
- $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.36</span>'}
+ $('#login').hidden=true;if(DEMO){const w=$('#warn');w.hidden=false;w.innerHTML='وضع تجريبي محلي: بيانات وهمية على جهازك فقط، ومفيش اتصال <span style="white-space:nowrap">بـ Supabase</span>.<span class="xv9">معاينة v90.37</span>'}
 async function vCompress(f){
   try{
     if(!f||!f.type||f.type.indexOf('video/')!==0)return f;
@@ -5194,7 +5196,7 @@ async function seedVideos(){
   ['gp','gpv1',{uid:b,gr:'gr1',x:'ريل من جروب عام (بيانات تجريبية)',m:{k:'v',id:'demovid2'},ts:now-2*H}],
   ['gp','gpv2',{uid:me.id,gr:'gr3',x:'فيديو جروب مقفول: لازم ما يظهرش في الريلز',m:{k:'v',id:'demovid1'},ts:now-1*H}],
   ['gp','gpv3',{uid:b,gr:'gr2',x:'فيديو جروب مقفول تاني: لازم ما يظهرش في الريلز',m:{k:'v',id:'demovid2'},ts:now-1*H}],
-  ['posts','upv1',{uid:b,x:'فيديو من بروفايل عام (بيانات تجريبية)',m:{k:'v',id:'demovid2'},visibility:'public',ts:now-4*H}],
+  ['posts','upv1',{uid:b,x:'فيديو من بروفايل عام (بيانات تجريبية) — ده كابشن طويل شوية عشان تشوف زر «المزيد» وهو بيفتح النص كله بدل ما يقطع سطرين.',m:{k:'v',id:'demovid2'},visibility:'public',ts:now-4*H}],
   ['posts','upv2',{uid:b,x:'فيديو للمتابعين بس: لازم ما يظهرش في الريلز',m:{k:'v',id:'demovid1'},visibility:'followers',ts:now-4*H}]
  ];
  for(const r of rows){await putDoc(r[0],r[1],r[2]);if(r[0]==='posts')S.posts[r[1]]=r[2];else if(r[0]==='cm')S.cm[r[1]]=r[2];else if(r[0]==='gcm')D.gcm[r[1]]=r[2];else D.gp[r[1]]=r[2]}
@@ -5242,7 +5244,7 @@ function rlCard(it){
  let avh='';try{avh=(typeof avHtml==='function')?avHtml(name,av,'rl-av'):''}catch(e){avh=''}
  const longx=p.x&&String(p.x).length>64;
  const cap=p.x?('<p data-xcap="1">'+esc(p.x)+'</p>'+(longx?'<button class="xr-more" data-xmore="1">المزيد</button>':'')):'';
- return '<div class="reel xreel" data-xid="'+esc(it.id)+'" data-xg="'+it.g+'" data-xst="'+it.src.t+'" data-xsi="'+esc(it.src.id)+'"><video class="xr-v" muted loop playsinline preload="metadata" data-mid="'+esc(p.m.id)+'"></video><div class="xr-ld">جاري التحميل…</div><div class="rl-prog"><i></i></div><button class="xr-snd" data-xsnd="1" aria-label="الصوت">'+(RL.sound?'🔊':'🔇')+'</button><div class="rl-rail"><button data-xrl="1" class="'+(mine?'on':'')+'">'+(mine?esc(mine.e):'❤️')+'<small>'+cnt+'</small></button><button data-xcm="1">💬<small>'+(ccnt||'')+'</small></button><button data-xsh="1">↗<small>شير</small></button><button data-xrs="1">🔗<small>المصدر</small></button></div><div class="rl-cap"><div class="rl-au" data-xrs="1">'+avh+'<b>'+esc(name)+'</b><small class="xr-sub">'+esc(sub)+' · '+ago(p.ts)+'</small></div>'+cap+'</div></div>';
+ return '<div class="reel xreel" data-xid="'+esc(it.id)+'" data-xg="'+it.g+'" data-xst="'+it.src.t+'" data-xsi="'+esc(it.src.id)+'"><video class="xr-v" muted loop playsinline preload="metadata" data-mid="'+esc(p.m.id)+'"></video><div class="xr-ld">جاري التحميل…</div><div class="rl-prog"><i></i></div><button class="xr-snd" data-xsnd="1" aria-label="الصوت">'+(RL.sound?'🔊':'🔇')+'</button><div class="rl-rail"><button data-xrl="1" class="'+(mine?'on':'')+'">'+(mine?esc(mine.e):'❤️')+'<small>'+cnt+'</small></button><button data-xcm="1"><svg class="si"><use href="#i-comment"/></svg><small>'+(ccnt||'')+'</small></button><button data-xsh="1"><svg class="si"><use href="#i-share"/></svg><small>شير</small></button><button data-xrs="1"><svg class="si"><use href="#i-globe"/></svg><small>المصدر</small></button></div><div class="rl-cap"><div class="rl-au" data-xrs="1">'+avh+'<b>'+esc(name)+'</b><small class="xr-sub">'+esc(sub)+' · '+ago(p.ts)+'</small></div>'+cap+'</div></div>';
 }
 function rlObserve(root){
  if(RL.obs)RL.obs.disconnect();
@@ -5322,13 +5324,14 @@ function rlCmClose(){
 function rlCmBadge(pid,g){
  let card=null;try{card=document.querySelector('.xreel[data-xid="'+pid+'"]')}catch(e){}
  if(!card)return;const b=card.querySelector('[data-xcm]');if(!b)return;
- const n=rlCmCount(pid,g);b.innerHTML='💬<small>'+(n||'')+'</small>';
+ const n=rlCmCount(pid,g);b.innerHTML='<svg class="si"><use href="#i-comment"/></svg><small>'+(n||'')+'</small>';
 }
 async function rlCmSend(){
  const sheet=document.getElementById('xrcm');if(!sheet||!RL.cmPid)return;
  const inp=sheet.querySelector('input');if(!inp)return;
  const v=(inp.value||'').trim();if(!v)return;
  const col=RL.cmG?'gcm':'cm',st=rlCmStore(RL.cmG);
+ try{const gt=(typeof rlGate==='function')?rlGate('cm'):{ok:true};if(!gt.ok){toast(gt.msg);return}}catch(e){}
  const id=(typeof rid==='function')?rid():('c'+Date.now()+Math.random().toString(36).slice(2,7));
  const d={pid:RL.cmPid,uid:me.id,x:v,ts:Date.now()};
  let r;try{r=await putDoc(col,id,d)}catch(e){r={error:e}}
@@ -5343,7 +5346,9 @@ async function rlShare(card){
   if(navigator.share){await navigator.share(url?{title:'Xocial',text:txt,url:url}:{title:'Xocial',text:txt});snd2('share');return}
   if(url&&navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);toast('اتنسخ لينك الريل');snd2('share');return}
   toast('المشاركة مش متاحة على المتصفح ده');
- }catch(e){}
+ }catch(e){
+  try{if(url&&navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);toast('اتنسخ لينك الريل');snd2('share')}else toast('المشاركة مش متاحة على المتصفح ده')}catch(er2){}
+ }
 }
 function rlHeart(card){
  const d=document.createElement('div');d.className='xr-heart';d.textContent='❤️';card.appendChild(d);
