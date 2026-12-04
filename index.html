@@ -4794,7 +4794,7 @@ window.XV=xvOpen; /* للاختبار */
         '</div>'+
         '<div class="dircount" id="dirCount"></div>'+
         '<div class="dirlist" id="dirList"></div>';
-      var cs=$('#dirCity');cs.innerHTML='<option value="all">كل مصر</option>'+GOVS.map(function(g){return '<option value="'+g.k+'">'+E(g.t)+'</option>'}).join('');       if(cs.value!==st.city)cs.value=st.city;       cs.onchange=function(){st.city=cs.value;st.lim=60;if(cs.value!=='all')loadGov(cs.value);render()};
+      var cs=$('#dirCity');cs.innerHTML='<option value="all">كل مصر</option>'+GOVS.map(function(g){return '<option value="'+g.k+'">'+E(g.t)+'</option>'}).join('');       if(cs.value!==st.city)cs.value=st.city;       cs.onchange=function(){st.city=cs.value;st.lim=60;var sm=document.querySelector('.dirtitle small');if(sm)sm.textContent=(cs.value==='all'?'مصر كلها':(GOVN[cs.value]||AREA.name));if(cs.value!=='all')loadGov(cs.value);render()};
       $('#dirAdd').onclick=function(){openAdd()};
       var q=$('#dirQ');
       q.addEventListener('input',function(){st.q=q.value;st.lim=60;$('#dirSearchWrap').classList.toggle('has',!!q.value);render()});
