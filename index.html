@@ -1919,6 +1919,8 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 .pgchip{display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(15,118,110,.18);color:#2dd4bf;vertical-align:middle}
 :root[data-theme="light"] .pgchip{background:rgba(15,118,110,.12);color:#0f766e}
 .pghd{font-size:12px;color:var(--tx2);padding:10px 14px 4px;font-weight:700}
+.ntabs{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;gap:6px!important}
+.ntabs button{padding:6px 12px!important;font-size:12.5px!important}
 .pgtabs{display:flex;gap:6px;padding:12px 14px 4px;overflow-x:auto}
 .pgtabs button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--tx2);font:inherit;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px}
 .pgtabs button.on{background:var(--bl);border-color:transparent;color:#fff}
@@ -2463,7 +2465,7 @@ function paint(force){
  Object.entries(pgThreads()).forEach(function(e){const k=e[0].split('|'),pid=k[0],uid=k[1];if(!uid||uid===me.id||!pgMine(pid)||!pgUnread(pid,uid))return;const last=Object.values(S.ms).filter(function(m){return (m.from===uid&&m.to===PGP+pid)||(m.from===PGP+pid&&m.to===uid)}).sort(function(a,b){return (b.ts||0)-(a.ts||0)})[0]||{};nts.push({k:'pm',ts:last.ts||Date.now(),u:uid,pg:pid,t:'رسالة على صفحة '+pgName(pid)+': '+String(last.x||'مرفق').slice(0,34)})});
  nts.sort((a,b)=>b.ts-a.ts);
  const nv=nts.filter(n=>NF==='all'||n.k===NF||(NF==='fr'&&n.k==='fa')),nc=k=>k==='all'?nts.length:nts.filter(n=>k==='fr'?(n.k==='fr'||n.k==='fa'):n.k===k).length;
-  $('#v-notifs').innerHTML='<div class="card"><b>الإشعارات</b></div><div class="ntabs">'+[['all','الكل'],['rx','الإعجابات'],['cm','التعليقات'],['fr','الطلبات'],['pm','الصفحات']].map(([k,l])=>`<button data-nf="${k}" class="${NF===k?'on':''}">${l}${nc(k)?` (${nc(k)})`:''}</button>`).join('')+'</div>'+(()=>{const _sn=window._prevSN||0;const _row=n=>`<div class="row"${n.pg?` data-npg="${esc(n.pg)}" data-npu="${esc(n.u)}" style="cursor:pointer"`:''}${n.pid?` data-npost="${esc(n.pid)}" style="cursor:pointer"`:''}${n.cid?` data-ncomment="${esc(n.cid)}"`:''}><span class="ulink" data-uid="${esc(n.u)}">${av(n.u)}</span><div><b>${esc(nm(n.u))}</b> ${esc(n.t)}<small>${ago(n.ts)}</small></div>${n.k==='fr'?`<span class="rqb"><button class="btn rqa" data-id="${esc(n.id)}">قبول</button><button class="btn g rqd" data-id="${esc(n.id)}">رفض</button></span>`:''}</div>`;const _nw=nv.filter(n=>n.ts>_sn),_old=nv.filter(n=>n.ts<=_sn);const _h=(_nw.length?'<div class="nsec">جديدة</div>'+_nw.map(_row).join(''):'')+(_old.length?'<div class="nsec">قديمة</div>'+_old.map(_row).join(''):'');return _h||'<div class="card" style="color:var(--tx2)">لا توجد إشعارات'+(NF==='all'?'':' في هذا القسم')+'</div>'})();
+  $('#v-notifs').innerHTML='<div class="card"><b>الإشعارات</b></div><div class="ntabs">'+[['all','الكل'],['rx','الإعجابات'],['cm','التعليقات'],['fr','الطلبات'],['pm','الصفحات']].map(([k,l])=>`<button data-nf="${k}" class="${NF===k?'on':''}">${l}${nc(k)?` (${nc(k)})`:''}</button>`).join('')+'</div>'+(()=>{const _sn=window._prevSN||0;const _row=n=>`<div class="row"${n.pg?` data-npg="${esc(n.pg)}" data-npu="${esc(n.u)}" style="cursor:pointer"`:''}${n.pid?` data-npost="${esc(n.pid)}" style="cursor:pointer"`:''}${n.cid?` data-ncomment="${esc(n.cid)}"`:''}><span class="ulink" data-uid="${esc(n.u)}">${av(n.u)}</span><div><b>${esc(nm(n.u))}</b> ${esc(n.t)}<small>${ago(n.ts)}</small></div>${n.k==='fr'?`<span class="rqb"><button class="btn rqa" data-id="${esc(n.id)}">قبول</button><button class="btn g rqd" data-id="${esc(n.id)}">رفض</button></span>`:''}</div>`;const _nw=nv.filter(n=>n.ts>_sn),_old=nv.filter(n=>n.ts<=_sn);const _h=(_nw.length?'<div class="nsec">جديدة</div>'+_nw.map(_row).join(''):'')+(_old.length?'<div class="nsec">قديمة</div>'+_old.map(_row).join(''):'');return _h||'<div class="card" style="color:var(--tx2)">'+(NF==='pm'?'لا توجد رسائل صفحات':'لا توجد إشعارات')+(NF==='all'?'':' في هذا القسم')+'</div>'})();
  bd($('#bellBtn i'),nts.filter(n=>n.ts>ls('seenN')).length);
  bd($('#msgBtn i'),Object.values(S.ms).filter(m=>m.to===me.id&&m.ts>ls('seenM')).length);
  $('#v-friends').innerHTML='<div class="card inv"><b><svg class="si s20"><use href="#i-mega"/></svg> اقترح Xocial لأصحابك</b><p>ادعُ أصدقاءك عشان يلاقوك ويتابعوك.</p><button class="btn" id="inviteBtn2">دعوة صديق</button></div><div class="card"><b>أشخاص قد تعرفهم</b></div>'+(PEOPLE.slice().sort((a,b)=>(fwState(a.id)==='none'?0:1)-(fwState(b.id)==='none'?0:1)).map(p=>rowFollow(p.id)).join('')||'<div class="card" style="color:var(--tx2)">لا يوجد مستخدمون آخرون بعد. شارك الرابط مع أصحابك ليظهروا هنا.</div>');
@@ -3330,6 +3332,7 @@ var EMPTIES=[
  {re:/^لا توجد محادثات/,icon:'comment',t:'مفيش محادثات لسه',s:'لما تبدأ تكلم حد أو حد يبعتلك رسالة، المحادثة هتظهر هنا.'},
  {re:/^لا توجد صور بعد$/,icon:'image',t:'مفيش صور لسه',s:'أي صورة تنزلها في منشور هتتجمع هنا في الألبوم.'},
  {re:/^لا توجد إشعارات/,icon:'heart',t:'مفيش إشعارات',s:'تفاعلات الناس مع منشوراتك هتوصل هنا.'},
+  {re:/^لا توجد رسائل صفحات/,icon:'comment',t:'مفيش رسائل صفحات',s:'رسايل الناس على صفحاتك هتوصل هنا.'},
  {re:/^لا توجد نتائج/,icon:'image',t:'مفيش نتائج',s:'جرّب كلمة تانية أو شوف حد من المقترحين.'}
 ];
 function empties(){
@@ -4443,12 +4446,14 @@ async function seed(){
   ['grx','gp1_'+kk(me.id),{pid:'gp1',uid:me.id,e:'👍',ts:now-6*H}],
   ['grx','gc2_'+kk(b),{pid:'gc2',uid:b,e:'😂',ts:now-4*H}],
   ['cm','cmpp2',{pid:'pp2',uid:b,x:'تسلم إيدك، هجربها على طول 👌',ts:now-4*H}],
-  ['rx','cmpp2_'+kk(a),{pid:'cmpp2',uid:a,e:'❤️',ts:now-3*H}]
+  ['rx','cmpp2_'+kk(a),{pid:'cmpp2',uid:a,e:'❤️',ts:now-3*H}],
+   ['ms','pm1',{from:a,to:'pg:pg2',x:'مساء الخير، عندكم توصيل للمعادي؟',ts:now-25*60000}],
+   ['ms','pm2',{from:'pg:pg2',to:a,x:'أهلاً بيك ؟ بنوصل لكل القاهرة حتى 11 بالليل',ts:now-20*60000}]
  ];
  for(const r of rows){
   await putDoc(r[0],r[1],r[2]);
-  const map={pg:'pages',pgm:'pgm',gr:'groups',gm:'gm',gp:'gp',gcm:'gcm',grx:'grx',posts:'posts',cm:'cm',rx:'rx'}[r[0]];
-  if(map==='posts'){S.posts[r[1]]=r[2]}else if(map==='cm'||map==='rx'){S[map][r[1]]=r[2]}else{D[map][r[1]]=r[2]}
+  const map={pg:'pages',pgm:'pgm',gr:'groups',gm:'gm',gp:'gp',gcm:'gcm',grx:'grx',posts:'posts',cm:'cm',rx:'rx',ms:'ms'}[r[0]];
+  if(map==='posts'){S.posts[r[1]]=r[2]}else if(map==='cm'||map==='rx'||map==='ms'){S[map][r[1]]=r[2]}else{D[map][r[1]]=r[2]}
  }
 }
 
