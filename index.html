@@ -738,6 +738,13 @@ body #aiBtn{display:block!important}
 body #undoAi:not([hidden]){display:block!important}
 body #aiBtn[disabled]{opacity:.6}
 
+/* v90.1 */
+.card .ntabs{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none;padding:8px 0 0;overflow:visible}
+#srr{padding:0 12px 12px}
+#srr .card{margin-inline:0}
+.xsrp-i{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:6px 0;padding:10px 12px;border-radius:14px;border:1px solid var(--bd,rgba(255,255,255,.08));background:var(--card,rgba(255,255,255,.04));color:inherit;font:inherit;text-align:right}
+.xsrp-i small{color:var(--tx2,#8b93a7)}
+
 /* ===== عائلة أيقونات واحدة: شبكة 24، سماكة 1.75، نهايات دائرية، outline فقط ===== */
 .si{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;pointer-events:none;margin:0}
 .si.s20{width:20px;height:20px}
@@ -1859,7 +1866,7 @@ nav button:active,.st:active{transform:scale(.88)}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v90.1 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -1950,7 +1957,6 @@ nav button:active,.st:active{transform:scale(.88)}
   <div class="sc"><div data-go="pages"><span style="background:#e91e63"><svg class="si s20"><use href="#i-flag"/></svg></span>الصفحات</div><div data-go="groups"><span style="background:#2d88ff"><svg class="si s20"><use href="#i-users"/></svg></span>الجروبات</div><div data-go="dir"><span style="background:#00a884"><svg class="si s20"><use href="#i-compass"/></svg></span>الأماكن</div><div data-go="reels"><span style="background:#ff9800"><svg class="si s20"><use href="#i-film"/></svg></span>ريلز</div></div>
   <button class="mi" data-t="friends"><em><svg class="si s20"><use href="#i-users"/></svg></em>الأصدقاء</button>
   <button class="mi" id="dash2"><em><svg class="si s20"><use href="#i-chart"/></svg></em>لوحة معلومات منشئي المحتوى</button>
-  <button class="mi"><em><svg class="si s20"><use href="#i-spark"/></svg></em>الذكاء الاصطناعي (غير متاح حاليًا)</button>
   <button class="mi" id="saved"><em><svg class="si s20"><use href="#i-bookmark"/></svg></em>العناصر المحفوظة</button>
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-clock"/></svg></em>الذكريات (قريبًا)</button>
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-help"/></svg></em>المساعدة والدعم (قريبًا)</button>
@@ -1996,7 +2002,7 @@ const mediaCache=new Map(),mediaPending=new Map();
 function MU(id){if(window.DEMO_MEDIA&&DEMO_MEDIA[id])return DEMO_MEDIA[id];if(!id||!/^[\w\-./]+$/.test(id)||!sb)return '';const c=mediaCache.get(id);if(c&&c.until>Date.now())return c.url;if(!mediaPending.has(id)){const p=sb.storage.from('media').createSignedUrl(id,3600).then(({data,error})=>{if(!error&&data&&data.signedUrl){mediaCache.set(id,{url:data.signedUrl,until:Date.now()+3300000});draw()}}).catch(()=>{}).finally(()=>mediaPending.delete(id));mediaPending.set(id,p)}return ''}
 let sb=null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const grads=['linear-gradient(160deg,#2e4a4f,#1b2f33)','linear-gradient(160deg,#3d3554,#241f33)','linear-gradient(160deg,#2f4256,#1e2a38)','linear-gradient(160deg,#4a4030,#332b20)'];
 const E=['👍','❤️','😂','😮','😢','😡'],C=['posts','rx','cm','ms','st','fw','qa','sv','saves'],LIM={posts:100,rx:500,cm:500,ms:500,st:50,fw:500,qa:500,sv:500,saves:500};
 const S={};C.forEach(c=>S[c]={});
@@ -3365,6 +3371,33 @@ window.XV=xvOpen; /* للاختبار */
   u.onclick=function(){$('#newTxt').value=window._aiOrig||'';u.hidden=true};
 })();
 
+
+/* ---------- v90.1: البحث العام بيشمل الأماكن ---------- */
+(function(){
+  function wrap(){
+    var o=window.srRes;if(typeof o!=='function'||o._xp)return;
+    var w=function(srv){
+      o.apply(this,arguments);
+      try{
+        var q=document.querySelector('#srq'),r=document.querySelector('#srr');if(!q||!r||!window.dirSearch)return;
+        var list=window.dirSearch(q.value);if(!list.length)return;
+        var no=r.querySelector('.card[style*="tx2"]');if(no&&/مفيش نتائج/.test(no.textContent))no.remove();
+        var box=document.createElement('div');box.className='xsrp';
+        var h=document.createElement('div');h.className='card';var b=document.createElement('b');b.textContent='أماكن';h.appendChild(b);box.appendChild(h);
+        list.forEach(function(p){var bt=document.createElement('button');bt.className='xsrp-i';bt.type='button';bt.dataset.pid=p.id;
+          var n=document.createElement('b');n.textContent=p.n;var s=document.createElement('small');s.textContent=p.k+' · '+p.c;bt.appendChild(n);bt.appendChild(s);box.appendChild(bt)});
+        r.appendChild(box);
+      }catch(e){}
+    };
+    w._xp=1;window.srRes=w;
+  }
+  wrap();
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xsrp-i');if(!b)return;
+    try{var back=document.querySelector('#pg .x,#pgClose');}catch(x){}
+    if(window.closeAll)try{window.closeAll()}catch(x){}
+    window.dirOpenPlace&&window.dirOpenPlace(b.dataset.pid)},true);
+})();
+
 </script>
 <script id="xed-js">
 /* ===== محرر الصور: قص + فلاتر + تعديلات، كله في المتصفح ===== */
@@ -3739,12 +3772,16 @@ window.XV=xvOpen; /* للاختبار */
   function norm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
   function mono(p){var n=(p.n||'?').replace(/^د\.\s*/,'').trim();var m=n.match(/[A-Za-z0-9\u0600-\u06FF]/);return m?m[0]:n.charAt(0)}
 
+  var SYN={'مطعم':'مطاعم','كافيه':'كافيهات','كافي':'كافيهات','صيدليه':'صيدليات','عياده':'عيادات','دكتور':'عيادات','طبيب':'عيادات','صنايعي':'صنايعيه','محل':'محلات','خدمه':'خدمات'};
+  function tokHit(hay,q){var ts=q.split(' ');for(var i=0;i<ts.length;i++){var t=ts[i];if(!t)continue;if(hay.indexOf(t)>-1)continue;var s=SYN[t];if(s&&hay.indexOf(s)>-1)continue;if(t.length>3&&t.indexOf('ال')===0&&hay.indexOf(t.slice(2))>-1)continue;return false}return true}
+  window.dirSearch=function(q){var n=norm(q);if(n.length<2)return[];var out=[];for(var i=0;i<PLACES.length&&out.length<8;i++){var p=PLACES[i];var hay=norm(cityOf(p.c).t+' '+p.n+' '+catOf(p.k).t+' '+(p.tg||'')+' '+(p.ad||''));if(tokHit(hay,n))out.push({id:p.id,n:p.n,k:catOf(p.k).t,c:cityOf(p.c).t})}return out};
+  window.dirOpenPlace=function(id){if(window.go)window.go('dir');setTimeout(function(){openPlace(id)},60)};
   function filtered(){
     var q=norm(st.q);
     var list=PLACES.filter(function(p){
       if(st.cat!=='all'&&p.k!==st.cat)return false;
       if(st.city!=='all'&&p.c!==st.city)return false;
-      if(q){var hay=norm(cityOf(p.c).t+' '+p.n+' '+catOf(p.k).t+' '+(p.tg||'')+' '+(p.ad||''));if(hay.indexOf(q)<0)return false}
+      if(q){var hay=norm(cityOf(p.c).t+' '+p.n+' '+catOf(p.k).t+' '+(p.tg||'')+' '+(p.ad||''));if(!tokHit(hay,q))return false}
       return true;
     });
     if(st.sort==='cat')list.sort(function(a,b){var x=catOf(a.k).t,y=catOf(b.k).t;return x===y?a.n.localeCompare(b.n,'ar'):x.localeCompare(y,'ar')});
@@ -4043,6 +4080,96 @@ window.CHX=(function(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
  return{theme:theme,afterPaint:afterPaint,rpBar:rpBar,isBlocked:u=>!!blocked[u]||!!(window.BLK&&BLK.has(u)),_msgMenu:msgMenu,_optsMenu:optsMenu,_themeSheet:themeSheet,
   get rp(){return st.rp},set rp(v){st.rp=v},get editing(){return st.editing},set editing(v){st.editing=v}};
+})();
+
+</script>
+<script id="xvid-js">
+/* v90.1: تحويل فيديوهات HEVC لصيغة تشتغل في كل المتصفحات، جوه المتصفح قبل الرفع (مجاني، من غير سيرفر) */
+(function(){
+  var MAXS=90;
+  function toastM(m){try{if(window.toast)window.toast(m);else alert(m)}catch(e){}}
+  function sniff(f){
+    var head=f.slice(0,1048576).arrayBuffer();
+    var tail=f.size>1048576?f.slice(Math.max(0,f.size-1048576)).arrayBuffer():Promise.resolve(new ArrayBuffer(0));
+    return Promise.all([head,tail]).then(function(bs){
+      var s='';bs.forEach(function(b){s+=new TextDecoder('latin1').decode(new Uint8Array(b))});
+      var hevc=s.indexOf('hvc1')>-1||s.indexOf('hev1')>-1,avc=s.indexOf('avc1')>-1;
+      return hevc&&!avc;
+    }).catch(function(){return false});
+  }
+  var ov=null;
+  function showOv(t){
+    if(!ov){ov=document.createElement('div');ov.id='xvOv';ov.setAttribute('role','status');
+      ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(5,8,14,.82);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;font:600 15px/1.8 inherit;direction:rtl';
+      document.body.appendChild(ov)}
+    ov.innerHTML='<div style="max-width:320px"><div style="font-size:30px">🎬</div><div id="xvT"></div><div style="height:6px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden"><div id="xvB" style="height:100%;width:0;background:#2dd4bf;transition:width .3s"></div></div></div>';
+    ov.hidden=false;$('#xvT',ov).textContent=t;
+    function $(s,r){return (r||document).querySelector(s)}
+  }
+  function prog(p,t){if(!ov)return;var b=ov.querySelector('#xvB');if(b)b.style.width=Math.round(p*100)+'%';if(t){var x=ov.querySelector('#xvT');if(x)x.textContent=t}}
+  function hideOv(){if(ov)ov.hidden=true}
+  function pickType(){
+    var C=[['video/mp4;codecs=avc1.42E01E,mp4a.40.2','mp4'],['video/mp4;codecs=avc1','mp4'],['video/webm;codecs=vp9,opus','webm'],['video/webm;codecs=vp8,opus','webm'],['video/webm','webm']];
+    if(!window.MediaRecorder)return null;
+    for(var i=0;i<C.length;i++){try{if(MediaRecorder.isTypeSupported(C[i][0]))return {mime:C[i][0],ext:C[i][1]}}catch(e){}}
+    return null;
+  }
+  function transcode(f){
+    return new Promise(function(res,rej){
+      var T=pickType();
+      if(!T||!HTMLCanvasElement.prototype.captureStream)return rej('nosupport');
+      var v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(f);
+      var url=v.src,done=false,rec=null,ac=null,timer=null;
+      function fail(c){if(done)return;done=true;try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{ac&&ac.close()}catch(e){}clearInterval(timer);URL.revokeObjectURL(url);rej(c)}
+      v.onerror=function(){fail('decode')};
+      v.onloadedmetadata=function(){
+        if(!v.videoWidth||!v.videoHeight)return fail('decode');
+        if(v.duration>MAXS)return fail('long');
+        var sc=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*sc/2)*2,h=Math.round(v.videoHeight*sc/2)*2;
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h;var cx=cv.getContext('2d');
+        var vs=cv.captureStream(30),tracks=vs.getVideoTracks();
+        try{ac=new (window.AudioContext||window.webkitAudioContext)();var src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(function(t){tracks.push(t)})}catch(e){}
+        var ms=new MediaStream(tracks),chunks=[];
+        try{rec=new MediaRecorder(ms,{mimeType:T.mime,videoBitsPerSecond:2500000,audioBitsPerSecond:96000})}catch(e){return fail('nosupport')}
+        rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+        rec.onstop=function(){if(done)return;done=true;clearInterval(timer);try{ac&&ac.close()}catch(e){}URL.revokeObjectURL(url);
+          var blob=new Blob(chunks,{type:T.mime.split(';')[0]});if(!blob.size)return rej('empty');
+          var nm=(f.name||'video').replace(/\.[^.]+$/,'')+'.'+T.ext;
+          res(new File([blob],nm,{type:blob.type}))};
+        rec.start(1000);
+        function draw(){if(done)return;try{cx.drawImage(v,0,0,w,h)}catch(e){}
+          if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(draw);else requestAnimationFrame(draw)}
+        draw();
+        v.onended=function(){setTimeout(function(){try{rec.state!=='inactive'&&rec.stop()}catch(e){}},300)};
+        timer=setInterval(function(){prog(Math.min(.98,v.currentTime/v.duration))},300);
+        var p=v.play();if(p&&p.catch)p.catch(function(){fail('play')});
+      };
+    });
+  }
+  /* بيرجّع نفس الملف لو مفيش مشكلة، أو ملف جديد متحوّل، أو null لو فشل (ومعاه رسالة) */
+  window.xvPrep=function(f,opt){
+    if(!f||!/^video\//.test(f.type||''))return Promise.resolve(f);
+    return sniff(f).then(function(hevc){
+      if(!hevc&&!(opt&&opt.force))return f;
+      showOv('الفيديو ده بصيغة HEVC (من الأيفون) وممكن يطلع أسود عند ناس كتير. بنحوّله لصيغة تشتغل عند الكل... سيبك على الصفحة');
+      return transcode(f).then(function(g){hideOv();toastM('اتحوّل الفيديو وجاهز للرفع ✅');return g},function(c){
+        hideOv();
+        var m=c==='long'?'الفيديو أطول من 90 ثانية ومش هينفع نحوّله هنا. قصّه أو سجّله بإعدادات "الأكثر توافقًا".':
+          'مقدرناش نحوّل الفيديو على جهازك. سجّله تاني بإعدادات الكاميرا "الأكثر توافقًا" (H.264) أو حوّله ثم ارفعه.';
+        toastM(m);return null});
+    });
+  };
+  /* مدخلات الملفات اللي في الصفحة (الرئيسية والشات): نمسك الاختيار قبل أي كود تاني */
+  document.addEventListener('change',function(e){
+    var i=e.target;if(!i||i.type!=='file'||i._xv)return;
+    var f=i.files&&i.files[0];if(!f||!/^video\//.test(f.type||''))return;
+    e.stopImmediatePropagation();
+    window.xvPrep(f).then(function(g){
+      if(!g){try{i.value=''}catch(x){}return}
+      if(g!==f){try{var dt=new DataTransfer();dt.items.add(g);i.files=dt.files}catch(x){}}
+      i._xv=1;i.dispatchEvent(new Event('change',{bubbles:true}));i._xv=0;
+    });
+  },true);
 })();
 
 </script>
@@ -4499,7 +4626,7 @@ function bind(){
   if(t.matches('[data-grole]')){const k=t.dataset.grole;const r=await rpcCall('gr_set_role',{p_gr:cur.gr,p_member:D.gm[k].uid,p_role:t.value});if(r.error){groupMembers();return}D.gm[k].role=t.value;if(DEMO)await putDoc('gm',k,D.gm[k]);toast('اتغير الدور');groupMembers()}
  },true);
 }
-function pickFile(cb){const i=document.createElement('input');i.type='file';i.accept='image/*,video/*';i.onchange=()=>{if(i.files&&i.files[0])cb(i.files[0])};i.click()}
+function pickFile(cb){const i=document.createElement('input');i.type='file';i.accept='image/*,video/*';i.onchange=()=>{if(i.files&&i.files[0]){const f=i.files[0];(window.xvPrep?window.xvPrep(f):Promise.resolve(f)).then(g=>{if(g)cb(g)})}};i.click()}
 
 
 /* ---------- دمج الرئيسية: منشورات الصفحات المتابَعة والجروبات المنضم إليها (v56) ---------- */
