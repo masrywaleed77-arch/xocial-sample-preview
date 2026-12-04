@@ -2281,16 +2281,17 @@ function vreqBoxHtml(kind,target){
   return '<div class="vreqbox"><button class="vreqb" data-vreq="'+kind+'" data-vt="'+esc(target)+'">اطلب توثيق '+lbl+'</button></div>';
  }catch(e){return ''}
 }
+function vreqMark(kind,target){try{const bs=[...document.querySelectorAll('[data-vreq]')].filter(x=>x.dataset.vreq===kind&&x.dataset.vt===target);bs.forEach(x=>{if(x.parentNode)x.parentNode.innerHTML='<span class="vreqp">طلب التوثيق قيد المراجعة</span>'})}catch(e){}}
 async function vreqAsk(kind,target){
  try{
   const key=vreqKey(kind,target);
   if(vreqState(key)==='pending'){toast('الطلب مرسل ومستني المراجعة');return}
   const id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   const row={id:id,target:key,kind:kind,uid:me.id,st:'pending',ts:Date.now()};
-  if(DEMO){VREQ[id]=row;toast('اتبعث طلب التوثيق (معاينة)');draw();return}
+  if(DEMO){VREQ[id]=row;toast('اتبعث طلب التوثيق (معاينة)');vreqMark(kind,target);draw();return}
   const r=await sb.from('vreq').insert({id:id,target:key,kind:kind,uid:me.id});
   if(r&&r.error){toast('تعذّر إرسال الطلب');return}
-  VREQ[id]=row;toast('اتبعث طلب التوثيق، وهيراجعه الأدمن');draw();
+  VREQ[id]=row;toast('اتبعث طلب التوثيق، وهيراجعه الأدمن');vreqMark(kind,target);draw();
  }catch(e){toast('تعذّر إرسال الطلب')}
 }
 async function vreqAct(id,approve){
