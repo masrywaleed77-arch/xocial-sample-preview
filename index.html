@@ -2716,9 +2716,9 @@ function invSheet(){
       var col='#'+((r.id||'').replace(/[^0-9a-f]/gi,'').slice(0,6)||'4f7cff');
       var face=av&&/^https?:/i.test(av)?'<img src="'+av.replace(/"/g,'')+'" alt="">':nmv.trim().charAt(0);
       var d=+(r.dist_km||0);
-      var dt=d<=0?'أقل من كيلومتر':arN(d)+' كم';
+      var dt=d<=0?'على بعد أقل من كيلومتر':'على بعد '+arN(d)+' كم';
       return '<div class="ncard"><div class="nav-w" style="background:'+col+'">'+face+'</div>'+
-        '<div class="ninfo"><div class="nname">'+nmv.replace(/</g,'&lt;')+'</div><div class="ndist">'+dt+' بعيد عنك</div></div>'+
+        '<div class="ninfo"><div class="nname">'+nmv.replace(/</g,'&lt;')+'</div><div class="ndist">'+dt+'</div></div>'+
         '<button class="nbtn" data-nm="'+r.id+'">ابعت رسالة</button></div>';
     }).join('');
     box.querySelectorAll('[data-nm]').forEach(function(b){
@@ -2756,7 +2756,7 @@ function invSheet(){
     busy=false;
     if(r.error){setMsg('حصلت مشكلة في تحميل القائمة. جرّب تاني بعد شوية.');paint([]);return}
     var rows=r.data||[];
-    setMsg(rows.length?'مسافات تقريبية بالكيلومتر، مش موقع دقيق.':'');
+    setMsg(rows.length?(arN(rows.length)+' أشخاص قريبين منك · مسافات تقريبية'):'');
     paint(rows);
   }
 
