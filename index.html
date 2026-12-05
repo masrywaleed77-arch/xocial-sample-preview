@@ -5018,6 +5018,8 @@ function tagLabel(tg,c){
 
   function render(){
     if(!$('#dirList'))return;
+    try{if(window.XPLACES&&window.XPLACES.length){window.XPLACES.forEach(function(_p){var _f=false;for(var _i=0;_i<PLACES.length;_i++)if(PLACES[_i].id===_p.id){_f=true;break}if(!_f)PLACES.push(_p)})}}catch(e){}
+
     var list=filtered();
     $('#dirCount').textContent=list.length?list.length+' مكان':'';
     var shown=list.slice(0,st.lim);$('#dirList').innerHTML=list.length?shown.map(card).join('')+(list.length>shown.length?'<button class="dirmore" id="dirMore">عرض المزيد ('+(list.length-shown.length)+')</button>':''):((st.cat!=='all'||st.city!=='all')&&!st.q?emptyFor(st.cat==='all'?'all':st.cat):
@@ -5206,6 +5208,7 @@ function tagLabel(tg,c){
   }
   function closeAdd(){var d=document.getElementById('ap');if(d){d.hidden=true;d.innerHTML=''}document.body.style.overflow=''}
 
+  try{window.__dirRender=render}catch(e){}
   var GOVQ=null,GOVI=0;
   function stepGov(){
     if(!GOVQ||GOVI>=GOVQ.length)return;
@@ -7184,9 +7187,9 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
   function pushPlace(r){
     try{
       var id='ps_'+r.id;
-      if(!window.PLACES) return;
-      for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===id) return;
-      PLACES.push({id:id,n:r.name,k:r.cat,c:r.gov,ad:r.addr,ph:r.phone,wa:r.wa,hr:r.hours,ds:r.about,im:(r.photos||[]),u:0,merchant:1});
+      window.XPLACES=window.XPLACES||[];
+      for(var i=0;i<window.XPLACES.length;i++) if(window.XPLACES[i].id===id) return;
+      window.XPLACES.push({id:id,n:r.name,k:r.cat,c:r.gov,ad:r.addr,ph:r.phone,wa:r.wa,hr:r.hours,ds:r.about,im:(r.photos||[]),u:0,merchant:1});
       try{ VFY.add('pl:'+id); }catch(e){}
     }catch(e){}
   }
@@ -7194,12 +7197,12 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
     try{
       if(isDemo()){
         (window.__PLMOCK_APPROVED||[]).forEach(pushPlace);
-        try{ if(typeof render==='function') render(); }catch(e){}
+        try{ if(typeof window.__dirRender==='function') window.__dirRender(); }catch(e){}
         return;
       }
       if(typeof sb==='undefined'||!sb||!sb.from) return;
       var r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos').eq('st','approved');
-      if(r&&!r.error&&r.data){ r.data.forEach(pushPlace); try{ if(typeof render==='function') render(); }catch(e){} }
+      if(r&&!r.error&&r.data){ r.data.forEach(pushPlace); try{ if(typeof window.__dirRender==='function') window.__dirRender(); }catch(e){} }
     }catch(e){}
   }
 
