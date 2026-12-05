@@ -5004,8 +5004,10 @@ window.__nf=function(){return {drop:NFD,bySrc:NFS,kept:PLACES.length}};
       if(q){var hay=norm(cityOf(p.c).t+' '+p.n+' '+catOf(p.k).t+' '+(p.tg||'')+' '+(p.ad||''));if(!tokHit(hay,q))return false}
       return true;
     });
-    if(st.sort==='cat')list.sort(function(a,b){var x=catOf(a.k).t,y=catOf(b.k).t;return x===y?a.n.localeCompare(b.n,'ar'):x.localeCompare(y,'ar')});
-    else list.sort(function(a,b){return a.n.localeCompare(b.n,'ar')});
+    list.sort(function(a,b){
+      var pa=a.pr?1:0,pb=b.pr?1:0; if(pa!==pb) return pb-pa;
+      if(st.sort==='cat'){var x=catOf(a.k).t,y=catOf(b.k).t;return x===y?a.n.localeCompare(b.n,'ar'):x.localeCompare(y,'ar')}
+      return a.n.localeCompare(b.n,'ar')});
     return list;
   }
 
@@ -5163,21 +5165,54 @@ function tagLabel(tg,c){
   /* ===== التقييمات (محلية) ===== */
   function revs(id){return lsGet('xdir_rev',{})[id]||[]}
   function stars(n){var h='';for(var i=1;i<=5;i++)h+='<span class="'+(i<=Math.round(n)?'on':'')+'">★</span>';return h}
+  function revList(p,cb){
+    var local=revs(p.id);
+    try{
+      if(typeof sb==='undefined'||!sb||!sb.from){cb(local,false);return}
+      sb.from('docs').select('id,data').eq('col','prt').eq('data->>pid',String(p.id)).limit(300).then(function(r){
+        if(r&&!r.error&&r.data){
+          var out=r.data.map(function(x){var d=x.data||{};return {r:+d.v||0,t:d.x||'',uid:d.uid||'',id:x.id}}).filter(function(x){return x.r>=1&&x.r<=5});
+          cb(out,true);
+        }else cb(local,false);
+      }).catch(function(){cb(local,false)});
+    }catch(e){cb(local,false)}
+  }
   function renderRev(p){
     var box=$('#ppRev');if(!box)return;
-    var list=revs(p.id),sum=0;list.forEach(function(r){sum+=r.r});
-    var avg=list.length?sum/list.length:0,pick=0;
+    box.innerHTML='<div class="rv"><div class="rvh"><b>التقييمات</b><small>بتحمّل…</small></div></div>';
+    revList(p,function(list,live){paintRev(p,list,live)});
+  }
+  function paintRev(p,list,live){
+    var box=$('#ppRev');if(!box)return;
+    var sum=0;list.forEach(function(r){sum+=r.r});
+    var avg=list.length?sum/list.length:0,pick=0,mine=null;
+    try{list.forEach(function(r){if(me&&me.id&&r.uid===me.id)mine=r})}catch(e){}
     box.innerHTML='<div class="rv"><div class="rvh"><b>التقييمات</b>'+(list.length?'<span class="rvavg"><i>★</i>'+avg.toFixed(1).replace(/\.0$/,'.0')+' <small>('+list.length+')</small></span>':'<small>لسه مفيش تقييمات</small>')+'</div>'+
-      '<div class="rvnote">التقييمات هنا محلية على جهازك للتجربة.</div>'+
+      (live?'<div class="rvnote">تقييمات حقيقية من زوار Xocial.</div>':'<div class="rvnote">التقييمات على جهازك بس (مش متصلة بالسيرفر دلوقتي).</div>')+
       list.slice().reverse().slice(0,5).map(function(r){return '<div class="rvi"><div class="rvs">'+stars(r.r)+'</div>'+(r.t?'<p>'+E(r.t)+'</p>':'')+'</div>'}).join('')+
       '<div class="rvform"><div class="rvpick" id="rvPick" role="radiogroup" aria-label="تقييمك">'+[1,2,3,4,5].map(function(i){return '<button type="button" data-v="'+i+'" aria-label="'+i+' من 5">★</button>'}).join('')+'</div>'+
-      '<textarea id="rvT" maxlength="140" rows="2" placeholder="رأيك في المكان (اختياري، 140 حرف)"></textarea>'+
-      '<button class="rvsend" id="rvSend" disabled>أضف تقييمك</button></div></div>';
+      '<textarea id="rvT" maxlength="140" rows="2" placeholder="رأيك في المكان (اختياري، 140 حرف)">'+(mine&&mine.t?E(mine.t):'')+'</textarea>'+
+      '<button class="rvsend" id="rvSend" disabled>'+(mine?'حدّث تقييمك':'أضف تقييمك')+'</button></div></div>';
     var btns=$$('#rvPick button');
+    if(mine)btns.forEach(function(b){b.classList.toggle('on',+b.dataset.v<=mine.r)});
     btns.forEach(function(b){b.onclick=function(){pick=+b.dataset.v;btns.forEach(function(x){x.classList.toggle('on',+x.dataset.v<=pick)});$('#rvSend').disabled=false}});
-    $('#rvSend').onclick=function(){
-      if(!pick)return;var all=lsGet('xdir_rev',{});(all[p.id]=all[p.id]||[]).push({r:pick,t:($('#rvT').value||'').trim().slice(0,140),ts:Date.now()});
-      lsSet('xdir_rev',all);renderRev(p);
+    $('#rvSend').onclick=async function(){
+      if(!pick)return;
+      var txt=($('#rvT').value||'').trim().slice(0,140);
+      if(!live||!me||!me.id||me.id==='local'){
+        var all=lsGet('xdir_rev',{});(all[p.id]=all[p.id]||[]).push({r:pick,t:txt,ts:Date.now()});lsSet('xdir_rev',all);renderRev(p);return;
+      }
+      var btn=$('#rvSend');btn.disabled=true;btn.textContent='بيتحفظ…';
+      try{
+        if(mine&&mine.id){
+          var u=await sb.from('docs').update({data:{pid:String(p.id),uid:me.id,v:pick,x:txt,ts:Date.now()}}).eq('id',mine.id);
+          if(u&&u.error)throw u.error;
+        }else{
+          var ins=await sb.from('docs').insert({col:'prt',id:rid(),ts:Date.now(),uid:me.id,data:{pid:String(p.id),uid:me.id,v:pick,x:txt,ts:Date.now()}});
+          if(ins&&ins.error)throw ins.error;
+        }
+        toast('تم حفظ تقييمك');renderRev(p);
+      }catch(e){btn.disabled=false;btn.textContent=mine?'حدّث تقييمك':'أضف تقييمك';toast('تعذّر حفظ التقييم: '+((e&&(e.message||e.code))||''))}
     };
   }
 
@@ -7229,8 +7264,10 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
       var id='ps_'+r.id;
       window.XPLACES=window.XPLACES||[];
       for(var i=0;i<window.XPLACES.length;i++) if(window.XPLACES[i].id===id) return;
-      window.XPLACES.push({id:id,n:r.name,k:r.cat,c:r.gov,ad:r.addr,ph:r.phone,wa:r.wa,hr:r.hours,ds:r.about,im:(r.photos||[]),u:0,merchant:1});
-      try{ VFY.add('pl:'+id); }catch(e){}
+      var _pu=r.promo_until?Date.parse(r.promo_until):0,_pp=String(r.plan||'free');
+      var _paid=(_pp==='pro'||_pp==='premium')&&(!_pu||_pu>Date.now());
+      window.XPLACES.push({id:id,n:r.name,k:r.cat,c:r.gov,ad:r.addr,ph:r.phone,wa:r.wa,hr:r.hours,ds:r.about,im:(r.photos||[]),u:0,merchant:1,pl:_pp,pr:_paid?1:0});
+      if(_paid){ try{ VFY.add('pl:'+id); }catch(e){} }
     }catch(e){}
   }
   async function mergeApproved(){
@@ -7241,7 +7278,8 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
         return;
       }
       if(typeof sb==='undefined'||!sb||!sb.from) return;
-      var r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos').eq('st','approved');
+      var r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos,plan,promo_until').eq('st','approved');
+      if(r&&r.error){ r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos').eq('st','approved'); }
       if(r&&!r.error&&r.data){ r.data.forEach(pushPlace); try{ if(typeof window.__dirRender==='function') window.__dirRender(); }catch(e){} }
     }catch(e){}
   }
@@ -7261,7 +7299,9 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
       if(!CURPL||String(CURPL).indexOf('ps_')!==0) return;
       var hero=document.querySelector('.pp-hname')||document.querySelector('#pg .pp-hname'); if(!hero) return;
       if(hero.querySelector('.mvb')) return;
-      var b=document.createElement('span'); b.className='mvb'; b.textContent='متجر موثّق';
+      var _pl=null; try{ (window.XPLACES||[]).forEach(function(x){ if(x.id===CURPL) _pl=x }); }catch(e){}
+      if(!_pl||!_pl.pr) return;
+      var b=document.createElement('span'); b.className='mvb'; b.textContent='متجر مميّز';
       hero.appendChild(b);
     }catch(e){}
   }
