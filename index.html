@@ -5229,8 +5229,12 @@ function tagLabel(tg,c){
       if(!me||!me.id||me.id==='local')return null;
       var res=await fetch(dataUrl);var blob=await res.blob();
       var path=me.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
-      var up=await sb.storage.from('places').upload(path,blob,{contentType:'image/jpeg',upsert:false});
-      if(up&&up.error)throw up.error;
+      var up=null;
+      for(var a=0;a<2;a++){
+        try{ up=await sb.storage.from('places').upload(path,blob,{contentType:'image/jpeg',upsert:true}); if(up&&!up.error)break; }catch(e){ up=null }
+        await new Promise(function(r){setTimeout(r,700)});
+      }
+      if(!up||up.error)throw (up&&up.error)||new Error('upload_failed');
       var pub=sb.storage.from('places').getPublicUrl(path);
       return (pub&&pub.data&&pub.data.publicUrl)||null;
     }catch(e){return null}
