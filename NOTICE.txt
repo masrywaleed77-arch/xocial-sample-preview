@@ -1,0 +1,35 @@
+Xocial — دليل الأماكن / Places directory
+=======================================
+
+This product includes place data derived from the following sources.
+
+OpenStreetMap
+-------------
+© OpenStreetMap contributors. Available under the Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+The OpenStreetMap-derived records are kept separate from the Overture-derived
+records (each record carries its own source tag: "osm" or "ov").
+
+Overture Maps Foundation — Places theme
+---------------------------------------
+Data from Overture Maps Foundation. The Places theme is distributed under
+CDLA-Permissive-2.0, with some sources under their own terms (see below).
+https://overturemaps.org/
+Underlying datasets present in this distribution: Meta, Microsoft, Uberall,
+PinMeTo, BrightQuery, DAC, Krick, OpenTravel Alliance, Birdeye, RenderSEO,
+AllThePlaces, Foursquare.
+
+Foursquare
+----------
+Data from Foursquare. Copyright 2024 Foursquare Labs, Inc. All rights reserved.
+Available under Apache 2.0. Foursquare data was transformed to the Overture
+schema. Changed: 2026-03-18.
+A copy of the Apache License 2.0 is included in LICENSE-APACHE-2.0.txt.
+Foursquare-derived records in this distribution: 8 records in the Sharqia
+(الشرقية) governorate file set.
+
+Modifications
+-------------
+Records were filtered by geographic bounding box, reduced to the fields used by
+the application (name, category, address, phone, website, coordinates), and
+split into per-governorate JavaScript files. No other transformation was applied.
