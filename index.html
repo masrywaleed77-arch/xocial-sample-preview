@@ -2096,6 +2096,12 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <section class="view" id="v-friends" hidden></section>
 <section class="view" id="v-notifs" hidden></section>
   <section class="view" id="v-vreq" hidden></section>
+<section class="view" id="v-near" hidden>
+  <div class="nhead"><h2>أشخاص بالقرب منك</h2><p>بتشوف اللي فعّلوا مشاركة موقعهم حواليك. المسافة تقريبية بالكيلومتر، ومفيش أي حد بيشوف موقعك الدقيق.</p></div>
+  <label class="nsw"><input type="checkbox" id="nOn"><span class="ntrack"><span class="nknob"></span></span><span class="ntxt">أظهرني للي قريبين مني</span></label>
+  <div id="nMsg" class="nmsg"></div>
+  <div id="nList" class="nlist"></div>
+</section>
 <section class="view" id="v-profile" hidden>
   <div class="pf2">
     <div class="cover"><button class="btn g" id="pback" hidden>→ رجوع</button><button id="cvBtn" aria-label="تغيير الغلاف" hidden><svg class="si"><use href="#i-image"/></svg></button><input type="file" id="cvFile" accept="image/jpeg,image/png,image/webp" hidden></div>
@@ -2140,6 +2146,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
   <button data-t="dir"><svg class="si"><use href="#i-compass"/></svg><small>أماكن</small></button>
   <button data-t="pages"><svg class="si"><use href="#i-flag"/></svg><small>صفحات</small></button>
   <button data-t="groups"><svg class="si"><use href="#i-users"/></svg><small>جروبات</small></button>
+  <button data-t="near"><svg class="si"><use href="#i-compass"/></svg><small>بالقرب مني</small></button>
   <button data-t="profile"><svg class="si"><use href="#i-user"/></svg><small>حسابي</small></button>
 </nav>
 
@@ -2667,6 +2674,115 @@ function invSheet(){
     }catch(e){}
   })();
 }
+/* ===== أشخاص بالقرب منك ===== */
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function arN(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
+  function el(id){return document.getElementById(id)}
+  var busy=false;
+
+  var st=document.createElement('style');
+  st.textContent = [
+    '#v-near{padding:10px 12px 90px}',
+    '.nhead h2{margin:6px 2px 4px;font-size:19px;color:var(--tx)}',
+    '.nhead p{margin:0 2px 14px;font-size:12.5px;line-height:1.7;color:var(--tx2)}',
+    '.nsw{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}',
+    '.nsw input{position:absolute;opacity:0;width:0;height:0}',
+    '.ntrack{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;flex:0 0 auto;transition:background .18s}',
+    '.nknob{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .18s}',
+    '.nsw input:checked + .ntrack{background:#22c55e}',
+    '.nsw input:checked + .ntrack .nknob{transform:translateX(-18px)}',
+    '.ntxt{font-size:14px;color:var(--tx);font-weight:600}',
+    '.nmsg{font-size:12.5px;line-height:1.7;color:var(--tx2);margin:12px 2px 4px;min-height:18px}',
+    '.nlist{display:flex;flex-direction:column;gap:10px;margin-top:10px}',
+    '.ncard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}',
+    '.nav-w{width:46px;height:46px;border-radius:50%;flex:0 0 auto;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff}',
+    '.nav-w img{width:100%;height:100%;object-fit:cover}',
+    '.ninfo{flex:1 1 auto;min-width:0}',
+    '.nname{font-size:14.5px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.ndist{font-size:12px;color:var(--tx2);margin-top:2px}',
+    '.nbtn{border:0;border-radius:12px;padding:9px 13px;font:inherit;font-size:13px;font-weight:600;color:#fff;background:var(--bl,#4f7cff);cursor:pointer;flex:0 0 auto}',
+    '.nempty{text-align:center;color:var(--tx2);font-size:13px;line-height:1.8;padding:26px 10px}'
+  ].join('\n');
+  document.head.appendChild(st);
+
+  function setMsg(t){var m=el('nMsg');if(m)m.textContent=t||''}
+
+  function paint(rows){
+    var box=el('nList'); if(!box)return;
+    if(!rows||!rows.length){box.innerHTML='<div class="nempty">مفيش حد قريب منك دلوقتي.<br>كل ما ناس أكتر تفعّل المشاركة، هيظهروا هنا.</div>';return}
+    box.innerHTML=rows.map(function(r){
+      var nmv=(r.name||'مستخدم'), av=r.avatar||'';
+      var col='#'+((r.id||'').replace(/[^0-9a-f]/gi,'').slice(0,6)||'4f7cff');
+      var face=av&&/^https?:/i.test(av)?'<img src="'+av.replace(/"/g,'')+'" alt="">':nmv.trim().charAt(0);
+      var d=+(r.dist_km||0);
+      var dt=d<=0?'أقل من كيلومتر':arN(d)+' كم';
+      return '<div class="ncard"><div class="nav-w" style="background:'+col+'">'+face+'</div>'+
+        '<div class="ninfo"><div class="nname">'+nmv.replace(/</g,'&lt;')+'</div><div class="ndist">'+dt+' بعيد عنك</div></div>'+
+        '<button class="nbtn" data-nm="'+r.id+'">ابعت رسالة</button></div>';
+    }).join('');
+    box.querySelectorAll('[data-nm]').forEach(function(b){
+      b.addEventListener('click',function(){ try{openChatWith(b.getAttribute('data-nm'))}catch(e){} });
+    });
+  }
+
+  function here(){
+    return new Promise(function(res,rej){
+      if(!navigator.geolocation)return rej(new Error('nogps'));
+      navigator.geolocation.getCurrentPosition(function(p){
+        res({lat:Math.round(p.coords.latitude*100), lng:Math.round(p.coords.longitude*100)});
+      }, function(e){rej(e)}, {enableHighAccuracy:false, timeout:9000, maximumAge:600000});
+    });
+  }
+
+  async function load(){
+    if(busy)return; busy=true;
+    var on=el('nOn');
+    if(typeof sb==='undefined'||!sb||typeof me==='undefined'||!me){busy=false;setMsg('سجّل دخول الأول عشان تشوف اللي حواليك.');paint([]);return}
+    if(!on||!on.checked){busy=false;setMsg('المشاركة متوقفة. فعّلها عشان تشوف اللي قريبين منك وتظهر لهم.');paint([]);return}
+    setMsg('بنجيب موقعك التقريبي…');
+    var pos;
+    try{ pos=await here(); }
+    catch(e){
+      busy=false;
+      setMsg(e&&e.code===1?'إذن الموقع مقفول. افتحه من إعدادات المتصفح عشان الخاصية تشتغل.':'مش قادرين نجيب موقعك دلوقتي. جرّب تاني.');
+      paint([]); return;
+    }
+    try{
+      await sb.from('nearby_optin').upsert({user_id:me.id, lat_c:pos.lat, lng_c:pos.lng, active:true});
+    }catch(e){}
+    setMsg('بندوّر على اللي قريبين منك…');
+    var r=await sb.rpc('nearby_users',{p_lat_c:pos.lat, p_lng_c:pos.lng});
+    busy=false;
+    if(r.error){setMsg('حصلت مشكلة في تحميل القائمة. جرّب تاني بعد شوية.');paint([]);return}
+    var rows=r.data||[];
+    setMsg(rows.length?'مسافات تقريبية بالكيلومتر، مش موقع دقيق.':'');
+    paint(rows);
+  }
+
+  async function off(){
+    paint([]);
+    setMsg('المشاركة متوقفة. مش هتظهر لحد، ومش هتشوف القائمة.');
+    try{ if(typeof sb!=='undefined'&&sb&&typeof me!=='undefined'&&me) await sb.from('nearby_optin').update({active:false}).eq('user_id',me.id); }catch(e){}
+  }
+
+  function init(){
+    var on=el('nOn'); if(!on)return;
+    try{ on.checked = localStorage.getItem('xnear')==='1'; }catch(e){}
+    on.addEventListener('change',function(){
+      try{localStorage.setItem('xnear', on.checked?'1':'0')}catch(e){}
+      if(on.checked) load(); else off();
+    });
+    var nb=document.querySelector('nav button[data-t="near"]');
+    if(nb) nb.addEventListener('click',function(){ if(on.checked) load(); else load(); });
+    if(on.checked) load(); else setMsg('المشاركة متوقفة. فعّلها عشان تشوف اللي قريبين منك وتظهر لهم.');
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else setTimeout(init,600);
+  window.__nearLoad=load;
+})();
+
 async function shareApp(){const url=location.protocol.startsWith('http')?location.origin+location.pathname:'';if(!url){toast('افتح التطبيق من رابطه على الإنترنت عشان تقدر تدعو أصحابك');return}
  const text='أنا بستخدم Xocial، شبكة اجتماعية عربية. انضم لي:';snd('share');
  if(navigator.share){try{await navigator.share({title:'Xocial',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
