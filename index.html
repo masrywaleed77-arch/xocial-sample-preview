@@ -4775,7 +4775,7 @@ window.XV=xvOpen; /* للاختبار */
   function render(){
     if(!$('#dirList'))return;
     var list=filtered();
-    $('#dirCount').textContent=list.length?list.length+' مكان موثّق من أدلة عامة':'';
+    $('#dirCount').textContent=list.length?list.length+' مكان':'';
     var shown=list.slice(0,st.lim);$('#dirList').innerHTML=list.length?shown.map(card).join('')+(list.length>shown.length?'<button class="dirmore" id="dirMore">عرض المزيد ('+(list.length-shown.length)+')</button>':''):((st.cat!=='all'||st.city!=='all')&&!st.q?emptyFor(st.cat==='all'?'all':st.cat):
       '<div class="dirempty"><b>مفيش نتايج</b>جرّب كلمة تانية أو اختار فئة مختلفة.</div>');
     renderChips();
@@ -4796,7 +4796,7 @@ window.XV=xvOpen; /* للاختبار */
           '<div class="dirtools">'+
             '<div class="dirsort" id="dirSort"><button data-s="name" class="on">بالاسم</button><button data-s="cat">بالفئة</button></div>'+
           '</div>'+
-          '<div class="dirnote">بيانات من دليل فاقوس بإذن مكتوب، ومن OpenStreetMap © المساهمين في OpenStreetMap — رخصة ODbL. كل مكان ليه لينك مصدره، والبيانات محتاجة تأكيد ميداني.</div>'+
+          
         '</div>'+
         '<div class="dircount" id="dirCount"></div>'+
         '<div class="dirlist" id="dirList"></div>';
@@ -4806,7 +4806,7 @@ window.XV=xvOpen; /* للاختبار */
       var d=addSheet();
       d.innerHTML='<div class="ap-top"><button class="pp-back2" id="srcBack" aria-label="رجوع"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><b>مصادر البيانات</b></div>'+
         '<div class="ap-scroll" style="padding:14px 16px;font-size:13.5px;line-height:1.95;color:var(--tx2,#94a3b8)">'+
-        '<b style="color:var(--tx,#e5e7eb)">© المساهمين في OpenStreetMap</b><br>بيانات الأماكن من OpenStreetMap تحت رخصة ODbL. '+
+        '<b style="color:var(--tx,#e5e7eb)">دليل فاقوس</b><br>أماكن من دليل فاقوس بإذن مكتوب من صاحب الدليل.<br><br>'+'<b style="color:var(--tx,#e5e7eb)">© المساهمين في OpenStreetMap</b><br>بيانات الأماكن من OpenStreetMap تحت رخصة ODbL. '+
         '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">التفاصيل</a><br><br>'+
         '<b style="color:var(--tx,#e5e7eb)">Overture Maps</b><br>بيانات أماكن إضافية من Overture Maps Foundation تحت رخصة CDLA-Permissive-2.0 و Apache-2.0، '+
         'ومصادرها: Meta، Microsoft، BrightQuery، Uberall، PinMeTo، DAC، Krick، OpenTravel، Birdeye، RenderSEO. '+
@@ -4961,10 +4961,22 @@ window.XV=xvOpen; /* للاختبار */
   }
   function closeAdd(){var d=document.getElementById('ap');if(d){d.hidden=true;d.innerHTML=''}document.body.style.overflow=''}
 
+  var GOVQ=null,GOVI=0;
+  function stepGov(){
+    if(!GOVQ||GOVI>=GOVQ.length)return;
+    var code=GOVQ[GOVI++];
+    try{loadGov(code)}catch(e){}
+    setTimeout(stepGov,300);
+  }
+  function loadAllGovs(){
+    if(GOVQ)return;
+    try{GOVQ=Object.keys(GOVN||{})}catch(e){GOVQ=[]}
+    GOVI=0;stepGov();
+  }
   var og=window.go;
   window.go=function(t,k){
     var r=og?og.apply(this,arguments):undefined;
-    if(t==='dir'){build();}
+    if(t==='dir'){build();loadAllGovs();}
     return r;
   };
   window.dirOpen=function(){if(window.go)window.go('dir')};
