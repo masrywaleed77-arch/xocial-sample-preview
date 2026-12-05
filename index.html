@@ -5019,7 +5019,6 @@ function tagLabel(tg,c){
   function render(){
     if(!$('#dirList'))return;
     try{if(window.XPLACES&&window.XPLACES.length){window.XPLACES.forEach(function(_p){var _f=false;for(var _i=0;_i<PLACES.length;_i++)if(PLACES[_i].id===_p.id){_f=true;break}if(!_f)PLACES.push(_p)})}}catch(e){}
-
     var list=filtered();
     $('#dirCount').textContent=list.length?list.length+' مكان':'';
     var shown=list.slice(0,st.lim);$('#dirList').innerHTML=list.length?shown.map(card).join('')+(list.length>shown.length?'<button class="dirmore" id="dirMore">عرض المزيد ('+(list.length-shown.length)+')</button>':''):((st.cat!=='all'||st.city!=='all')&&!st.q?emptyFor(st.cat==='all'?'all':st.cat):
@@ -7179,7 +7178,8 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
     '.mphotos img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}',
     '.aph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}',
     '.aph b{font-size:14px;color:var(--tx)}',
-    '.apend{font-size:12px;color:var(--tx2)}'
+    '.apend{font-size:12px;color:var(--tx2)}',
+    '.mvb{display:inline-block;margin-inline-start:6px;font-size:10.5px;font-weight:700;color:#0b1220;background:linear-gradient(90deg,#5eead4,#60a5fa);border-radius:999px;padding:2px 8px;vertical-align:middle}'
   ].join('\n');
   document.head.appendChild(st);
 
@@ -7215,16 +7215,24 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
       sb.rpc('place_hit',{p_id:String(pid).replace(/^ps_/,''),p_kind:kind});
     }catch(e){}
   }
-  function hookPlace(){
+  function injectPill(){
     try{
-      if(typeof window.openPlace==='function'&&!window.openPlace.__plhooked){
-        var orig=window.openPlace;
-        var wrapped=function(id){ CURPL=id; hit(String(id).replace(/^ps_/,''),'view'); return orig.apply(this,arguments); };
-        wrapped.__plhooked=1; window.openPlace=wrapped;
-      }
+      if(!CURPL||String(CURPL).indexOf('ps_')!==0) return;
+      var hero=document.querySelector('#pg .pp-hname'); if(!hero) return;
+      if(hero.querySelector('.mvb')) return;
+      var b=document.createElement('span'); b.className='mvb'; b.textContent='متجر موثّق';
+      hero.appendChild(b);
     }catch(e){}
+  }
+  function hookPlace(){
     document.addEventListener('click',function(e){
-      var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"],a[href*="wa.me"]'):null;
+      var card=e.target&&e.target.closest?e.target.closest('#dirList .dircard, .xsrp-i'):null;
+      if(card){
+        var pid=card.dataset.p||card.dataset.pid;
+        if(pid){ CURPL=pid; hit(String(pid).replace(/^ps_/,''),'view'); setTimeout(injectPill,450); setTimeout(injectPill,1200); }
+        return;
+      }
+      var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"],a[href*="wa.me"],button[data-ppcall],button[data-ppwa]'):null;
       if(!a||!CURPL) return;
       hit(String(CURPL).replace(/^ps_/,''),'click');
     },true);
