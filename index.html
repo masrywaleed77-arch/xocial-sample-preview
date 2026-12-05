@@ -7288,7 +7288,13 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
     try{
       var id='ps_'+r.id;
       window.XPLACES=window.XPLACES||[];
-      for(var i=0;i<window.XPLACES.length;i++) if(window.XPLACES[i].id===id) return;
+      for(var i=0;i<window.XPLACES.length;i++) if(window.XPLACES[i].id===id){
+        var _e=window.XPLACES[i],_pu0=r.promo_until?Date.parse(r.promo_until):0,_pp0=String(r.plan||'free');
+        _e.n=r.name;_e.k=r.cat;_e.c=r.gov;_e.ad=r.addr;_e.ph=r.phone;_e.wa=r.wa;_e.hr=r.hours;_e.ds=r.about;_e.im=(r.photos||[]);
+        _e.pl=_pp0;_e.pr=((_pp0==='pro'||_pp0==='premium')&&(!_pu0||_pu0>Date.now()))?1:0;
+        try{ if(_e.pr) VFY.add('pl:'+id); else VFY.delete('pl:'+id); }catch(x){}
+        return;
+      }
       var _pu=r.promo_until?Date.parse(r.promo_until):0,_pp=String(r.plan||'free');
       var _paid=(_pp==='pro'||_pp==='premium')&&(!_pu||_pu>Date.now());
       window.XPLACES.push({id:id,n:r.name,k:r.cat,c:r.gov,ad:r.addr,ph:r.phone,wa:r.wa,hr:r.hours,ds:r.about,im:(r.photos||[]),u:0,merchant:1,pl:_pp,pr:_paid?1:0});
@@ -7458,7 +7464,7 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
   }
 
   /* ---------- admin: places review ---------- */
-  var AREV=[], ALIST=null;
+  var AREV=[], ALIST=null, APD=[];
   function paintAdmin(){
     var w=el('pgB'); if(!w) return;
     var rows=AREV.map(function(r){
@@ -7473,9 +7479,27 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
         '<div class="mpbtns"><button class="pri" data-pok="'+E(r.id)+'">موافقة ونشر</button><button data-prj="'+E(r.id)+'">رفض</button></div>'+
       '</div>';
     }).join('');
+    var paidRows=APD.map(function(r){
+      var _pu=r.promo_until?Date.parse(r.promo_until):0;
+      var isPaid=(r.plan==='pro'||r.plan==='premium')&&(!_pu||_pu>Date.now());
+      var until=_pu?new Date(_pu).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}):'';
+      return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">'+
+        '<b style="font-size:13.5px">'+E(r.name)+'</b>'+
+        (isPaid?'<span class="mpst" style="background:#5eead4;color:#0b1220">مدفوع</span>':'<span class="mpst">مجاني</span>')+'</div>'+
+        '<div style="font-size:12px;color:var(--tx2);margin-top:6px">'+(isPaid?('مدفوع لحد '+until):'مش مدفوع')+'</div>'+
+        '<div class="mpbtns" style="flex-wrap:wrap;gap:8px">'+
+          '<select data-pdur="'+E(r.id)+'" class="srq" style="max-width:110px"><option value="30">٣٠ يوم</option><option value="90">٩٠ يوم</option><option value="365">سنة</option></select>'+
+          '<button class="pri" data-ppay="'+E(r.id)+'">'+(isPaid?'جدّد':'فعّل الدفع')+'</button>'+
+          (isPaid?'<button data-punpay="'+E(r.id)+'">شيل الدفع</button>':'')+
+        '</div></div>';
+    }).join('');
     w.innerHTML='<div class="card"><b>المحتوى</b><div class="ntabs" style="padding:8px 0 0"><button>الكل</button><button>منشورات</button><button>تعليقات</button><button class="on" data-admk="places">أماكن</button></div></div>'+
       '<div class="card"><b>أماكن مستنية المراجعة</b><div style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.7">كل مكان بيوافق عليه بيظهر في الدليل فورًا وعليه شارة «متجر موثّق».</div></div>'+
-      (rows||'<div class="mpempty">مفيش أماكن مستنية المراجعة.</div>');
+      (rows||'<div class="mpempty">مفيش أماكن مستنية المراجعة.</div>')+
+      '<div class="card"><b>الأماكن المنشورة والدفع</b><div style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.7">المكان المدفوع بيظهر أول واحد في الدليل وعليه شارة «متجر مميّز» لحد التاريخ اللي تحدده.</div></div>'+
+      (paidRows||'<div class="mpempty">مفيش أماكن منشورة لسه.</div>');
+    w.querySelectorAll('[data-ppay]').forEach(function(b){b.onclick=function(){setPaid(b.getAttribute('data-ppay'),true)}});
+    w.querySelectorAll('[data-punpay]').forEach(function(b){b.onclick=function(){setPaid(b.getAttribute('data-punpay'),false)}});
     w.querySelectorAll('[data-pok]').forEach(function(b){b.onclick=function(){review(b.getAttribute('data-pok'),true)}});
     w.querySelectorAll('[data-prj]').forEach(function(b){b.onclick=function(){review(b.getAttribute('data-prj'),false)}});
   }
@@ -7503,12 +7527,33 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
       paintAdmin(); if(typeof toast==='function') toast(ok?'اتنشر في الدليل ✓':'اترفض');
     }catch(e){}
   }
+  async function setPaid(id,on){
+    var sel=document.querySelector('[data-pdur="'+id+'"]');
+    var days=sel?+sel.value:30;
+    var until=on?new Date(Date.now()+days*86400000).toISOString():null;
+    var patch=on?{plan:'premium',promo_until:until}:{plan:'free',promo_until:null};
+    if(isDemo()){
+      for(var i=0;i<APD.length;i++) if(String(APD[i].id)===String(id)){ APD[i].plan=patch.plan; APD[i].promo_until=patch.promo_until }
+      paintAdmin(); if(typeof toast==='function') toast(on?'اتفعّل الدفع ✓':'اتشال الدفع');
+      try{ mergeApproved(); if(typeof render==='function') render(); }catch(e){}
+      return;
+    }
+    try{
+      var r=await sb.from('place_subs').update(patch).eq('id',id);
+      if(r&&r.error){ if(typeof toast==='function') toast('تعذّر الحفظ: '+((r.error&&r.error.message)||'')); return; }
+      if(typeof toast==='function') toast(on?('الدفع اتفعّل لحد '+new Date(until).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})):'اتشال الدفع');
+      await loadAdmin();
+      try{ await mergeApproved(); if(typeof render==='function') render(); }catch(e){}
+    }catch(e){ if(typeof toast==='function') toast('تعذّر الحفظ'); }
+  }
   async function loadAdmin(){
     try{
       if(isDemo()){ AREV=(window.__PLMOCK_REVIEW||[]).slice(); paintAdmin(); return; }
       if(typeof sb==='undefined'||!sb||!sb.from) return;
       var r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos,st,created_at').eq('st','pending').order('created_at',{ascending:true});
       if(r&&!r.error) AREV=r.data||[];
+      var q=await sb.from('place_subs').select('id,name,cat,gov,plan,promo_until,st,created_at').eq('st','approved').order('created_at',{ascending:false}).limit(100);
+      if(q&&!q.error) APD=q.data||[]; else { var q2=await sb.from('place_subs').select('id,name,cat,gov,st,created_at').eq('st','approved').order('created_at',{ascending:false}).limit(100); if(q2&&!q2.error) APD=q2.data||[]; }
       paintAdmin();
     }catch(e){}
   }
