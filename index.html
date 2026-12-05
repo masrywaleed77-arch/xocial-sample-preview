@@ -4785,13 +4785,34 @@ window.__nf=function(){return {drop:NFD,bySrc:NFS,kept:PLACES.length}};
     return list;
   }
 
-  function card(p){
+  /* اسم الفئة بالعربي بدل التاج الخام (amenity=bus_station ...) */
+var TAGAR={bus_station:'موقف أتوبيس',bus_stop:'موقف أتوبيس',taxi:'موقف تاكسي',parking:'جراج',apartment:'شقق فندقية',apartments:'شقق فندقية',car_repair:'ورشة سيارات',repair:'ورشة',workshop:'ورشة',tyres:'محل كاوتش',car_wash:'مغسلة سيارات',car_parts:'قطع غيار سيارات',car_dealer:'معرض سيارات',
+restaurant:'مطعم',fast_food_restaurant:'مطعم وجبات سريعة',food_court:'فود كورت',food_truck:'عربية أكل',cafe:'كافيه',coffee_shop:'كافيه',coffee:'كافيه',juice_bar:'عصير',tea_room:'قهوة',bar:'بار',nightclub:'نايت كلوب',bakery:'مخبز',butcher:'جزار',fishmonger:'بائع سمك',greengrocer:'خضار',kiosk:'كشك',market:'سوق',supermarket:'سوبر ماركت',grocery_store:'بقالة',convenience_store:'بقالة',department_store:'مول',shopping:'مركز تجاري',
+pharmacy:'صيدلية',drugstore:'صيدلية',hospital:'مستشفى',clinic:'عيادة',doctors_office:'عيادة',medical_clinic:'عيادة',dental_clinic:'عيادة أسنان',dentist:'دكتور أسنان',doctor:'دكتور',veterinarian:'طبيب بيطري',optometrist:'نظارات',laboratory:'معمل',health_and_medical:'خدمات طبية',nursing_home:'دار رعاية',social_facility:'دار رعاية',
+school:'مدرسة',preschool:'حضانة',kindergarten:'حضانة',college_university:'جامعة',university:'جامعة',college:'كلية',library:'مكتبة عامة',driving_school:'مدرسة سواقة',language_school:'مدرسة لغات',education:'تعليم',training:'مركز تدريب',research:'معهد',
+mosque:'مسجد',church:'كنيسة',place_of_worship:'دار عبادة',
+hotel:'فندق',motel:'موتيل',guest_house:'بيت ضيافة',hostel:'هوستل',resort:'منتجع',chalet:'شاليه',campsite:'كامب',
+gas_station:'بنزينة',fuel:'بنزينة',charging_station:'شاحن كهرباء',atm:'ماكينة صراف',bank:'بنك',post_office:'مكتب بريد',police_station:'قسم شرطة',fire_station:'مطافي',city_hall:'مبنى حكومي',government_office:'مكتب حكومي',courthouse:'محكمة',embassy:'سفارة',public_and_government_association:'هيئة حكومية',
+gym:'جيم',fitness_center:'جيم',swimming_pool:'حمام سباحة',park:'حديقة',playground:'ملعب أطفال',museum:'متحف',movie_theater:'سينما',stadium:'استاد',sports_complex:'مركز رياضي',amusement_park:'مدينة ملاهي',theme_park:'مدينة ملاهي',zoo:'حديقة حيوان',attraction:'مكان جذاب',viewpoint:'مكان مشاهدة',leisure:'ترفيه',
+beauty_salon:'صالون تجميل',hair_salon:'صالون',barber:'حلاق',spa:'سبا',laundry:'مغسلة',tailor:'ترزي',plumber:'سباك',electrician:'كهربائي',painter:'نقاش',locksmith:'صنايعي أقفال',contractor:'مقاول',real_estate_service:'مكتب عقارات',travel_service:'مكتب سفريات',lawyer:'محامي',accountant:'محاسب',insurance_agency:'تأمين',courier:'شحن',storage:'مخزن',professional_service:'خدمات',event_service:'تنظيم مناسبات',party_and_event_planning:'تنظيم مناسبات',service:'خدمات',
+clothing_store:'محل ملابس',womens_clothing_store:'محل ملابس حريمي',mens_clothing_store:'محل ملابس رجالي',shoe_store:'محل أحذية',jewelry_store:'محل مجوهرات',furniture_store:'محل أثاث',electronics_store:'محل إلكترونيات',mobile_phone_store:'محل موبايلات',hardware_store:'محل أدوات',book_store:'مكتبة',florist:'محل زهور',toy_store:'محل ألعاب',gift_shop:'محل هدايا',cosmetics_store:'محل كوزمتيك',home_goods_store:'أدوات منزلية',sporting_goods_store:'أدوات رياضية',pet_store:'مستلزمات حيوانات',store:'متجر',shop:'محل'};
+function tagLabel(tg,c){
+  if(!tg)return '';
+  var v=String(tg).toLowerCase().trim();
+  if(v.indexOf('=')>-1)v=v.split('=').pop().trim();
+  v=v.replace(/\s+/g,'_');
+  var out=TAGAR[v]||'';
+  if(!out)return '';
+  if(c&&out===c.t)return '';
+  return out;
+}
+   function card(p){
     var c=catOf(p.k);
     return '<button class="dircard" data-p="'+E(p.id)+'" style="--c:'+c.c+'">'+
       '<div class="dcph"'+(p.im&&p.im[0]?' style="background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55)),url('+E(p.im[0])+');background-size:cover;background-position:center"':'')+'>'+(p.im&&p.im[0]?'':'<span class="dcmono">'+E(mono(p))+'</span>')+
         '<span class="dcbadge"><i></i>'+E(c.t)+'</span>'+(p.u?'<span class="dcpend">بانتظار المراجعة</span>':'')+'</div>'+
       '<div class="dcb"><b>'+E(p.n)+(window.vbPl?window.vbPl(p.id):'')+'</b>'+
-        (p.tg?'<div class="dcmeta"><span class="dctag">'+E(p.tg)+'</span></div>':'')+
+        (tagLabel(p.tg,c)?'<div class="dcmeta"><span class="dctag">'+E(tagLabel(p.tg,c))+'</span></div>':'')+
         '<small>'+E(cityOf(p.c).t)+(p.ad?' · '+E(p.ad):' · العنوان مش متاح')+'</small></div></button>';
   }
 
@@ -4883,7 +4904,7 @@ window.__nf=function(){return {drop:NFD,bySrc:NFS,kept:PLACES.length}};
       '<div class="pp-scroll">'+
         '<div class="pp-hero" style="--c:'+c.c+'"><span class="ppmono">'+E(mono(p))+'</span>'+
           '<button class="pp-back" id="ppBack" aria-label="رجوع"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'+
-          '<div class="pp-hname"><b>'+E(p.n)+(window.vbPl?window.vbPl(p.id,20):'')+'</b><span><i></i>'+E(c.t)+(p.tg?' · '+E(p.tg):'')+'</span></div>'+
+          '<div class="pp-hname"><b>'+E(p.n)+(window.vbPl?window.vbPl(p.id,20):'')+'</b><span><i></i>'+E(c.t)+(tagLabel(p.tg,catOf(p.k))?' · '+E(tagLabel(p.tg,catOf(p.k))):'')+'</span></div>'+
         '</div>'+
         '<div class="pp-body">'+
           '<div class="pp-stats">'+
