@@ -5169,12 +5169,16 @@ function tagLabel(tg,c){
     var local=revs(p.id);
     try{
       if(typeof sb==='undefined'||!sb||!sb.from){cb(local,false);return}
-      sb.from('docs').select('id,data').eq('col','prt').eq('data->>pid',String(p.id)).limit(300).then(function(r){
+      var pid=String(p.id);
+      var done=false; function fin(list,live){ if(done)return; done=true; cb(list,live); }
+      setTimeout(function(){ fin(local,false) },7000);
+      sb.from('docs').select('id,data').eq('col','prt').limit(1000).then(function(r){
         if(r&&!r.error&&r.data){
-          var out=r.data.map(function(x){var d=x.data||{};return {r:+d.v||0,t:d.x||'',uid:d.uid||'',id:x.id}}).filter(function(x){return x.r>=1&&x.r<=5});
-          cb(out,true);
-        }else cb(local,false);
-      }).catch(function(){cb(local,false)});
+          var out=r.data.map(function(x){var d=x.data||{};return {r:+d.v||0,t:d.x||'',uid:d.uid||'',id:x.id,pid:String(d.pid||'')}})
+                        .filter(function(x){return x.pid===pid&&x.r>=1&&x.r<=5});
+          fin(out,true);
+        }else fin(local,false);
+      }).catch(function(){fin(local,false)});
     }catch(e){cb(local,false)}
   }
   function renderRev(p){
