@@ -2507,7 +2507,7 @@ let AM='login';
 function authErr(e){const s=String((e&&e.message)||e);if(/invalid login/i.test(s))return 'البريد أو كلمة المرور غير صحيحة.';if(/not confirmed/i.test(s))return 'لازم تأكد بريدك الأول (افتح رسالة التأكيد).';if(/already registered/i.test(s))return 'البريد ده مسجّل قبل كده.';if(/disabled/i.test(s))return 'التسجيل بالبريد غير مفعّل في إعدادات Supabase حاليًا.';if(/rate limit/i.test(s))return 'محاولات كتير، استنى شوية وجرّب تاني.';return 'تعذّر: '+s}
 function setAM(m){AM=m;$('#aName').hidden=m!=='reg';$('#aGo').textContent=m==='reg'?'إنشاء الحساب':'تسجيل الدخول';$('#aLogin').classList.toggle('on',m==='login');$('#aReg').classList.toggle('on',m==='reg');$('#aMsg').textContent=''}
 async function authGo(){const em=$('#aEmail').value.trim(),pw=$('#aPwd').value,m=$('#aMsg');m.textContent='';if(!em||pw.length<6){m.textContent='اكتب البريد وكلمة مرور ٦ حروف على الأقل.';return}
- $('#aGo').disabled=true;try{if(AM==='reg'){const r=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:$('#aName').value.trim()||em.split('@')[0]},emailRedirectTo:location.origin+location.pathname}});if(r.error)throw r.error;if(r.data&&r.data.session)location.reload();else m.textContent='تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد، وبعدها سجّل الدخول.'}
+ $('#aGo').disabled=true;try{if(AM==='reg'){const r=await sb.auth.signUp({email:em,password:pw,options:{data:(function(){var o={full_name:$('#aName').value.trim()||em.split('@')[0]};var rf=refCode();if(rf)o.ref=rf;var dv=devHash();if(dv)o.dev=dv;return o})(),emailRedirectTo:location.origin+location.pathname}});if(r.error)throw r.error;if(r.data&&r.data.session)location.reload();else m.textContent='تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد، وبعدها سجّل الدخول.'}
  else{const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;location.reload()}}catch(e){m.textContent=authErr(e)}$('#aGo').disabled=false}
 async function forgotPw(){const em=$('#aEmail').value.trim(),m=$('#aMsg');if(!em){m.textContent='اكتب بريدك الأول.';return}const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});m.textContent=r.error?authErr(r.error):'لو البريد مسجّل هتوصلك رسالة لإعادة تعيين كلمة المرور.'}
 $('#aLogin').onclick=()=>setAM('login');$('#aReg').onclick=()=>setAM('reg');$('#aGo').onclick=authGo;$('#aForgot').onclick=e=>{e.preventDefault();forgotPw()};
@@ -2600,6 +2600,68 @@ async function declineReq(id){const f=S.fw[id];if(!f||f.b!==me.id||f.st!=='pendi
 async function setPrivate(v){const r=await sb.from('profiles').update({private:v}).eq('id',me.id).select('id');
  if(r.error){toast(/private|42703|column/i.test((r.error.message||'')+(r.error.code||''))?'ميزة الحساب الخاص محتاجة تحديث قاعدة البيانات (ملف 03-follow-requests.sql) ولسه ما اتنفذش':'تعذّر الحفظ: '+r.error.message);return}
  if(!(r.data&&r.data.length)){toast('تعذّر الحفظ (مفيش صلاحية)');return}me.private=v;const b=$('#stPriv');if(b)b.textContent=v?'🔒 حساب خاص: أوافق على المتابعين':'🌐 حساب عام: أي حد يتابعني';toast(v?'حسابك بقى خاص':'حسابك بقى عام')}
+/* ===== الدعوات: حفظ كود الدعوة، بصمة الجهاز، شيت الدعوة ===== */
+(function(){try{var m=/[?&]ref=([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/.exec(location.search);if(m){var v=m[1].toLowerCase();localStorage.setItem('xref',v);sessionStorage.setItem('xref',v)}}catch(e){}})();
+function refCode(){try{return localStorage.getItem('xref')||''}catch(e){return ''}}
+function devHash(){try{var k='xdev',v=localStorage.getItem(k);if(v)return v;var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var s=[navigator.userAgent,navigator.language||'',screen.width+'x'+screen.height,screen.colorDepth||0,tz,new Date().getTimezoneOffset()].join('|');var h=5381;for(var i=0;i<s.length;i++){h=((h*33)^s.charCodeAt(i))>>>0}v='d'+h.toString(36);localStorage.setItem(k,v);return v}catch(e){return ''}}
+function inviteLink(id){var base=location.protocol.startsWith('http')?location.origin+location.pathname:'';if(!base||!id)return '';return base+'?ref='+encodeURIComponent(id)}
+function inviteText(){return 'أنا بستخدم Xocial، شبكة اجتماعية عربية. انضم لينا من اللينك ده:'}
+function invFallbackCopy(txt){try{var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('اتنسخ، ابعته لأصحابك')}catch(e){toast('مش قادر أنسخ، اختار اللينك وانسخه بنفسك')}}
+function invCopy(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('اتنسخ، ابعته لأصحابك')},function(){invFallbackCopy(txt)})}
+  else invFallbackCopy(txt)
+}
+function invShare(u,txt){
+  if(navigator.share){navigator.share({title:'Xocial',text:txt,url:u}).catch(function(){})}
+  else invCopy(txt+' '+u)
+}
+function invSheet(){
+  var old=document.getElementById('invSheet');if(old)old.remove();
+  var u=inviteLink(me&&me.id),txt=inviteText();
+  var d=document.createElement('div');d.id='invSheet';
+  d.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,7,18,.6)';
+  var wa='https://wa.me/?text='+encodeURIComponent(txt+' '+u);
+  var fb='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
+  var tg='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(txt);
+  d.innerHTML='<div class="invcard" style="width:100%;max-width:430px;background:var(--card,#131a2a);color:var(--tx,#e5e7eb);border:1px solid var(--line,#243044);border-radius:20px 20px 0 0;padding:16px 16px 20px;box-shadow:0 -8px 40px rgba(0,0,0,.45)">'
+   +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b style="font-size:15.5px">ادعُ أصدقاءك</b><button id="invX" aria-label="إغلاق" style="background:transparent;border:0;color:var(--tx2,#94a3b8);font-size:22px;line-height:1;cursor:pointer">×</button></div>'
+   +'<div style="font-size:12.5px;color:var(--tx2,#94a3b8);line-height:1.8;margin-bottom:12px">لينكك الشخصي. أي حد يسجل منه بيتحسب لك.</div>'
+   +'<div style="display:flex;gap:8px;margin-bottom:12px"><input id="invLink" readonly value="'+E(u)+'" style="flex:1 1 auto;min-width:0;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:12px;padding:11px 12px;color:var(--tx,#e5e7eb);font:inherit;font-size:12px;direction:ltr;text-align:left"><button id="invCopy" class="btn" style="flex:0 0 auto;padding:0 14px">نسخ</button></div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'
+   +'<button class="btn" data-inv="wa" style="background:#25D366!important;background-image:none!important;color:#04231a!important;font-weight:800">واتساب</button>'
+   +'<button class="btn" data-inv="fb" style="background:#1877F2!important;background-image:none!important;color:#fff!important;font-weight:800">فيسبوك</button>'
+   +'<button class="btn" data-inv="tg" style="background:#229ED9!important;background-image:none!important;color:#fff!important;font-weight:800">تليجرام</button>'
+   +'<button class="btn g" data-inv="more">مشاركة</button></div>'
+   +'<div id="invStat" style="display:flex;align-items:center;gap:10px;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:14px;padding:12px 14px">'
+     +'<div style="flex:1 1 auto;font-size:12.5px;line-height:1.7"><b id="invN" style="font-size:15px">0</b> من <b id="invT">10</b> · اللي جوّا من لينكك<br><span style="color:var(--tx2,#94a3b8);font-size:11.5px">لما يوصلوا ١٠ بتاخد شارة التوثيق تلقائيًا</span></div>'
+     +'<div style="flex:0 0 74px"><div style="height:7px;border-radius:999px;background:var(--line,#243044);overflow:hidden"><div id="invBar" style="height:100%;width:0%;background:linear-gradient(90deg,#2563EB,#8B5CF6)"></div></div></div>'
+   +'</div></div>';
+  document.body.appendChild(d);
+  function close(){d.remove()}
+  d.addEventListener('click',function(e){if(e.target===d)close()});
+  d.querySelector('#invX').onclick=close;
+  d.querySelector('#invCopy').onclick=function(){invCopy(txt+' '+u)};
+  d.querySelectorAll('[data-inv]').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.inv;
+    if(k==='wa')window.open(wa,'_blank');
+    else if(k==='fb')window.open(fb,'_blank');
+    else if(k==='tg')window.open(tg,'_blank');
+    else invShare(u,txt);
+  }});
+  (async function(){
+    try{
+      if(typeof sb==='undefined'||!sb)return;
+      var r=await sb.rpc('referral_stats');
+      if(r&&!r.error&&r.data&&r.data[0]){
+        var row=r.data[0],n=+(row.invited||0),t=+(row.threshold||10);
+        var el=document.getElementById('invN'),et=document.getElementById('invT'),bar=document.getElementById('invBar');
+        if(el)el.textContent=String(n);
+        if(et)et.textContent=String(t);
+        if(bar)bar.style.width=Math.min(100,Math.round(n/t*100))+'%';
+      }
+    }catch(e){}
+  })();
+}
 async function shareApp(){const url=location.protocol.startsWith('http')?location.origin+location.pathname:'';if(!url){toast('افتح التطبيق من رابطه على الإنترنت عشان تقدر تدعو أصحابك');return}
  const text='أنا بستخدم Xocial، شبكة اجتماعية عربية. انضم لي:';snd('share');
  if(navigator.share){try{await navigator.share({title:'Xocial',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -2702,7 +2764,7 @@ function initCalls(){
 $('#cvBtn').onclick=()=>$('#cvFile').click();$('#cvFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(window.XEditor){XEditor.open([f],{title:'غلاف الملف الشخصي',ratio:0,full:1,onDone:function(l){saveCover(l[0])}})}else saveCover(f)};
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('.rqa'))acceptReq(b.dataset.id);else if(b=t.closest('.rqd'))declineReq(b.dataset.id);else if(b=t.closest('[data-npost]')){const id=b.dataset.npost,cmid=b.dataset.ncomment;$('#dsh').hidden=true;$('#svw').hidden=true;openPostFromNotif(id,cmid)}else if(b=t.closest('.rmf')){if(confirm('إزالة هذا المتابِع؟'))del('fw',b.dataset.id)}
- else if(t.closest('#stPriv'))setPrivate(!me.private);else if(t.closest('#inviteBtn')||t.closest('#inviteBtn2')||t.closest('#stInvite')){closeAll();shareApp()}});
+ else if(t.closest('#stPriv'))setPrivate(!me.private);else if(t.closest('#inviteBtn')||t.closest('#inviteBtn2')||t.closest('#stInvite')){closeAll();invSheet()}});
 function rlGate(c){try{var L={posts:[20000,30],cm:[4000,120],ms:[1500,300],rx:[700,300],fw:[3000,40]};var r=L[c];if(!r)return{ok:true};var k='rlq_'+c,now=Date.now(),a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){a=[]}a=a.filter(function(t){return now-t<3600000});if(r[0]&&a.length&&(now-a[a.length-1])<r[0])return{ok:false,msg:(c==='ms'?'استنى لحظة قبل ما تبعت رسالة تانية':'استنى شوية قبل ما تنشر تاني')};if(a.length>=r[1])return{ok:false,msg:'وصلت لحد النشر في الساعة، جرب بعد شوية'};a.push(now);try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}return{ok:true}}catch(e){return{ok:true}}}
 function put(c,id,d){if(!S[c][id]){var _g=rlGate(c);if(!_g.ok){toast(_g.msg);return}}const prev=S[c][id];S[c][id]=d;draw();sb.from('docs').upsert({col:c,id,ts:d.ts||Date.now(),data:d}).then(x=>{if(x.error){prev?S[c][id]=prev:delete S[c][id];draw();toast('تعذّر الحفظ: '+x.error.message)}else PUTSND[c]&&snd(PUTSND[c])})}
 function del(c,id){const prev=S[c][id];delete S[c][id];draw();sb.from('docs').delete().eq('col',c).eq('id',id).select().then(x=>{if(x.error||!(x.data&&x.data.length)){if(prev)S[c][id]=prev;draw();toast('تعذّر الحذف')}})}
