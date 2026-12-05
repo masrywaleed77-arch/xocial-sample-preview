@@ -5208,13 +5208,9 @@ function tagLabel(tg,c){
       }
       var btn=$('#rvSend');btn.disabled=true;btn.textContent='بيتحفظ…';
       try{
-        if(mine&&mine.id){
-          var u=await sb.from('docs').update({data:{pid:String(p.id),uid:me.id,v:pick,x:txt,ts:Date.now()}}).eq('id',mine.id);
-          if(u&&u.error)throw u.error;
-        }else{
-          var ins=await sb.from('docs').insert({col:'prt',id:rid(),ts:Date.now(),uid:me.id,data:{pid:String(p.id),uid:me.id,v:pick,x:txt,ts:Date.now()}});
-          if(ins&&ins.error)throw ins.error;
-        }
+        var row={col:'prt',id:String(p.id)+'_'+me.id,ts:Date.now(),uid:me.id,data:{pid:String(p.id),uid:me.id,v:pick,x:txt,ts:Date.now()}};
+        var u=await sb.from('docs').upsert(row,{onConflict:'col,id'});
+        if(u&&u.error)throw u.error;
         toast('تم حفظ تقييمك');renderRev(p);
       }catch(e){btn.disabled=false;btn.textContent=mine?'حدّث تقييمك':'أضف تقييمك';toast('تعذّر حفظ التقييم: '+((e&&(e.message||e.code))||''))}
     };
