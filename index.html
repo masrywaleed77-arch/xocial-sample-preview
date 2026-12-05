@@ -4802,7 +4802,7 @@ window.XV=xvOpen; /* للاختبار */
         '<div class="dirlist" id="dirList"></div>';
       var cs=$('#dirCity');cs.innerHTML='<option value="all">كل مصر</option>'+GOVS.map(function(g){return '<option value="'+g.k+'">'+E(g.t)+'</option>'}).join('');       if(cs.value!==st.city)cs.value=st.city;       cs.onchange=function(){st.city=cs.value;st.lim=60;var sm=document.querySelector('.dirtitle small');if(sm)sm.textContent=(cs.value==='all'?'مصر كلها':(GOVN[cs.value]||AREA.name));if(cs.value!=='all')loadGov(cs.value);render()};
       $('#dirAdd').onclick=function(){openAdd()}
-    var sb=$('#dirSrc');if(sb)sb.onclick=function(){openOv('<h3>مصادر البيانات</h3>'+
+    var srcBtn=$('#dirSrc');if(srcBtn)srcBtn.onclick=function(){openOv('<h3>مصادر البيانات</h3>'+
         '<div style="font-size:13px;line-height:1.9;color:var(--tx2,#94a3b8)">'+
         '<b style="color:var(--tx,#e5e7eb)">© المساهمين في OpenStreetMap</b><br>بيانات الأماكن من OpenStreetMap تحت رخصة ODbL. '+
         '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">التفاصيل</a><br><br>'+
@@ -4945,7 +4945,7 @@ window.XV=xvOpen; /* للاختبار */
       }
       var row={id:pl.id,gov:pl.c,name:pl.n,cat:pl.k,addr:pl.ad,phone:pl.ph,wa:pl.wa,hours:pl.hr,about:pl.ds,photos:[]};
       if(typeof DEMO!=='undefined'&&DEMO){finish(true);return}
-      var cli=window.xsb;
+      var cli=(typeof sb!=='undefined'&&sb&&sb.from)?sb:(window.xsb||null);
       if(!cli||!cli.from){finish(false);return}
       var sbtn=$('#apSend');if(sbtn){sbtn.disabled=true;sbtn.textContent='بيتبعت…'}
       cli.from('place_subs').insert(row).then(function(r){finish(!(r&&r.error))}).catch(function(){finish(false)});
