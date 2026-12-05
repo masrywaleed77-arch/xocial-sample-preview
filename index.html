@@ -197,6 +197,12 @@ nav button{min-width:0}
 #v-profile .cover{background-size:cover;background-position:center}
 .rqb{display:flex;gap:6px;margin-right:auto}.rqb .btn{width:auto;padding:6px 14px;margin:0}.rmf{width:auto;padding:6px 12px;margin:0 6px}.inv p{color:var(--tx2);margin:6px 0 10px}
 #call{position:fixed;inset:0;z-index:80;background:#0b1020;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#call.in{background:radial-gradient(120% 85% at 50% 0%,#1c2747 0%,#0b1020 62%)}
+#call.in .cinfo .av{animation:xring 1.6s ease-in-out infinite}
+@keyframes xring{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(56,189,248,.45)}70%{transform:scale(1.06);box-shadow:0 0 0 26px rgba(56,189,248,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+#call.in .cbar .grn{animation:xbeat 1.6s ease-in-out infinite}
+@keyframes xbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+#ringTone{display:none}
 #cRem{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1020}
 #cLoc{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;width:96px;height:136px;object-fit:cover;border-radius:16px;border:2px solid #fff;z-index:2;transform:scaleX(-1)}
 #call .cinfo{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
@@ -2179,6 +2185,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
   <button class="mi" id="theme"><em><svg class="si s20"><use href="#i-moon"/></svg></em>الوضع الليلي (النهاري قريبًا)</button>
   <button class="mi" id="setBtn"><em><svg class="si s20"><use href="#i-gear"/></svg></em>الإعدادات</button>
   <button class="mi" id="vreqMenu" hidden><em><svg class="si s20"><use href="#i-check"/></svg></em>طلبات التوثيق<span id="vreqN" class="pgnum"></span></button>
+  <button class="mi" id="plRevMenu" hidden><em><svg class="si s20"><use href="#i-flag"/></svg></em>مراجعة الأماكن</button>
   <button class="mi" id="inviteBtn"><em><svg class="si s20"><use href="#i-mega"/></svg></em>ادعُ أصدقاءك</button>
   <button class="btn g" id="logout">تسجيل الخروج</button>
 </aside>
@@ -2189,7 +2196,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
   <div id="chThread" hidden><div id="chSearch" hidden><input id="chSq" placeholder="بحث في المحادثة..."></div><div id="chMsgs"></div><div id="rpBar" hidden></div><div id="chLock" hidden>🔒 الرسايل والمكالمات بين الأصدقاء بس: لازم يكون بينكم متابعة مقبولة عشان تقدروا تراسلوا. المحادثة دي للقراءة بس.</div><div id="recBar" hidden><button id="recCancel" aria-label="إلغاء التسجيل">🗑</button><span id="recDot"></span><span id="recTime">0:00</span><button id="recStop">إيقاف</button></div><div id="revBar" hidden><button id="revDel" aria-label="حذف التسجيل">🗑</button><audio id="revAud" controls preload="auto"></audio><span id="revTime"></span><button id="revSend">إرسال</button></div><div class="chin"><input id="chInp" placeholder="اكتب رسالة..."><label id="chAtt" style="position:relative;font-size:22px;padding:0 8px;display:flex;align-items:center"><svg class="si s20"><use href="#i-clip"/></svg><input type="file" id="cf" accept="image/*,video/*" class="vh"></label><button id="chMic" aria-label="تسجيل صوتي">🎤</button><button id="chSend">إرسال</button></div></div>
 </div>
 
-<div id="call" hidden><video id="cRem" autoplay playsinline></video><video id="cLoc" autoplay muted playsinline></video><div class="cinfo"><div id="cAv"></div><b id="cNm"></b><small id="cSt"></small><small id="cDbg" style="opacity:.65;font-size:11px;direction:ltr"></small></div><div class="cbar"><button id="cDec" class="red" aria-label="رفض"><svg class="si s20"><use href="#i-close"/></svg></button><button id="cAcc" class="grn" aria-label="رد">📞</button><button id="cMute" aria-label="كتم">🎙️</button><button id="cCam" aria-label="الكاميرا">📷</button><button id="cFlip" aria-label="قلب الكاميرا">🔄</button><button id="cEnd" class="red" aria-label="إنهاء">📵</button></div></div>
+<audio id="ringTone" loop preload="auto" playsinline src="./ring.mp3"></audio><div id="call" hidden><video id="cRem" autoplay playsinline></video><video id="cLoc" autoplay muted playsinline></video><div class="cinfo"><div id="cAv"></div><b id="cNm"></b><small id="cSt"></small><small id="cDbg" style="opacity:.65;font-size:11px;direction:ltr"></small></div><div class="cbar"><button id="cDec" class="red" aria-label="رفض"><svg class="si s20"><use href="#i-close"/></svg></button><button id="cAcc" class="grn" aria-label="رد">📞</button><button id="cMute" aria-label="كتم">🎙️</button><button id="cCam" aria-label="الكاميرا">📷</button><button id="cFlip" aria-label="قلب الكاميرا">🔄</button><button id="cEnd" class="red" aria-label="إنهاء">📵</button></div></div>
 <div id="pg" hidden><div class="pgh"><b id="pgT"></b><button id="pgX" aria-label="إغلاق"><svg class="si s20"><use href="#i-close"/></svg></button></div><div id="pgB"></div></div>
 <div class="sheet" id="sheet">
   <b id="sheetT">إنشاء منشور</b>
@@ -2390,12 +2397,26 @@ async function vreqLoad(){
   if(typeof sb==='undefined'||!sb||DEMO)return;
   const a=await sb.from('admins').select('uid');
   if(a&&!a.error&&a.data)a.data.forEach(x=>ADMINS.add(x.uid));
-  ISADM=ADMINS.has(me.id);
+  ISADM=ADMINS.has(me.id); try{plRevSync()}catch(e){}
   const r=await sb.from('vreq').select('*');
   if(r&&!r.error&&r.data)r.data.forEach(x=>{VREQ[x.id]=x});
   if(ISADM){const rp=await sb.from('reports').select('target_user,target_id,created_at,status');if(rp&&!rp.error&&rp.data)REPORTS=rp.data}
   vreqPaint();
  }catch(e){}
+}
+function plRevSync(){
+  try{
+    var m=document.getElementById('plRevMenu'); if(!m) return;
+    m.hidden=!ISADM;
+    m.onclick=function(){
+      try{
+        window.ADMK='places';
+        if(typeof openPg==='function'){ openPg('مراجعة الأماكن','content'); }
+        else if(typeof loadAdmin==='function'){ loadAdmin(); }
+      }catch(e){}
+      try{ closeAll(); }catch(e){}
+    };
+  }catch(e){}
 }
 function vreqMenuSync(){
  try{
@@ -2815,7 +2836,7 @@ const SEEN=new Set();let SNT=0,RCV=0;
 function handleSg(r,live){const d=r&&r.data;if(!d||d.to!==me.id||d.from===me.id||SEEN.has(r.id))return;if(!live&&Date.now()-(r.ts||0)>60000)return;SEEN.add(r.id);if(SEEN.size>400)SEEN.clear();if(CALL&&d.from===CALL.peer)RCV++;onSig(d);sb.from('docs').delete().eq('col','sg').eq('id',r.id).then(()=>{},()=>{})}
 async function pollSg(){if(!CALL||CALL.live)return;try{const x=await sb.from('docs').select('id,ts,data').eq('col','sg').order('ts',{ascending:false}).limit(30);(x.data||[]).reverse().forEach(r=>{const d=r.data;if(CALL&&d&&d.from===CALL.peer&&d.t!=='offer')handleSg(r,true)})}catch(e){}}
 async function recentSg(){try{const x=await sb.from('docs').select('id,ts,data').eq('col','sg').gt('ts',Date.now()-30000).order('ts',{ascending:true}).limit(60);(x.data||[]).forEach(r=>handleSg(r,false));sb.from('docs').delete().eq('col','sg').eq('uid',me.id).lt('ts',Date.now()-120000).then(()=>{},()=>{})}catch(e){}}
-function cui(s){$('#call').hidden=s==='off';const v=!!CALL&&CALL.kind==='v';$('#cDec').hidden=$('#cAcc').hidden=s!=='in';$('#cMute').hidden=s==='in'||s==='off';$('#cCam').hidden=$('#cFlip').hidden=s==='in'||s==='off'||!v;$('#cEnd').hidden=s==='in';$('#cRem').style.display=v?'block':'none';$('#cLoc').style.display=v&&s==='live'?'block':'none';if(CALL){$('#cAv').innerHTML=av(CALL.peer);$('#cNm').textContent=nm(CALL.peer)}}
+function cui(s){$('#call').hidden=s==='off';$('#call').classList.toggle('in',s==='in');const v=!!CALL&&CALL.kind==='v';$('#cDec').hidden=$('#cAcc').hidden=s!=='in';$('#cMute').hidden=s==='in'||s==='off';$('#cCam').hidden=$('#cFlip').hidden=s==='in'||s==='off'||!v;$('#cEnd').hidden=s==='in';$('#cRem').style.display=v?'block':'none';$('#cLoc').style.display=v&&s==='live'?'block':'none';if(CALL){$('#cAv').innerHTML=av(CALL.peer);$('#cNm').textContent=nm(CALL.peer)}}
 function cst(t){$('#cSt').textContent=t}
 const callWhy=()=>'تعذّر الاتصال'+(TURN.length?'':' (مفيش خدمة TURN، وده السبب الأغلب على بيانات الموبايل)')+' ['+Object.entries(CAND).map(([k,v])=>k+':'+v).join(' ')+']',hintFn=()=>{if(CALL&&!CALL.live)cst('لسه بيتوصّل... لو طوّل يبقى الشبكة محتاجة خدمة TURN')};
 function tune(s){try{if(!s.track)return;const p=s.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];if(s.track.kind==='video'){p.encodings[0].maxBitrate=2500000;p.encodings[0].maxFramerate=30;p.degradationPreference='balanced'}else p.encodings[0].maxBitrate=64000;const r=s.setParameters(p);r&&r.catch&&r.catch(()=>{})}catch(e){}}
@@ -2828,7 +2849,7 @@ async function setup(kind){CAND={};
  PC.onconnectionstatechange=()=>{const s=PC&&PC.connectionState;if(s==='connected')live();else if(s==='failed')endCall(true,callWhy())};
  PC.oniceconnectionstatechange=()=>{if(CALL&&!CALL.live&&PC){const t={checking:'بيدوّر على طريق للاتصال...',disconnected:'الاتصال ضعيف...'}[PC.iceConnectionState];if(t)cst(t)}};
  $('#cLoc').srcObject=LS}
-function live(){if(!CALL||CALL.live)return;CALL.live=1;clearTimeout(CTO);clearTimeout(HINT);try{PC.getSenders().forEach(tune)}catch(e){}clearInterval(RING);cui('live');CT0=Date.now();CTM=setInterval(()=>{const s=Math.floor((Date.now()-CT0)/1000);cst(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))},500)}
+function live(){if(!CALL||CALL.live)return;CALL.live=1;clearTimeout(CTO);clearTimeout(HINT);try{PC.getSenders().forEach(tune)}catch(e){}ringStop();cui('live');CT0=Date.now();CTM=setInterval(()=>{const s=Math.floor((Date.now()-CT0)/1000);cst(String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'))},500)}
 async function startCall(kind){
  if(CALL||!cur)return;if(!isFriend(cur)){toast('المكالمات بين الأصدقاء بس: لازم يكون بينكم متابعة مقبولة');return}if(typeof DEMO!=='undefined'&&DEMO){toast('المكالمات غير متاحة في الوضع التجريبي المحلي');return}
  if(!navigator.mediaDevices||!window.RTCPeerConnection){toast('المتصفح لا يدعم المكالمات');return}
@@ -2837,7 +2858,26 @@ async function startCall(kind){
  try{await setup(kind);const o=await PC.createOffer();await PC.setLocalDescription(o);sig(CALL.peer,{t:'offer',kind,sdp:PC.localDescription});CTO=setTimeout(()=>endCall(true,'لم يتم الرد'),45000);HINT=setTimeout(hintFn,12000)}
  catch(e){endCall(false,errTxt(e,kind))}}
 const errTxt=(e,k)=>/NotAllowed|NotFound|Security/.test((e&&e.name)||'')?'اسمح باستخدام الميكروفون'+(k==='v'?' والكاميرا':'')+' من إعدادات الموقع':'تعذّر بدء المكالمة: '+((e&&(e.name||e.message))||'');
-function ringStart(){snd('recv');RING=setInterval(()=>{snd('recv');navigator.vibrate&&navigator.vibrate(200)},1800)}
+const RINGPAT=[900,700,900,700];
+let RINGA=null,RINGV=null,RINGW=null,RINGOK=0;
+function ringToneEl(){try{return RINGA||(RINGA=document.getElementById('ringTone'))}catch(e){return null}}
+function webRing(){try{snd('recv');if(RINGV)clearInterval(RINGV);RINGV=setInterval(()=>{if(!CALL)return;try{snd('recv')}catch(e){}},1800)}catch(e){}}
+function ringStop(){try{clearInterval(RING)}catch(e){}RING=null;try{clearInterval(RINGV)}catch(e){}RINGV=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}try{const a=ringToneEl();if(a){a.pause();a.currentTime=0}}catch(e){}try{if(RINGW&&RINGW.release){RINGW.release()}RINGW=null}catch(e){}}
+function ringStart(){
+  if(RING)return;
+  const a=ringToneEl();
+  if(a){try{a.currentTime=0;a.volume=1;const p=a.play();if(p&&p.catch)p.catch(()=>{webRing()})}catch(e){webRing()}}
+  else webRing();
+  try{navigator.vibrate&&navigator.vibrate(RINGPAT)}catch(e){}
+  RING=setInterval(()=>{
+    if(!CALL){ringStop();return}
+    try{navigator.vibrate&&navigator.vibrate(RINGPAT)}catch(e){}
+    const el=ringToneEl();
+    if(el&&el.paused&&!RINGV){try{const p=el.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  },3300);
+  try{if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(w=>{RINGW=w}).catch(()=>{})}}catch(e){}
+}
+try{const unlockRing=()=>{const a=ringToneEl();if(!a)return;try{a.volume=0;const p=a.play();if(p&&p.then){p.then(()=>{a.pause();a.currentTime=0;a.volume=1}).catch(()=>{a.volume=1})}else a.volume=1}catch(e){try{a.volume=1}catch(x){}}};addEventListener('pointerdown',unlockRing,{once:true});addEventListener('keydown',unlockRing,{once:true})}catch(e){}
 async function knownSoon(u){for(let i=0;i<14;i++){if(canRing(u))return true;await new Promise(r=>setTimeout(r,300))}return false}
 async function onSig(p){
  if(!p||typeof p.from!=='string'||p.from===me.id||p.from.length>64)return;
@@ -2848,12 +2888,12 @@ async function onSig(p){
  else if(p.t==='ice'){(Array.isArray(p.cs)?p.cs.slice(0,40):(p.c?[p.c]:[])).forEach(c=>{if(c&&typeof c==='object')PC&&PC.remoteDescription?PC.addIceCandidate(c).catch(()=>{}):PEND.push(c)})}
  else if(p.t==='end'||p.t==='busy')endCall(false,p.t==='busy'?'المستخدم مشغول':'انتهت المكالمة')}
 async function acceptCall(){
- if(!CALL)return;clearInterval(RING);clearTimeout(CTO);cst('جاري التوصيل...');cui('live');
+ if(!CALL)return;ringStop();clearTimeout(CTO);cst('جاري التوصيل...');cui('live');
  try{await setup(CALL.kind);await PC.setRemoteDescription(CALL.offer);PEND.forEach(c=>PC.addIceCandidate(c).catch(()=>{}));PEND=[];const a=await PC.createAnswer();await PC.setLocalDescription(a);sig(CALL.peer,{t:'answer',sdp:PC.localDescription});cst('تم إرسال الرد، بيتوصّل...');HINT=setTimeout(hintFn,12000)}
  catch(e){endCall(true,errTxt(e,CALL&&CALL.kind))}}
 function endCall(notify,msg){
  if(!CALL)return;const c=CALL,secs=c.live?Math.floor((Date.now()-CT0)/1000):0;CALL=null;if(notify)sig(c.peer,{t:'end'});
- clearInterval(RING);clearTimeout(CTO);clearTimeout(HINT);clearInterval(CTM);try{LS&&LS.getTracks().forEach(t=>t.stop())}catch(e){}try{PC&&PC.close()}catch(e){}
+ ringStop();clearTimeout(CTO);clearTimeout(HINT);clearInterval(CTM);try{LS&&LS.getTracks().forEach(t=>t.stop())}catch(e){}try{PC&&PC.close()}catch(e){}
  PC=null;LS=null;PEND=[];$('#cRem').srcObject=null;$('#cLoc').srcObject=null;cui('off');if(msg)toast(msg);
  if(c.role==='out'&&c.sent){const ty=c.kind==='v'?'فيديو':'صوتية';put('ms',rid(),{from:me.id,to:c.peer,x:secs?`${c.kind==='v'?'🎥':'📞'} مكالمة ${ty} • ${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`:`📵 مكالمة ${ty} فائتة`,ts:Date.now()})}}
 async function flipCam(){if(!LS||!PC||!CALL||CALL.kind!=='v')return;try{FACE=FACE==='user'?'environment':'user';const ns=await navigator.mediaDevices.getUserMedia({video:VIDEO_C(FACE)}),nt=ns.getVideoTracks()[0],s=PC.getSenders().find(x=>x.track&&x.track.kind==='video');if(s){await s.replaceTrack(nt);tune(s)}LS.getVideoTracks().forEach(t=>{t.stop();LS.removeTrack(t)});LS.addTrack(nt);$('#cLoc').srcObject=LS}catch(e){FACE=FACE==='user'?'environment':'user';toast('تعذّر قلب الكاميرا')}}
@@ -4399,7 +4439,7 @@ window.XV=xvOpen; /* للاختبار */
   }
   function route(d){
     if(!d||!d.t)return;
-    if(d.t==='call'&&d.f){openChatWith(d.f);setTimeout(function(){pickupCall(d.f,d.c)},400);return}
+    if(d.t==='call'&&d.f){openChatWith(d.f);setTimeout(function(){pickupCall(d.f,d.c)},400);if(d.a==='answer')setTimeout(function(){try{if(CALL&&CALL.role==='in')acceptCall()}catch(e){}},1800);else if(d.a==='decline')setTimeout(function(){try{if(CALL&&CALL.role==='in')endCall(true)}catch(e){}},1500);return}
     if(d.t==='msg'&&d.f){openChatWith(d.f);return}
     if(d.t==='post'&&d.p){try{openPostFromNotif(d.p,d.m||'')}catch(e){}return}
     try{go('notifs')}catch(e){}
@@ -7212,7 +7252,8 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
       if(!pid) return;
       if(isDemo()){ window.__PLHITS=(window.__PLHITS||0)+1; return; }
       if(typeof sb==='undefined'||!sb||!sb.rpc) return;
-      sb.rpc('place_hit',{p_id:String(pid).replace(/^ps_/,''),p_kind:kind});
+      var vis=null; try{ vis=localStorage.getItem('xs_vis'); if(!vis){ vis='v'+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem('xs_vis',vis); } }catch(e){}
+      sb.rpc('place_hit',{p_id:String(pid).replace(/^ps_/,''),p_kind:kind,p_vis:vis});
     }catch(e){}
   }
   function injectPill(){
@@ -7369,7 +7410,7 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
       if(ok){
         try{
           var vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-          await sb.from('vreq').insert({id:vid,target:'pl:ps_'+id,kind:'pl',uid:me.id,st:'pending',ts:Date.now()});
+          await sb.from('vreq').insert({id:vid,target:'pl:ps_'+id,kind:'pl',uid:me.id,st:'pending'});
           await sb.from('vreq').update({st:'approved'}).eq('id',vid);
         }catch(e){}
       }
@@ -7414,7 +7455,14 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
     v.innerHTML='<div class="mph"><h2>مكاني</h2><p>سجّل متجرك أو خدمتك، وتابع حالتها ومشاهداتها من هنا. أي تعديل بيرجع للمراجعة تاني.</p></div>'+
       '<div class="mpadd" id="mpAdd"><i>+</i><div><b>أضف مكانك</b><small>اسم، تصنيف، عنوان، تليفون/واتساب، مواعيد، صور</small></div></div>'+
       '<div id="mpEdit"></div><div id="mpList"></div>';
-    el('mpAdd').onclick=function(){ try{ if(typeof openAdd==='function') openAdd(); }catch(e){} };
+    el('mpAdd').onclick=function(){
+      try{
+        if(typeof openAdd==='function'){ openAdd(); return; }
+        var b=[].slice.call(document.querySelectorAll('button,a,.mi')).filter(function(x){return x.id!=='mpAdd'&&(x.textContent||'').indexOf('أضف مكانك')>=0})[0];
+        if(b){ b.click(); return; }
+        if(typeof toast==='function') toast('افتح دليل الأماكن واضغط «أضف مكانك»');
+      }catch(e){}
+    };
   }
   function boot(){
     buildView(); hookPlace(); hookAdmin();
