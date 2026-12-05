@@ -2096,7 +2096,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <section class="view" id="v-friends" hidden></section>
 <section class="view" id="v-notifs" hidden></section>
   <section class="view" id="v-vreq" hidden></section>
-<section class="view" id="v-near" hidden>
+<section class="view" id="v-myplace" hidden></section>   <section class="view" id="v-near" hidden>
   <div class="nhead"><h2>أشخاص بالقرب منك</h2><p>بتشوف اللي فعّلوا مشاركة موقعهم حواليك. المسافة تقريبية بالكيلومتر، ومفيش أي حد بيشوف موقعك الدقيق.</p></div>
   <label class="nsw"><input type="checkbox" id="nOn"><span class="ntrack"><span class="nknob"></span></span><span class="ntxt">أظهرني للي قريبين مني</span></label>
   <div id="nMsg" class="nmsg"></div>
@@ -2171,7 +2171,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
   <b>اختصاراتك</b>
   <div class="sc"><div data-go="pages"><span style="background:#e91e63"><svg class="si s20"><use href="#i-flag"/></svg></span>الصفحات</div><div data-go="groups"><span style="background:#2d88ff"><svg class="si s20"><use href="#i-users"/></svg></span>الجروبات</div><div data-go="dir"><span style="background:#00a884"><svg class="si s20"><use href="#i-compass"/></svg></span>الأماكن</div><div data-go="reels"><span style="background:#ff9800"><svg class="si s20"><use href="#i-film"/></svg></span>ريلز</div></div>
   <button class="mi" data-t="friends"><em><svg class="si s20"><use href="#i-users"/></svg></em>الأصدقاء</button>
-  <button class="mi" data-t="near"><em><svg class="si s20"><use href="#i-compass"/></svg></em>بالقرب مني</button>
+  <button class="mi" data-t="near"><em><svg class="si s20"><use href="#i-compass"/></svg></em>بالقرب مني</button>   <button class="mi" data-t="myplace"><em><svg class="si s20"><use href="#i-flag"/></svg></em>مكاني</button>
   <button class="mi" id="dash2"><em><svg class="si s20"><use href="#i-chart"/></svg></em>لوحة معلومات منشئي المحتوى</button>
   <button class="mi" id="expMi"><em><svg class="si s20"><use href="#i-search"/></svg></em>الاستكشاف والهاشتاجات</button>   <button class="mi" id="saved"><em><svg class="si s20"><use href="#i-bookmark"/></svg></em>العناصر المحفوظة</button>
   <button class="mi" hidden><em><svg class="si s20"><use href="#i-clock"/></svg></em>الذكريات (قريبًا)</button>
@@ -7128,6 +7128,296 @@ function xMgPaint(){
   });
 }
 window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
+</script>
+<script>
+/* ===== التجار: «مكاني» + مراجعة الأماكن (معاينة v109) ===== */
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function arN(n){return String(n==null?0:n).replace(/\d/g,function(d){return AR[+d]})}
+  function el(id){return document.getElementById(id)}
+  function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function catName(k){try{var a=window.CATS||[];for(var i=0;i<a.length;i++)if(a[i].k===k)return a[i].t}catch(e){}return k||'—'}
+  function isDemo(){return (typeof DEMO!=='undefined'&&DEMO)||window.__PLDEMO}
+  var MY=[], BUSY=false, CURPL=null;
+
+  var st=document.createElement('style');
+  st.textContent=[
+    '#v-myplace{padding:10px 12px 96px}',
+    '.mph h2{margin:6px 2px 4px;font-size:19px;color:var(--tx)}',
+    '.mph p{margin:0 2px 14px;font-size:12.5px;line-height:1.7;color:var(--tx2)}',
+    '.mpadd{display:flex;align-items:center;gap:12px;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:14px;cursor:pointer;margin-bottom:12px}',
+    '.mpadd b{font-size:14px;color:var(--tx);display:block}',
+    '.mpadd small{font-size:12px;color:var(--tx2);display:block;margin-top:3px}',
+    '.mpadd i{width:38px;height:38px;border-radius:12px;background:var(--bl,#4f7cff);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;flex:0 0 auto}',
+    '.mpcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}',
+    '.mpcard .t{display:flex;align-items:center;gap:8px;justify-content:space-between}',
+    '.mpcard .nm{font-size:14.5px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.mpcard .sub{font-size:12px;color:var(--tx2);margin-top:3px}',
+    '.mpst{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;flex:0 0 auto}',
+    '.mpst.ok{background:rgba(34,197,94,.14);color:#22c55e}',
+    '.mpst.pd{background:rgba(234,179,8,.16);color:#eab308}',
+    '.mpst.rj{background:rgba(239,68,68,.14);color:#ef4444}',
+    '.mpnote{font-size:12px;color:#ef4444;background:rgba(239,68,68,.08);border-radius:10px;padding:8px 10px;margin-top:9px;line-height:1.6}',
+    '.mpstat{display:flex;gap:14px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}',
+    '.mpstat span{font-size:12px;color:var(--tx2)}',
+    '.mpstat b{color:var(--tx);font-size:13px}',
+    '.mpbtns{display:flex;gap:8px;margin-top:11px}',
+    '.mpbtns button{flex:1;border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:11px;padding:9px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}',
+    '.mpbtns button.pri{background:var(--bl,#4f7cff);border-color:transparent;color:#fff}',
+    '.mpempty{text-align:center;color:var(--tx2);font-size:13px;line-height:1.9;padding:26px 12px}',
+    '.mpform{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}',
+    '.mpform label{display:block;font-size:12px;color:var(--tx2);margin:10px 0 5px}',
+    '.mpform input,.mpform textarea,.mpform select{width:100%;box-sizing:border-box;background:var(--field,#0d1424);border:1px solid var(--line);border-radius:11px;color:var(--tx);padding:10px 11px;font:inherit;font-size:13px}',
+    '.mpform textarea{min-height:70px;resize:vertical}',
+    '.mpform .row2{display:flex;gap:8px}.mpform .row2>div{flex:1}',
+    '.mphotos{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}',
+    '.mphotos img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}',
+    '.aph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}',
+    '.aph b{font-size:14px;color:var(--tx)}',
+    '.apend{font-size:12px;color:var(--tx2)}'
+  ].join('\n');
+  document.head.appendChild(st);
+
+  /* ---------- merge approved merchant places into the directory ---------- */
+  function pushPlace(r){
+    try{
+      var id='ps_'+r.id;
+      if(!window.PLACES) return;
+      for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===id) return;
+      PLACES.push({id:id,n:r.name,k:r.cat,c:r.gov,ad:r.addr,ph:r.phone,wa:r.wa,hr:r.hours,ds:r.about,im:(r.photos||[]),u:0,merchant:1});
+      try{ VFY.add('pl:'+id); }catch(e){}
+    }catch(e){}
+  }
+  async function mergeApproved(){
+    try{
+      if(isDemo()){
+        (window.__PLMOCK_APPROVED||[]).forEach(pushPlace);
+        try{ if(typeof render==='function') render(); }catch(e){}
+        return;
+      }
+      if(typeof sb==='undefined'||!sb||!sb.from) return;
+      var r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos').eq('st','approved');
+      if(r&&!r.error&&r.data){ r.data.forEach(pushPlace); try{ if(typeof render==='function') render(); }catch(e){} }
+    }catch(e){}
+  }
+
+  /* ---------- counters ---------- */
+  function hit(pid,kind){
+    try{
+      if(!pid) return;
+      if(isDemo()){ window.__PLHITS=(window.__PLHITS||0)+1; return; }
+      if(typeof sb==='undefined'||!sb||!sb.rpc) return;
+      sb.rpc('place_hit',{p_id:String(pid).replace(/^ps_/,''),p_kind:kind});
+    }catch(e){}
+  }
+  function hookPlace(){
+    try{
+      if(typeof window.openPlace==='function'&&!window.openPlace.__plhooked){
+        var orig=window.openPlace;
+        var wrapped=function(id){ CURPL=id; hit(String(id).replace(/^ps_/,''),'view'); return orig.apply(this,arguments); };
+        wrapped.__plhooked=1; window.openPlace=wrapped;
+      }
+    }catch(e){}
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"],a[href*="wa.me"]'):null;
+      if(!a||!CURPL) return;
+      hit(String(CURPL).replace(/^ps_/,''),'click');
+    },true);
+  }
+
+  /* ---------- «مكاني» ---------- */
+  function statusOf(s){
+    if(s==='approved') return {c:'ok',t:'منشور'};
+    if(s==='rejected') return {c:'rj',t:'مرفوض'};
+    return {c:'pd',t:'تحت المراجعة'};
+  }
+  function paintMine(){
+    var box=el('mpList'); if(!box) return;
+    if(!MY.length){
+      box.innerHTML='<div class="mpempty">لسه مسجلتش مكانك.<br>اضغط «أضف مكانك» فوق وابدأ.</div>';
+      return;
+    }
+    box.innerHTML=MY.map(function(p){
+      var s=statusOf(p.st);
+      return '<div class="mpcard" data-mp="'+E(p.id)+'">'+
+        '<div class="t"><div style="min-width:0"><div class="nm">'+E(p.name||'بدون اسم')+'</div>'+
+        '<div class="sub">'+E(catName(p.cat))+' · '+E(p.gov||'—')+'</div></div>'+
+        '<span class="mpst '+s.c+'">'+s.t+'</span></div>'+
+        (p.st==='rejected'&&p.note?'<div class="mpnote">سبب الرفض: '+E(p.note)+'</div>':'')+
+        '<div class="mpstat"><span>مشاهدات <b>'+arN(p.views||0)+'</b></span><span>نقرات تليفون <b>'+arN(p.clicks||0)+'</b></span></div>'+
+        '<div class="mpbtns"><button class="pri" data-mpe="'+E(p.id)+'">تعديل البيانات</button><button data-mpv="'+E(p.id)+'">معاينة</button></div>'+
+      '</div>';
+    }).join('');
+    box.querySelectorAll('[data-mpe]').forEach(function(b){b.onclick=function(){editRow(b.getAttribute('data-mpe'))}});
+    box.querySelectorAll('[data-mpv]').forEach(function(b){b.onclick=function(){
+      var id='ps_'+b.getAttribute('data-mpv');
+      try{ if(typeof openPlace==='function') openPlace(id); }catch(e){}
+    }});
+  }
+  async function loadMine(){
+    if(BUSY) return; BUSY=true;
+    var box=el('mpList');
+    try{
+      if(typeof me==='undefined'||!me){ if(box) box.innerHTML='<div class="mpempty">سجّل دخول الأول عشان تسجل مكانك وتتابعه من هنا.</div>'; BUSY=false; return; }
+      if(isDemo()){
+        MY=(window.__PLMOCK_MINE||[]).slice(); paintMine(); BUSY=false; return;
+      }
+      if(typeof sb==='undefined'||!sb||!sb.from){ BUSY=false; return; }
+      var r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos,st,note,created_at').eq('uid',me.id).order('created_at',{ascending:false});
+      if(r&&r.error){ if(box) box.innerHTML='<div class="mpempty">مش قادرين نجيب بياناتك دلوقتي. جرّب تاني.</div>'; BUSY=false; return; }
+      MY=(r&&r.data)||[];
+      await fillStats();
+      paintMine();
+    }catch(e){}
+    BUSY=false;
+  }
+  async function fillStats(){
+    try{
+      if(isDemo()){ (window.__PLMOCK_MINE||[]).forEach(function(p){p.views=p.views||0;p.clicks=p.clicks||0}); return; }
+      for(var i=0;i<MY.length;i++){
+        var id=MY[i].id;
+        var v=await sb.from('place_hits').select('kind').eq('place_id',id);
+        if(v&&!v.error&&v.data){
+          var vw=0,cl=0; v.data.forEach(function(x){if(x.kind==='click')cl++;else vw++});
+          MY[i].views=vw; MY[i].clicks=cl;
+        }
+      }
+    }catch(e){}
+  }
+
+  function editRow(id){
+    var p=null; for(var i=0;i<MY.length;i++) if(String(MY[i].id)===String(id)) p=MY[i];
+    if(!p) return;
+    var box=el('mpEdit'); if(!box) return;
+    var cats=(window.CATS||[]).map(function(c){return '<option value="'+E(c.k)+'"'+(c.k===p.cat?' selected':'')+'>'+E(c.t)+'</option>'}).join('');
+    box.innerHTML='<div class="mpform">'+
+      '<b style="font-size:14px;color:var(--tx)">تعديل '+E(p.name||'')+'</b>'+
+      '<label>الاسم</label><input id="mpfN" value="'+E(p.name||'')+'" maxlength="80">'+
+      '<label>التصنيف</label><select id="mpfK">'+cats+'</select>'+
+      '<div class="row2"><div><label>المحافظة</label><input id="mpfC" value="'+E(p.gov||'')+'" maxlength="40"></div>'+
+      '<div><label>التليفون</label><input id="mpfP" value="'+E(p.phone||'')+'" inputmode="tel" maxlength="20"></div></div>'+
+      '<label>واتساب</label><input id="mpfW" value="'+E(p.wa||'')+'" inputmode="tel" maxlength="20">'+
+      '<label>العنوان</label><input id="mpfA" value="'+E(p.addr||'')+'" maxlength="120">'+
+      '<label>المواعيد</label><input id="mpfH" value="'+E(p.hours||'')+'" maxlength="80">'+
+      '<label>نبذة</label><textarea id="mpfD" maxlength="400">'+E(p.about||'')+'</textarea>'+
+      ((p.photos&&p.photos.length)?'<div class="mphotos">'+p.photos.map(function(u){return '<img src="'+E(u)+'" alt="">'}).join('')+'</div>':'')+
+      '<div class="mpbtns"><button class="pri" id="mpSave">حفظ وإرسال للمراجعة</button><button id="mpCancel">إلغاء</button></div>'+
+    '</div>';
+    box.scrollIntoView({block:'center'});
+    el('mpCancel').onclick=function(){box.innerHTML=''};
+    el('mpSave').onclick=async function(){
+      var vals={name:(el('mpfN').value||'').trim(),cat:el('mpfK').value,gov:(el('mpfC').value||'').trim(),phone:(el('mpfP').value||'').trim(),wa:(el('mpfW').value||'').trim(),addr:(el('mpfA').value||'').trim(),hours:(el('mpfH').value||'').trim(),about:(el('mpfD').value||'').trim()};
+      if(!vals.name||vals.name.length<3){ if(typeof toast==='function') toast('اكتب اسم المكان'); return; }
+      if(isDemo()){ for(var k in vals) p[k]=vals[k]; p.st='pending'; box.innerHTML=''; paintMine(); if(typeof toast==='function') toast('اتحفظ، ورجع للمراجعة'); return; }
+      try{
+        var r=await sb.from('place_subs').update(vals).eq('id',p.id).eq('uid',me.id);
+        if(r&&r.error){ if(typeof toast==='function') toast('تعذّر الحفظ، جرّب تاني'); return; }
+        for(var k2 in vals) p[k2]=vals[k2]; p.st='pending'; box.innerHTML=''; paintMine();
+        if(typeof toast==='function') toast('اتحفظ، ورجع للمراجعة');
+      }catch(e){ if(typeof toast==='function') toast('تعذّر الحفظ'); }
+    };
+  }
+
+  /* ---------- admin: places review ---------- */
+  var AREV=[], ALIST=null;
+  function paintAdmin(){
+    var w=el('pgB'); if(!w) return;
+    var rows=AREV.map(function(r){
+      return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">'+
+        '<b style="font-size:13.5px">'+E(r.name)+'</b><span class="mpst pd">تحت المراجعة</span></div>'+
+        '<div style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.8">'+
+          E(catName(r.cat))+' · '+E(r.gov||'—')+'<br>'+E(r.addr||'')+'<br>'+
+          (r.phone?'ت: '+E(r.phone):'')+(r.wa?' · واتس: '+E(r.wa):'')+(r.hours?'<br>'+E(r.hours):'')+
+          (r.about?'<br>'+E(r.about):'')+'</div>'+
+        ((r.photos&&r.photos.length)?'<div class="mphotos">'+r.photos.map(function(u){return '<img src="'+E(u)+'" alt="">'}).join('')+'</div>':'')+
+        '<input class="srq" data-pnote="'+E(r.id)+'" placeholder="سبب الرفض (اختياري)" style="margin-top:10px">'+
+        '<div class="mpbtns"><button class="pri" data-pok="'+E(r.id)+'">موافقة ونشر</button><button data-prj="'+E(r.id)+'">رفض</button></div>'+
+      '</div>';
+    }).join('');
+    w.innerHTML='<div class="card"><b>مراجعة الأماكن</b><div style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.7">كل مكان بيوافق عليه بيظهر في الدليل فورًا وعليه شارة «متجر موثّق».</div></div>'+
+      (rows||'<div class="mpempty">مفيش أماكن مستنية المراجعة.</div>');
+    w.querySelectorAll('[data-pok]').forEach(function(b){b.onclick=function(){review(b.getAttribute('data-pok'),true)}});
+    w.querySelectorAll('[data-prj]').forEach(function(b){b.onclick=function(){review(b.getAttribute('data-prj'),false)}});
+  }
+  async function review(id,ok){
+    var noteEl=document.querySelector('[data-pnote="'+id+'"]');
+    var note=noteEl?(noteEl.value||'').trim():'';
+    var row=null; for(var i=0;i<AREV.length;i++) if(String(AREV[i].id)===String(id)) row=AREV[i];
+    if(isDemo()){
+      if(row) row.st=ok?'approved':'rejected';
+      AREV=AREV.filter(function(r){return String(r.id)!==String(id)});
+      if(ok&&row) pushPlace(row);
+      paintAdmin(); if(typeof toast==='function') toast(ok?'اتنشر في الدليل ✓':'اترفض'); return;
+    }
+    try{
+      var r=await sb.from('place_subs').update({st:ok?'approved':'rejected',note:ok?null:(note||null),reviewed_at:new Date().toISOString()}).eq('id',id);
+      if(r&&r.error){ if(typeof toast==='function') toast('تعذّر الحفظ'); return; }
+      if(ok){
+        try{
+          var vid='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+          await sb.from('vreq').insert({id:vid,target:'pl:ps_'+id,kind:'pl',uid:me.id,st:'pending',ts:Date.now()});
+          await sb.from('vreq').update({st:'approved'}).eq('id',vid);
+        }catch(e){}
+      }
+      AREV=AREV.filter(function(x){return String(x.id)!==String(id)});
+      paintAdmin(); if(typeof toast==='function') toast(ok?'اتنشر في الدليل ✓':'اترفض');
+    }catch(e){}
+  }
+  async function loadAdmin(){
+    try{
+      if(isDemo()){ AREV=(window.__PLMOCK_REVIEW||[]).slice(); paintAdmin(); return; }
+      if(typeof sb==='undefined'||!sb||!sb.from) return;
+      var r=await sb.from('place_subs').select('id,name,cat,gov,addr,phone,wa,hours,about,photos,st,created_at').eq('st','pending').order('created_at',{ascending:true});
+      if(r&&!r.error) AREV=r.data||[];
+      paintAdmin();
+    }catch(e){}
+  }
+  function hookAdmin(){
+    try{
+      if(typeof window.admContentRender==='function'&&!window.admContentRender.__plhooked){
+        var orig=window.admContentRender;
+        var wrapped=function(list){
+          if(window.ADMK==='places'||(typeof ADMK!=='undefined'&&ADMK==='places')){ loadAdmin(); return; }
+          var out=orig.apply(this,arguments);
+          try{
+            var tabs=document.querySelector('#pgB .ntabs');
+            if(tabs&&!tabs.querySelector('[data-admk="places"]')){
+              var b=document.createElement('button'); b.setAttribute('data-admk','places'); b.textContent='أماكن';
+              tabs.appendChild(b);
+            }
+          }catch(e){}
+          return out;
+        };
+        wrapped.__plhooked=1; window.admContentRender=wrapped;
+      }
+    }catch(e){}
+  }
+
+  /* ---------- boot ---------- */
+  function buildView(){
+    var v=el('v-myplace'); if(!v||v.dataset.built) return;
+    v.dataset.built='1';
+    v.innerHTML='<div class="mph"><h2>مكاني</h2><p>سجّل متجرك أو خدمتك، وتابع حالتها ومشاهداتها من هنا. أي تعديل بيرجع للمراجعة تاني.</p></div>'+
+      '<div class="mpadd" id="mpAdd"><i>+</i><div><b>أضف مكانك</b><small>اسم، تصنيف، عنوان، تليفون/واتساب، مواعيد، صور</small></div></div>'+
+      '<div id="mpEdit"></div><div id="mpList"></div>';
+    el('mpAdd').onclick=function(){ try{ if(typeof openAdd==='function') openAdd(); }catch(e){} };
+  }
+  function boot(){
+    buildView(); hookPlace(); hookAdmin();
+    mergeApproved();
+    if(el('v-myplace')&&!el('v-myplace').hidden) loadMine();
+    document.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('[data-t="myplace"]'):null;
+      if(b) loadMine();
+    },true);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,700)});
+  else setTimeout(boot,700);
+  window.__plLoadMine=loadMine;
+  window.__plMerge=mergeApproved;
+  window.__plAdmin=loadAdmin;
+})();
+
 </script>
 </body>
 </html>
