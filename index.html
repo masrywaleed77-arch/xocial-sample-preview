@@ -7334,7 +7334,8 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
         '<div class="mpbtns"><button class="pri" data-pok="'+E(r.id)+'">موافقة ونشر</button><button data-prj="'+E(r.id)+'">رفض</button></div>'+
       '</div>';
     }).join('');
-    w.innerHTML='<div class="card"><b>مراجعة الأماكن</b><div style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.7">كل مكان بيوافق عليه بيظهر في الدليل فورًا وعليه شارة «متجر موثّق».</div></div>'+
+    w.innerHTML='<div class="card"><b>المحتوى</b><div class="ntabs" style="padding:8px 0 0"><button>الكل</button><button>منشورات</button><button>تعليقات</button><button class="on" data-admk="places">أماكن</button></div></div>'+
+      '<div class="card"><b>أماكن مستنية المراجعة</b><div style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.7">كل مكان بيوافق عليه بيظهر في الدليل فورًا وعليه شارة «متجر موثّق».</div></div>'+
       (rows||'<div class="mpempty">مفيش أماكن مستنية المراجعة.</div>');
     w.querySelectorAll('[data-pok]').forEach(function(b){b.onclick=function(){review(b.getAttribute('data-pok'),true)}});
     w.querySelectorAll('[data-prj]').forEach(function(b){b.onclick=function(){review(b.getAttribute('data-prj'),false)}});
