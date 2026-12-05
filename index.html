@@ -2625,18 +2625,19 @@ function invSheet(){
   var wa='https://wa.me/?text='+encodeURIComponent(txt+' '+u);
   var fb='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
   var tg='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(txt);
-  d.innerHTML='<div class="invcard" style="width:100%;max-width:430px;background:var(--card,#131a2a);color:var(--tx,#e5e7eb);border:1px solid var(--line,#243044);border-radius:20px 20px 0 0;padding:16px 16px 20px;box-shadow:0 -8px 40px rgba(0,0,0,.45)">'
-   +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b style="font-size:15.5px">ادعُ أصدقاءك</b><button id="invX" aria-label="إغلاق" style="background:transparent;border:0;color:var(--tx2,#94a3b8);font-size:22px;line-height:1;cursor:pointer">×</button></div>'
-   +'<div style="font-size:12.5px;color:var(--tx2,#94a3b8);line-height:1.8;margin-bottom:12px">لينكك الشخصي. أي حد يسجل منه بيتحسب لك.</div>'
-   +'<div style="display:flex;gap:8px;margin-bottom:12px"><input id="invLink" readonly value="'+invEsc(u)+'" style="flex:1 1 auto;min-width:0;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:12px;padding:11px 12px;color:var(--tx,#e5e7eb);font:inherit;font-size:12px;direction:ltr;text-align:left"><button id="invCopy" class="btn" style="flex:0 0 auto;padding:0 14px">نسخ</button></div>'
-   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'
-   +'<button class="btn" data-inv="wa" style="background:#25D366!important;background-image:none!important;color:#04231a!important;font-weight:800">واتساب</button>'
-   +'<button class="btn" data-inv="fb" style="background:#1877F2!important;background-image:none!important;color:#fff!important;font-weight:800">فيسبوك</button>'
-   +'<button class="btn" data-inv="tg" style="background:#229ED9!important;background-image:none!important;color:#fff!important;font-weight:800">تليجرام</button>'
-   +'<button class="btn g" data-inv="more">مشاركة</button></div>'
-   +'<div id="invStat" style="display:flex;align-items:center;gap:10px;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:14px;padding:12px 14px">'
-     +'<div style="flex:1 1 auto;font-size:12.5px;line-height:1.7"><b id="invN" style="font-size:15px">0</b> من <b id="invT">10</b> · اللي جوّا من لينكك<br><span style="color:var(--tx2,#94a3b8);font-size:11.5px">لما يوصلوا ١٠ بتاخد شارة التوثيق تلقائيًا</span></div>'
-     +'<div style="flex:0 0 74px"><div style="height:7px;border-radius:999px;background:var(--line,#243044);overflow:hidden"><div id="invBar" style="height:100%;width:0%;background:linear-gradient(90deg,#2563EB,#8B5CF6)"></div></div></div>'
+  var BTN='display:flex;align-items:center;justify-content:center;height:44px;border:1px solid var(--line,#243044);border-radius:12px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:0 10px';
+  d.innerHTML='<div style="width:100%;max-width:430px;max-height:88vh;overflow:auto;background:var(--card,#131a2a);color:var(--tx,#e5e7eb);border:1px solid var(--line,#243044);border-radius:20px 20px 0 0;padding:14px 14px 18px;box-shadow:0 -8px 40px rgba(0,0,0,.45);box-sizing:border-box">'
+   +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><b style="font-size:15.5px">ادعُ أصدقاءك</b><button id="invX" aria-label="إغلاق" style="background:transparent;border:0;color:var(--tx2,#94a3b8);font-size:24px;line-height:1;cursor:pointer;padding:0 4px">×</button></div>'
+   +'<div style="font-size:12.5px;color:var(--tx2,#94a3b8);line-height:1.7;margin-bottom:10px">لينكك الشخصي. أي حد يسجل منه بيتحسب لك.</div>'
+   +'<div style="display:flex;gap:8px;margin-bottom:10px;align-items:stretch"><input id="invLink" readonly value="'+invEsc(u)+'" style="flex:1 1 auto;width:100%;min-width:0;height:44px;box-sizing:border-box;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:12px;padding:0 12px;color:var(--tx,#e5e7eb);font:inherit;font-size:11.5px;direction:ltr;text-align:left"><button id="invCopy" style="flex:0 0 auto;width:66px;'+BTN+'">نسخ</button></div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">'
+   +'<button data-inv="wa" style="'+BTN+';background:#25D366;border-color:#25D366;color:#04231a">واتساب</button>'
+   +'<button data-inv="fb" style="'+BTN+';background:#1877F2;border-color:#1877F2;color:#fff">فيسبوك</button>'
+   +'<button data-inv="tg" style="'+BTN+';background:#229ED9;border-color:#229ED9;color:#fff">تليجرام</button>'
+   +'<button data-inv="more" style="'+BTN+';background:transparent;color:var(--tx,#e5e7eb)">مشاركة</button></div>'
+   +'<div style="display:flex;align-items:center;gap:10px;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:14px;padding:11px 13px">'
+     +'<div style="flex:1 1 auto;font-size:12.5px;line-height:1.6"><b id="invN" style="font-size:15px">0</b> من <b id="invT">10</b> · اللي جوّا من لينكك<br><span style="color:var(--tx2,#94a3b8);font-size:11.5px">لما يوصلوا ١٠ بتاخد شارة التوثيق تلقائيًا</span></div>'
+     +'<div style="flex:0 0 70px"><div style="height:7px;border-radius:999px;background:var(--line,#243044);overflow:hidden"><div id="invBar" style="height:100%;width:0%;background:linear-gradient(90deg,#2563EB,#8B5CF6)"></div></div></div>'
    +'</div></div>';
   document.body.appendChild(d);
   function close(){d.remove()}
