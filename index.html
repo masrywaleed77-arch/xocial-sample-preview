@@ -5279,7 +5279,9 @@ function tagLabel(tg,c){
       var hasPh=pl.im.length>0;
       function finish(ok){
         var msg=ok?'حالته «بانتظار المراجعة». هنراجعه وننشره قريب.':'اتحفظ على جهازك، بس مقدرناش نبعته للسيرفر دلوقتي. جرّب تبعته تاني بعد شوية.';
-        d.innerHTML='<div class="ap-done"><div class="ap-ok"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>اتسجل مكانك</b><p>'+msg+(hasPh?' الصور محفوظة على جهازك لحد ما نفعّل رفعها.':'')+'</p><button class="ap-send" id="apOk">تمام</button></div>';
+        var upN=(row&&row.photos&&row.photos.length)||0;
+        var phMsg=upN?' وصورك اترفعت مع الطلب.':(hasPh?' الصور محفوظة على جهازك بس مقدرناش نرفعها دلوقتي.':'');
+        d.innerHTML='<div class="ap-done"><div class="ap-ok"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>اتسجل مكانك</b><p>'+msg+phMsg+'</p><button class="ap-send" id="apOk">تمام</button></div>';
         $('#apOk').onclick=function(){closeAdd();st.cat='all';st.city=pl.c;var cs=$('#dirCity');if(cs)cs.value=pl.c;render()};
       }
       var row={id:pl.id,gov:pl.c,name:pl.n,cat:pl.k,addr:pl.ad,phone:pl.ph,wa:pl.wa,hours:pl.hr,about:pl.ds,photos:[]};
