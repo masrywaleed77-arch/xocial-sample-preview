@@ -2605,10 +2605,12 @@ async function setPrivate(v){const r=await sb.from('profiles').update({private:v
 function refCode(){try{return localStorage.getItem('xref')||''}catch(e){return ''}}
 function devHash(){try{var k='xdev',v=localStorage.getItem(k);if(v)return v;var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var s=[navigator.userAgent,navigator.language||'',screen.width+'x'+screen.height,screen.colorDepth||0,tz,new Date().getTimezoneOffset()].join('|');var h=5381;for(var i=0;i<s.length;i++){h=((h*33)^s.charCodeAt(i))>>>0}v='d'+h.toString(36);localStorage.setItem(k,v);return v}catch(e){return ''}}
 function inviteLink(id){var base=location.protocol.startsWith('http')?location.origin+location.pathname:'';if(!base||!id)return '';return base+'?ref='+encodeURIComponent(id)}
+function invEsc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function invToast(m){try{if(typeof toast==='function')toast(m)}catch(e){}}
 function inviteText(){return 'أنا بستخدم Xocial، شبكة اجتماعية عربية. انضم لينا من اللينك ده:'}
-function invFallbackCopy(txt){try{var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('اتنسخ، ابعته لأصحابك')}catch(e){toast('مش قادر أنسخ، اختار اللينك وانسخه بنفسك')}}
+function invFallbackCopy(txt){try{var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();invToast('اتنسخ، ابعته لأصحابك')}catch(e){invToast('مش قادر أنسخ، اختار اللينك وانسخه بنفسك')}}
 function invCopy(txt){
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('اتنسخ، ابعته لأصحابك')},function(){invFallbackCopy(txt)})}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){invToast('اتنسخ، ابعته لأصحابك')},function(){invFallbackCopy(txt)})}
   else invFallbackCopy(txt)
 }
 function invShare(u,txt){
@@ -2626,7 +2628,7 @@ function invSheet(){
   d.innerHTML='<div class="invcard" style="width:100%;max-width:430px;background:var(--card,#131a2a);color:var(--tx,#e5e7eb);border:1px solid var(--line,#243044);border-radius:20px 20px 0 0;padding:16px 16px 20px;box-shadow:0 -8px 40px rgba(0,0,0,.45)">'
    +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b style="font-size:15.5px">ادعُ أصدقاءك</b><button id="invX" aria-label="إغلاق" style="background:transparent;border:0;color:var(--tx2,#94a3b8);font-size:22px;line-height:1;cursor:pointer">×</button></div>'
    +'<div style="font-size:12.5px;color:var(--tx2,#94a3b8);line-height:1.8;margin-bottom:12px">لينكك الشخصي. أي حد يسجل منه بيتحسب لك.</div>'
-   +'<div style="display:flex;gap:8px;margin-bottom:12px"><input id="invLink" readonly value="'+E(u)+'" style="flex:1 1 auto;min-width:0;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:12px;padding:11px 12px;color:var(--tx,#e5e7eb);font:inherit;font-size:12px;direction:ltr;text-align:left"><button id="invCopy" class="btn" style="flex:0 0 auto;padding:0 14px">نسخ</button></div>'
+   +'<div style="display:flex;gap:8px;margin-bottom:12px"><input id="invLink" readonly value="'+invEsc(u)+'" style="flex:1 1 auto;min-width:0;background:var(--bg2,#0d1424);border:1px solid var(--line,#243044);border-radius:12px;padding:11px 12px;color:var(--tx,#e5e7eb);font:inherit;font-size:12px;direction:ltr;text-align:left"><button id="invCopy" class="btn" style="flex:0 0 auto;padding:0 14px">نسخ</button></div>'
    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'
    +'<button class="btn" data-inv="wa" style="background:#25D366!important;background-image:none!important;color:#04231a!important;font-weight:800">واتساب</button>'
    +'<button class="btn" data-inv="fb" style="background:#1877F2!important;background-image:none!important;color:#fff!important;font-weight:800">فيسبوك</button>'
