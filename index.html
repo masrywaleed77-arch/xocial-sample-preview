@@ -5224,6 +5224,17 @@ function tagLabel(tg,c){
       var m=640,r=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
       c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.onerror=function(){cb(null)};im.src=fr.result};
     fr.onerror=function(){cb(null)};fr.readAsDataURL(file)}
+  async function upPhoto(dataUrl){
+    try{
+      if(!me||!me.id||me.id==='local')return null;
+      var res=await fetch(dataUrl);var blob=await res.blob();
+      var path=me.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+      var up=await sb.storage.from('places').upload(path,blob,{contentType:'image/jpeg',upsert:false});
+      if(up&&up.error)throw up.error;
+      var pub=sb.storage.from('places').getPublicUrl(path);
+      return (pub&&pub.data&&pub.data.publicUrl)||null;
+    }catch(e){return null}
+  }
   function openAdd(){
     var d=addSheet(),photos=[];
     d.innerHTML='<div class="ap-top"><button class="pp-back2" id="apBack" aria-label="رجوع"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><b>أضف مكانك</b></div>'+
@@ -5276,7 +5287,15 @@ function tagLabel(tg,c){
       var cli=(typeof sb!=='undefined'&&sb&&sb.from)?sb:(window.xsb||null);
       if(!cli||!cli.from){finish(false);return}
       var sbtn=$('#apSend');if(sbtn){sbtn.disabled=true;sbtn.textContent='بيتبعت…'}
-      cli.from('place_subs').insert(row).then(function(r){finish(!(r&&r.error))}).catch(function(){finish(false)});
+      (async function(){
+        try{
+          if(photos.length){
+            var ups=[];for(var i=0;i<photos.length;i++){var u=await upPhoto(photos[i]);if(u)ups.push(u)}
+            row.photos=ups;hasPh=ups.length>0;
+          }
+        }catch(e){}
+        cli.from('place_subs').insert(row).then(function(r){finish(!(r&&r.error))}).catch(function(){finish(false)});
+      })();
     };
     $('#apBack').onclick=closeAdd;
   }
@@ -7394,14 +7413,34 @@ window.xMgPaint=xMgPaint;window.xUp1=xUp1;window.xMgGrid=xMgGrid;
       '<label>العنوان</label><input id="mpfA" value="'+E(p.addr||'')+'" maxlength="120">'+
       '<label>المواعيد</label><input id="mpfH" value="'+E(p.hours||'')+'" maxlength="80">'+
       '<label>نبذة</label><textarea id="mpfD" maxlength="400">'+E(p.about||'')+'</textarea>'+
-      ((p.photos&&p.photos.length)?'<div class="mphotos">'+p.photos.map(function(u){return '<img src="'+E(u)+'" alt="">'}).join('')+'</div>':'')+
+      '<div class="fl"><span>صور المكان (لحد 3)</span><div class="mp-ph" id="mpPh"></div></div>'+
       '<div class="mpbtns"><button class="pri" id="mpSave">حفظ وإرسال للمراجعة</button><button id="mpCancel">إلغاء</button></div>'+
     '</div>';
+    var eph=(p.photos||[]).slice();
+    function drawMp(){
+      var w=el('mpPh');if(!w)return;
+      w.innerHTML=eph.map(function(u,i){return '<div class="ap-ph1"><img alt="" src="'+E(u)+'"><button type="button" aria-label="حذف الصورة" data-i="'+i+'">×</button></div>'}).join('')+
+        (eph.length<3?'<label class="ap-addph"><input type="file" accept="image/*" hidden id="mpFile"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></label>':'');
+      [].slice.call(w.querySelectorAll('button[data-i]')).forEach(function(b){b.onclick=function(){eph.splice(+b.dataset.i,1);drawMp()}});
+      var f=el('mpFile');
+      if(f)f.onchange=function(){var file=this.files&&this.files[0];if(!file)return;this.value='';
+        shrink(file,function(u){if(u){eph.push(u);drawMp()}})};
+    }
+    drawMp();
     box.scrollIntoView({block:'center'});
     el('mpCancel').onclick=function(){box.innerHTML=''};
     el('mpSave').onclick=async function(){
       var vals={name:(el('mpfN').value||'').trim(),cat:el('mpfK').value,gov:(el('mpfC').value||'').trim(),phone:(el('mpfP').value||'').trim(),wa:(el('mpfW').value||'').trim(),addr:(el('mpfA').value||'').trim(),hours:(el('mpfH').value||'').trim(),about:(el('mpfD').value||'').trim()};
       if(!vals.name||vals.name.length<3){ if(typeof toast==='function') toast('اكتب اسم المكان'); return; }
+      var sb2=el('mpSave');if(sb2){sb2.disabled=true;sb2.textContent='بيتحفظ…'}
+      try{
+        var keep=[],fresh=[];
+        eph.forEach(function(u){ if(/^data:/.test(u))fresh.push(u); else keep.push(u) });
+        if(fresh.length){
+          for(var fi=0;fi<fresh.length;fi++){ var nu=await upPhoto(fresh[fi]); if(nu)keep.push(nu); }
+        }
+        vals.photos=keep;
+      }catch(e){}
       if(isDemo()){ for(var k in vals) p[k]=vals[k]; p.st='pending'; box.innerHTML=''; paintMine(); if(typeof toast==='function') toast('اتحفظ، ورجع للمراجعة'); return; }
       try{
         var r=await sb.from('place_subs').update(vals).eq('id',p.id).eq('uid',me.id);
