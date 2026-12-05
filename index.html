@@ -4802,13 +4802,20 @@ window.XV=xvOpen; /* للاختبار */
         '<div class="dirlist" id="dirList"></div>';
       var cs=$('#dirCity');cs.innerHTML='<option value="all">كل مصر</option>'+GOVS.map(function(g){return '<option value="'+g.k+'">'+E(g.t)+'</option>'}).join('');       if(cs.value!==st.city)cs.value=st.city;       cs.onchange=function(){st.city=cs.value;st.lim=60;var sm=document.querySelector('.dirtitle small');if(sm)sm.textContent=(cs.value==='all'?'مصر كلها':(GOVN[cs.value]||AREA.name));if(cs.value!=='all')loadGov(cs.value);render()};
       $('#dirAdd').onclick=function(){openAdd()}
-    var srcBtn=$('#dirSrc');if(srcBtn)srcBtn.onclick=function(){openOv('<h3>مصادر البيانات</h3>'+
-        '<div style="font-size:13px;line-height:1.9;color:var(--tx2,#94a3b8)">'+
+    var srcBtn=$('#dirSrc');if(srcBtn)srcBtn.onclick=function(){
+      var d=addSheet();
+      d.innerHTML='<div class="ap-top"><button class="pp-back2" id="srcBack" aria-label="رجوع"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><b>مصادر البيانات</b></div>'+
+        '<div class="ap-scroll" style="padding:14px 16px;font-size:13.5px;line-height:1.95;color:var(--tx2,#94a3b8)">'+
         '<b style="color:var(--tx,#e5e7eb)">© المساهمين في OpenStreetMap</b><br>بيانات الأماكن من OpenStreetMap تحت رخصة ODbL. '+
-        '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">التفاصيل</a><br><br>'+
+        '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">التفاصيل</a><br><br>'+
         '<b style="color:var(--tx,#e5e7eb)">Overture Maps</b><br>بيانات أماكن إضافية من Overture Maps Foundation تحت رخصة CDLA-Permissive-2.0 و Apache-2.0، '+
         'ومصادرها: Meta، Microsoft، BrightQuery، Uberall، PinMeTo، DAC، Krick، OpenTravel، Birdeye، RenderSEO. '+
-        '<a href="https://overturemaps.org/" target="_blank" rel="noopener">overturemaps.org</a></div>')};
+        '<a href="https://overturemaps.org/" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">overturemaps.org</a></div>'+
+        '<div class="ap-foot"><button class="ap-send" id="srcOk">تمام</button></div>';
+      d.hidden=false;document.body.style.overflow='hidden';
+      function srcClose(){d.hidden=true;d.innerHTML='';document.body.style.overflow=''}
+      $('#srcBack').onclick=srcClose;$('#srcOk').onclick=srcClose;
+    };
       var q=$('#dirQ');
       q.addEventListener('input',function(){st.q=q.value;st.lim=60;$('#dirSearchWrap').classList.toggle('has',!!q.value);render()});
       $('#dirX').onclick=function(){q.value='';st.q='';$('#dirSearchWrap').classList.remove('has');render();q.focus()};
