@@ -2067,7 +2067,7 @@ html[data-theme="light"] article.card.covp>.md{background:#0b1220}
 <div id="splash"><div><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><b>Xocial</b><small>تواصل . شارك . كن أنت</small></div></div>
 
 <header>
-  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v94 · بيانات نموذجية</em></div>
+  <div class="logo" id="logoBtn"><svg viewBox="0 0 100 100" class="xl"><use href="#xlogo"/></svg><span>Xocial</span><em class="xprev">معاينة v95 · بيانات نموذجية</em></div>
   <div class="ic"><button id="plusBtn" hidden aria-label="منشور جديد"><svg class="si"><use href="#i-plus"/></svg></button><button id="sndBtn" hidden aria-label="الصوت"><svg class="si"><use href="#i-sound"/></svg></button>
     <button id="srchBtn" aria-label="بحث"><svg class="si"><use href="#i-search"/></svg></button>
     <button class="badge" id="msgBtn" aria-label="رسائل"><svg class="si"><use href="#i-send"/></svg><i hidden>0</i></button>
@@ -3313,7 +3313,7 @@ try{
  if(SUPA_URL.startsWith('PASTE')){$('#login').hidden=false;$('#gbtn').hidden=true;$('#lmsg').textContent='لم يتم إعداد Supabase بعد. اتبع ملف README.';return}
  function showReset(){if(document.getElementById('rstOv'))return;const o=document.createElement('div');o.className='rpov';o.id='rstOv';o.innerHTML='<div class="rpbx"><b>كلمة مرور جديدة</b><small>اكتب كلمة المرور الجديدة لحسابك (٦ حروف أو أكثر).</small><input type="password" id="rst1" placeholder="كلمة المرور الجديدة" style="border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:10px;font:inherit"><input type="password" id="rst2" placeholder="تأكيد كلمة المرور" style="border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:10px;font:inherit"><div class="rpbt"><button class="btn primary" id="rstGo">حفظ</button><button class="btn g" id="rstNo">إلغاء</button></div></div>';document.body.appendChild(o);o.querySelector('#rstNo').onclick=()=>{o.remove();toast('ما اتغيّرتش كلمة المرور')};o.querySelector('#rstGo').onclick=()=>{const a=o.querySelector('#rst1').value,b=o.querySelector('#rst2').value;if(a.length<6)return toast('٦ حروف على الأقل');if(a!==b)return toast('الكلمتين مش متطابقين');o.querySelector('#rstGo').disabled=true;sb.auth.updateUser({password:a}).then(r=>{o.remove();toast(r.error?authErr(r.error):'تم تغيير كلمة المرور')})}}
 window.showReset=showReset;
-sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')showReset()});
+sb=DEMO?demoClient():supabase.createClient(SUPA_URL,SUPA_KEY);try{window.xsb=sb}catch(e){}sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')showReset()});
  $('#gbtn').onclick=()=>{try{sessionStorage.setItem('xpost',location.hash)}catch(e){}sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})};
  const{data:{session}}=await sb.auth.getSession();
  if(!session){$('#login').hidden=false;return}
@@ -4937,8 +4937,18 @@ window.XV=xvOpen; /* للاختبار */
       var all=lsGet('xdir_user',[]);all.push(pl);
       if(!lsSet('xdir_user',all)){pl.im=[];all[all.length-1]=pl;lsSet('xdir_user',all)}
       PLACES.push(pl);
-      d.innerHTML='<div class="ap-done"><div class="ap-ok"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>اتسجل مكانك</b><p>حالته «بانتظار المراجعة». محفوظ على جهازك للتجربة، ومش بيتبعت لأي سيرفر.</p><button class="ap-send" id="apOk">تمام</button></div>';
-      $('#apOk').onclick=function(){closeAdd();st.cat='all';st.city=pl.c;var cs=$('#dirCity');if(cs)cs.value=pl.c;render()};
+      var hasPh=pl.im.length>0;
+      function finish(ok){
+        var msg=ok?'حالته «بانتظار المراجعة». هنراجعه وننشره قريب.':'اتحفظ على جهازك، بس مقدرناش نبعته للسيرفر دلوقتي. جرّب تبعته تاني بعد شوية.';
+        d.innerHTML='<div class="ap-done"><div class="ap-ok"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>اتسجل مكانك</b><p>'+msg+(hasPh?' الصور محفوظة على جهازك لحد ما نفعّل رفعها.':'')+'</p><button class="ap-send" id="apOk">تمام</button></div>';
+        $('#apOk').onclick=function(){closeAdd();st.cat='all';st.city=pl.c;var cs=$('#dirCity');if(cs)cs.value=pl.c;render()};
+      }
+      var row={id:pl.id,gov:pl.c,name:pl.n,cat:pl.k,addr:pl.ad,phone:pl.ph,wa:pl.wa,hours:pl.hr,about:pl.ds,photos:[]};
+      if(typeof DEMO!=='undefined'&&DEMO){finish(true);return}
+      var cli=window.xsb;
+      if(!cli||!cli.from){finish(false);return}
+      var sbtn=$('#apSend');if(sbtn){sbtn.disabled=true;sbtn.textContent='بيتبعت…'}
+      cli.from('place_subs').insert(row).then(function(r){finish(!(r&&r.error))}).catch(function(){finish(false)});
     };
     $('#apBack').onclick=closeAdd;
   }
