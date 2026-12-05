@@ -1000,6 +1000,8 @@ html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 .dirrange{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px}
 .dirrange input[type=range]{flex:1 1 auto;min-width:0;width:100%;accent-color:var(--bl);height:22px;margin:0}
 .dirrange b{font-size:11.5px;color:var(--tx2);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dircredit{display:block;width:100%;margin:14px 0 6px;padding:10px 12px;background:transparent;border:1px dashed var(--line,#243044);border-radius:12px;color:var(--tx2,#94a3b8);font:inherit;font-size:11.5px;line-height:1.7;text-align:center;cursor:pointer}
+.dircredit:hover{color:var(--tx,#e5e7eb)}
 .dircount{padding:10px 14px 0;font-size:11.5px;color:var(--tx2);font-weight:600}
 
 .dirlist{display:grid;gap:11px;padding:11px 14px 0;grid-template-columns:repeat(auto-fill,minmax(min(157px,100%),1fr));max-width:100%;box-sizing:border-box}
@@ -4694,14 +4696,19 @@ window.XV=xvOpen; /* للاختبار */
   /* مركز المدينة — كفر صقر، محافظة الشرقية */
   var AREA={name:'محافظة الشرقية'};
   var CITIES=[{k:'ks',t:'كفر صقر'},{k:'zag',t:'الزقازيق'},{k:'mq',t:'منيا القمح'},{k:'bil',t:'بلبيس'},{k:'ram',t:'العاشر من رمضان'},{k:'faq',t:'فاقوس'},{k:'abk',t:'أبو كبير'},{k:'hah',t:'ههيا'},{k:'dn',t:'ديرب نجم'},{k:'hus',t:'الحسينية'},{k:'ah',t:'أبو حماد'},{k:'ibr',t:'الإبراهيمية'},{k:'os',t:'أولاد صقر'},{k:'msh',t:'مشتول السوق'}];
-  var GOVS=[{k:'cai',t:'القاهرة'},{k:'giz',t:'الجيزة'},{k:'alx',t:'الإسكندرية'},{k:'red',t:'البحر الأحمر'},{k:'ssi',t:'جنوب سيناء'},{k:'dak',t:'الدقهلية'},{k:'shr',t:'الشرقية'},{k:'asw',t:'أسوان'},{k:'qal',t:'القليوبية'},{k:'lux',t:'الأقصر'},{k:'soh',t:'سوهاج'},{k:'mat',t:'مطروح'},{k:'beh',t:'البحيرة'},{k:'asy',t:'أسيوط'},{k:'dam',t:'دمياط'},{k:'gha',t:'الغربية'},{k:'min',t:'المنيا'},{k:'suz',t:'السويس'},{k:'mon',t:'المنوفية'},{k:'qen',t:'قنا'},{k:'bns',t:'بني سويف'},{k:'wad',t:'الوادي الجديد'},{k:'pts',t:'بورسعيد'},{k:'kfs',t:'كفر الشيخ'},{k:'fay',t:'الفيوم'},{k:'ism',t:'الإسماعيلية'},{k:'nsi',t:'شمال سيناء'}];var GOVN={};GOVS.forEach(function(g){GOVN[g.k]=g.t});var SHC={};CITIES.forEach(function(c){SHC[c.k]=1});var cityOf=function(k){for(var i=0;i<CITIES.length;i++)if(CITIES[i].k===k)return CITIES[i];if(GOVN[k])return {k:k,t:GOVN[k]};return {k:k,t:'الشرقية'}};var DIRV='40d71c4f';var DIRCACHE='xdir-'+DIRV;var __ds={net:0,cache:0,mem:0};var MEMMAP={};
-function cacheOpen(){try{return ('caches' in window)?caches.open(DIRCACHE):null}catch(e){return null}}
-function cleanCaches(){try{if(!('caches' in window))return;caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('xdir-')===0&&k!==DIRCACHE)caches.delete(k)})})}catch(e){}}
+  var GOVS=[{k:'cai',t:'القاهرة'},{k:'giz',t:'الجيزة'},{k:'alx',t:'الإسكندرية'},{k:'red',t:'البحر الأحمر'},{k:'ssi',t:'جنوب سيناء'},{k:'dak',t:'الدقهلية'},{k:'shr',t:'الشرقية'},{k:'asw',t:'أسوان'},{k:'qal',t:'القليوبية'},{k:'lux',t:'الأقصر'},{k:'soh',t:'سوهاج'},{k:'mat',t:'مطروح'},{k:'beh',t:'البحيرة'},{k:'asy',t:'أسيوط'},{k:'dam',t:'دمياط'},{k:'gha',t:'الغربية'},{k:'min',t:'المنيا'},{k:'suz',t:'السويس'},{k:'mon',t:'المنوفية'},{k:'qen',t:'قنا'},{k:'bns',t:'بني سويف'},{k:'wad',t:'الوادي الجديد'},{k:'pts',t:'بورسعيد'},{k:'kfs',t:'كفر الشيخ'},{k:'fay',t:'الفيوم'},{k:'ism',t:'الإسماعيلية'},{k:'nsi',t:'شمال سيناء'}];var GOVN={};GOVS.forEach(function(g){GOVN[g.k]=g.t});var SHC={};CITIES.forEach(function(c){SHC[c.k]=1});var cityOf=function(k){for(var i=0;i<CITIES.length;i++)if(CITIES[i].k===k)return CITIES[i];if(GOVN[k])return {k:k,t:GOVN[k]};return {k:k,t:'الشرقية'}};var DIRV='v102-40d71c4f';var CURVER='';try{CURVER=localStorage.getItem('xdirVer')||''}catch(e){}
+var DIRCACHE='xdir-'+(CURVER||DIRV);var __ds={net:0,cache:0,mem:0};var MEMMAP={};
+function cacheOpen(n){try{return ('caches' in window)?caches.open(n||DIRCACHE):null}catch(e){return null}}
 function execTxt(t){var s=document.createElement('script');s.text=t;document.head.appendChild(s)}
+function storeIn(c,src,t){try{if(c)c.put(src,new Response(t,{headers:{'Content-Type':'application/javascript; charset=utf-8'}}))}catch(e){}}
 function loadScriptText(src,cb,fail){if(MEMMAP[src]!==undefined){__ds.mem++;execTxt(MEMMAP[src]);cb&&cb();return}
-function fromNet(){fetch(src,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){__ds.net++;MEMMAP[src]=t;execTxt(t);try{var co=cacheOpen();if(co&&co.then)co.then(function(c){if(c)c.put(src,new Response(t,{headers:{'Content-Type':'application/javascript; charset=utf-8'}}))})}catch(e){}cb&&cb()}).catch(function(){fail&&fail()})}
+function fromNet(){fetch(src,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){__ds.net++;MEMMAP[src]=t;execTxt(t);var co=cacheOpen();if(co&&co.then)co.then(function(c){storeIn(c,src,t)});cb&&cb()}).catch(function(){fail&&fail()})}
 var co=cacheOpen();if(co&&co.then){co.then(function(c){return c.match(src)}).then(function(m){if(m){__ds.cache++;return m.text().then(function(t){MEMMAP[src]=t;execTxt(t);cb&&cb()})}fromNet()}).catch(fromNet)}else{fromNet()}}
-cleanCaches();
+function prefetch(){try{fetch('dir-manifest.json?cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.v||j.v===CURVER||!j.files||!j.files.length)return;
+var name='xdir-'+j.v;cacheOpen(name).then(function(c){if(!c)return;var i=0;function step(){if(i>=j.files.length){try{localStorage.setItem('xdirVer',j.v)}catch(e){}DIRCACHE=name;return}
+var f=j.files[i++];c.match(f).then(function(m){if(m){step();return}return fetch(f,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(t)storeIn(c,f,t);step()}).catch(function(){step()})})}step()})}).catch(function(){})}catch(e){}}
+function cleanOld(){try{if(!('caches' in window))return;var cur='xdir-'+(CURVER||DIRV);caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('xdir-')===0&&k!==cur)caches.delete(k)})})}catch(e){}}
+cleanOld();
 function loadPart(code,n){window.XDIR_EG=window.XDIR_EG||{};var k='_p_'+code+'_'+n;if(window.XDIR_EG[k])return;window.XDIR_EG[k]=1;loadScriptText('dir-eg-'+code+'-'+n+'.js',function(){mergeGov(code);render();loadPart(code,n+1)},function(){})}function mergeGov(code){var rows=(window.XDIR_EG||{})[code]||[];var seen={};PLACES.forEach(function(p){seen[p.id]=1});var add=0;rows.forEach(function(p){if(!seen[p.id]){PLACES.push(p);seen[p.id]=1;add++}});return add}function mergeLegacy(){var arr=[].concat(window.XDIR1||[],window.XDIR2||[]);if(!arr.length)return 0;var seen={};PLACES.forEach(function(p){seen[p.id]=1});var add=0;arr.forEach(function(p){if(p&&p.id&&!seen[p.id]){PLACES.push(p);seen[p.id]=1;add++}});return add}function loadLegacy(f){window.XDIR_EG=window.XDIR_EG||{};var k='_lg_'+f;if(window.XDIR_EG[k])return;window.XDIR_EG[k]=1;loadScriptText(f,function(){mergeLegacy();try{render()}catch(e){}},function(){window.XDIR_EG[k]=0})}function ensureLegacy(){var a=mergeLegacy();if(!(window.XDIR1||[]).length)loadLegacy('dir-data1.js');if(!(window.XDIR2||[]).length)loadLegacy('dir-data2.js');return a}function loadGov(code){window.XDIR_EG=window.XDIR_EG||{};if((window.XDIR_EG[code]||[]).length)return;if(window.XDIR_EG['_l_'+code])return;window.XDIR_EG['_l_'+code]=1;loadScriptText('dir-eg-'+code+'.js',function(){mergeGov(code);render();loadPart(code,1)},function(){window.XDIR_EG['_l_'+code]=0;try{toast('مش قادرين نحمّل بيانات المحافظة، جرب تاني')}catch(e){}})}
 
   var CATS=[
@@ -4809,9 +4816,9 @@ function loadPart(code,n){window.XDIR_EG=window.XDIR_EG||{};var k='_p_'+code+'_'
           
         '</div>'+
         '<div class="dircount" id="dirCount"></div>'+
-        '<div class="dirlist" id="dirList"></div>';
+        '<div class="dirlist" id="dirList"></div>'+'<button class="dircredit" id="dirCredit" type="button">بيانات © مساهمو OpenStreetMap و Overture Maps</button>';
       var cs=$('#dirCity');cs.innerHTML='<option value="all">كل مصر</option>'+GOVS.map(function(g){return '<option value="'+g.k+'">'+E(g.t)+'</option>'}).join('');       if(cs.value!==st.city)cs.value=st.city;       cs.onchange=function(){st.city=cs.value;st.lim=60;var sm=document.querySelector('.dirtitle small');if(sm)sm.textContent=(cs.value==='all'?'مصر كلها':(GOVN[cs.value]||AREA.name));if(cs.value!=='all')loadGov(cs.value);render()};
-      $('#dirAdd').onclick=function(){openAdd()}
+      $('#dirAdd').onclick=function(){openAdd()};var __cr=$('#dirCredit');if(__cr)__cr.onclick=function(){var __sb=$('#dirSrc');if(__sb)__sb.click()}
     var srcBtn=$('#dirSrc');if(srcBtn)srcBtn.onclick=function(){
       var d=addSheet();
       d.innerHTML='<div class="ap-top"><button class="pp-back2" id="srcBack" aria-label="رجوع"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><b>مصادر البيانات</b></div>'+
@@ -4820,7 +4827,8 @@ function loadPart(code,n){window.XDIR_EG=window.XDIR_EG||{};var k='_p_'+code+'_'
         '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">التفاصيل</a><br><br>'+
         '<b style="color:var(--tx,#e5e7eb)">Overture Maps</b><br>بيانات أماكن إضافية من Overture Maps Foundation تحت رخصة CDLA-Permissive-2.0 و Apache-2.0، '+
         'ومصادرها: Meta، Microsoft، BrightQuery، Uberall، PinMeTo، DAC، Krick، OpenTravel، Birdeye، RenderSEO. '+
-        '<a href="https://overturemaps.org/" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">overturemaps.org</a></div>'+
+        '<a href="https://overturemaps.org/" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">overturemaps.org</a><br><br>'+
+        '<b style="color:var(--tx,#e5e7eb)">Foursquare</b><br>بعض الأماكن (8 سجلات في الشرقية) من بيانات Foursquare. حقوق النشر 2024 Foursquare Labs, Inc. كل الحقوق محفوظة. متاحة تحت رخصة Apache 2.0، وبيانات Foursquare اتحولت لصيغة Overture. تاريخ التغيير: 2026-03-18. '+'<a href="NOTICE.txt" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">NOTICE</a> · <a href="LICENSE-APACHE-2.0.txt" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">نص Apache-2.0</a><br><br>'+'<b style="color:var(--tx,#e5e7eb)">ملفات التراخيص</b><br><a href="NOTICE.txt" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">NOTICE.txt</a> · <a href="LICENSE-APACHE-2.0.txt" target="_blank" rel="noopener" style="color:var(--vb1,#2563EB)">LICENSE-APACHE-2.0.txt</a></div>'+
         '<div class="ap-foot"><button class="ap-send" id="srcOk">تمام</button></div>';
       d.hidden=false;document.body.style.overflow='hidden';
       function srcClose(){d.hidden=true;d.innerHTML='';document.body.style.overflow=''}
@@ -4986,7 +4994,7 @@ function loadPart(code,n){window.XDIR_EG=window.XDIR_EG||{};var k='_p_'+code+'_'
   var og=window.go;
   window.go=function(t,k){
     var r=og?og.apply(this,arguments):undefined;
-    if(t==='dir'){try{ensureLegacy()}catch(e){}build();loadAllGovs();}
+    if(t==='dir'){try{ensureLegacy()}catch(e){}build();loadAllGovs();try{prefetch()}catch(e){}}
     return r;
   };
   window.dirOpen=function(){if(window.go)window.go('dir')};
