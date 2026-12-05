@@ -4709,7 +4709,7 @@ var name='xdir-'+j.v;cacheOpen(name).then(function(c){if(!c)return;var i=0;funct
 var f=j.files[i++];c.match(f).then(function(m){if(m){step();return}return fetch(f,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(t)storeIn(c,f,t);step()}).catch(function(){step()})})}step()})}).catch(function(){})}catch(e){}}
 function cleanOld(){try{if(!('caches' in window))return;var cur='xdir-'+(CURVER||DIRV);caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('xdir-')===0&&k!==cur)caches.delete(k)})})}catch(e){}}
 cleanOld();
-function loadPart(code,n){window.XDIR_EG=window.XDIR_EG||{};var k='_p_'+code+'_'+n;if(window.XDIR_EG[k])return;window.XDIR_EG[k]=1;loadScriptText('dir-eg-'+code+'-'+n+'.js',function(){mergeGov(code);render();loadPart(code,n+1)},function(){})}function mergeGov(code){var rows=(window.XDIR_EG||{})[code]||[];var seen={};PLACES.forEach(function(p){seen[p.id]=1});var add=0;rows.forEach(function(p){if(!seen[p.id]){PLACES.push(p);seen[p.id]=1;add++}});return add}function mergeLegacy(){var arr=[].concat(window.XDIR1||[],window.XDIR2||[]);if(!arr.length)return 0;var seen={};PLACES.forEach(function(p){seen[p.id]=1});var add=0;arr.forEach(function(p){if(p&&p.id&&!seen[p.id]){PLACES.push(p);seen[p.id]=1;add++}});return add}function loadLegacy(f){window.XDIR_EG=window.XDIR_EG||{};var k='_lg_'+f;if(window.XDIR_EG[k])return;window.XDIR_EG[k]=1;loadScriptText(f,function(){mergeLegacy();try{render()}catch(e){}},function(){window.XDIR_EG[k]=0})}function ensureLegacy(){var a=mergeLegacy();if(!(window.XDIR1||[]).length)loadLegacy('dir-data1.js');if(!(window.XDIR2||[]).length)loadLegacy('dir-data2.js');return a}function loadGov(code){window.XDIR_EG=window.XDIR_EG||{};if((window.XDIR_EG[code]||[]).length)return;if(window.XDIR_EG['_l_'+code])return;window.XDIR_EG['_l_'+code]=1;loadScriptText('dir-eg-'+code+'.js',function(){mergeGov(code);render();loadPart(code,1)},function(){window.XDIR_EG['_l_'+code]=0;try{toast('مش قادرين نحمّل بيانات المحافظة، جرب تاني')}catch(e){}})}
+function loadPart(code,n){window.XDIR_EG=window.XDIR_EG||{};var k='_p_'+code+'_'+n;if(window.XDIR_EG[k])return;window.XDIR_EG[k]=1;loadScriptText('dir-eg-'+code+'-'+n+'.js',function(){mergeGov(code);render();loadPart(code,n+1)},function(){})}function mergeGov(code){var rows=(window.XDIR_EG||{})[code]||[];var seen={};PLACES.forEach(function(p){seen[p.id]=1});var add=0;rows.forEach(function(p){if(!seen[p.id]&&keepP(p)){PLACES.push(p);seen[p.id]=1;add++}});return add}function mergeLegacy(){var arr=[].concat(window.XDIR1||[],window.XDIR2||[]);if(!arr.length)return 0;var seen={};PLACES.forEach(function(p){seen[p.id]=1});var add=0;arr.forEach(function(p){if(p&&p.id&&!seen[p.id]&&keepP(p)){PLACES.push(p);seen[p.id]=1;add++}});return add}function loadLegacy(f){window.XDIR_EG=window.XDIR_EG||{};var k='_lg_'+f;if(window.XDIR_EG[k])return;window.XDIR_EG[k]=1;loadScriptText(f,function(){mergeLegacy();try{render()}catch(e){}},function(){window.XDIR_EG[k]=0})}function ensureLegacy(){var a=mergeLegacy();if(!(window.XDIR1||[]).length)loadLegacy('dir-data1.js');if(!(window.XDIR2||[]).length)loadLegacy('dir-data2.js');return a}function loadGov(code){window.XDIR_EG=window.XDIR_EG||{};if((window.XDIR_EG[code]||[]).length)return;if(window.XDIR_EG['_l_'+code])return;window.XDIR_EG['_l_'+code]=1;loadScriptText('dir-eg-'+code+'.js',function(){mergeGov(code);render();loadPart(code,1)},function(){window.XDIR_EG['_l_'+code]=0;try{toast('مش قادرين نحمّل بيانات المحافظة، جرب تاني')}catch(e){}})}
 
   var CATS=[
     {k:'food',t:'مطاعم',c:'#f97316'},
@@ -4732,9 +4732,31 @@ function loadPart(code,n){window.XDIR_EG=window.XDIR_EG||{};var k='_p_'+code+'_'
   var SRC={"fk":{"n":"دليل فاقوس","u":"https://fakous.com/"},"osm":{"n":"OpenStreetMap","u":"https://www.openstreetmap.org/copyright"},"ov":{"n":"Overture Maps","u":"https://overturemaps.org/"}};
 
   /* كل مكان هنا مصدره مذكور: s يشاور على SRC، ولو فيه su فده لينك صفحة المكان نفسها عند المصدر. الحقول اللي مش متأكدين منها سايبينها فاضية بدل ما نخترعها. */
-  var PLACES=[];
+  /* فلتر أسماء الأماكن: بيرمي السجلات اللي اسمها مش اسم حقيقي (أرقام بس، فيها =، أو اسم عام زي Coffee Shop 007) */
+var NFD=0,NFS={};
+var NGEN=['مطعم','مطاعم','كافيه','كافية','كوفي شوب','كوفي','قهوة','مقهى','محل','سوبر ماركت','ماركت','بقالة','صيدلية','مخبز','فرن','فندق','مدرسة','مسجد','بنزينة','محطة وقود','جيم','صالون','حلاق','مغسلة','مكتب','شركة','مركز','عيادة','مستشفى','بوتيك','متجر','حديقة','مشويات','كشري','فول','ساندوتش','restaurant','cafe','coffee shop','coffee','shop','store','market','supermarket','pharmacy','bakery','hotel','school','mosque','gas station','fuel','gym','salon','barber','laundry','office','company','clinic','hospital','boutique','park','leisure','place','location','poi'];
+var NJUNK=['unknown','untitled','null','none','n/a','na','test','xxx','n.a.','-','--'];
+var NJR=/=/;
+function okName(n){
+  if(!n)return false;
+  var t=String(n).replace(/\s+/g,' ').trim();
+  if(t.length<2)return false;
+  if(NJR.test(t))return false;
+  if(!t.replace(/[\d\s\-_.,#\/\\'\"()]+/g,''))return false;
+  var lc=t.toLowerCase().replace(/^[ .!|\\]+|[ .!|\\]+$/g,'');
+  if(NJUNK.indexOf(lc)>-1)return false;
+  for(var i=0;i<NGEN.length;i++){
+    if(lc===NGEN[i])return false;
+    var re=new RegExp('^'+NGEN[i].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*[\\-\u2013#:]?\\s*\\d{1,5}$');
+    if(re.test(lc))return false;
+  }
+  return true;
+}
+function keepP(p){if(!p)return false;if(okName(p.n))return true;NFD++;var s=p.s||'?';NFS[s]=(NFS[s]||0)+1;return false}
+window.__nf=function(){return {drop:NFD,bySrc:NFS,kept:PLACES.length}};
+   var PLACES=[];
   var NEWDATA=[].concat(window.XDIR1||[],window.XDIR2||[]);
-  NEWDATA.forEach(function(p){PLACES.push(p)});
+  NEWDATA.forEach(function(p){if(keepP(p))PLACES.push(p)});
   var LS=window.localStorage;
   function lsGet(k,d){try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}}
   function lsSet(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
